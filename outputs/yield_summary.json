@@ -1,0 +1,308 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True); rendimientos ^IRX/^FVX/^TNX/^TYX en %",
+  "cutoff": "2026-12-11",
+  "spread_start": "1962-01-02",
+  "irx_note": "^IRX es descuento de letra a 13 semanas, no DGS3MO de FRED",
+  "inverted_days_pct": 12.6,
+  "n_episodes_20": 17,
+  "n_flickers_under_20": 50,
+  "longest_episode": {
+   "start": "2022-11-10",
+   "end": "2024-11-11",
+   "sessions": 503,
+   "min_spread_pp": -1.7,
+   "min_date": "2023-05-04",
+   "ongoing": false
+  },
+  "current_spread_pp": 0.64,
+  "current_spread_percentile": 29.9,
+  "spread_median_pp": 1.39,
+  "deepest": {
+   "date": "1980-12-10",
+   "spread_pp": -3.73
+  },
+  "steepest": {
+   "date": "1982-08-26",
+   "spread_pp": 5.41
+  },
+  "latest_yields": {
+   "3 meses": 4.24,
+   "5 años": 4.73,
+   "10 años": 4.88,
+   "30 años": 5.27
+  },
+  "base_forward": {
+   "spy_fwd_6m_median_pct": 6.8,
+   "spy_fwd_12m_median_pct": 14.4,
+   "spy_fwd_24m_median_pct": 27.1
+  }
+ },
+ "episodes": [
+  {
+   "start": "1966-09-08",
+   "end": "1967-01-30",
+   "sessions": 97,
+   "min_spread_pp": -0.42,
+   "min_date": "1966-10-18",
+   "ongoing": false
+  },
+  {
+   "start": "1968-12-30",
+   "end": "1969-01-30",
+   "sessions": 23,
+   "min_spread_pp": -0.16,
+   "min_date": "1969-01-24",
+   "ongoing": false
+  },
+  {
+   "start": "1969-07-03",
+   "end": "1969-09-15",
+   "sessions": 50,
+   "min_spread_pp": -0.45,
+   "min_date": "1969-07-23",
+   "ongoing": false
+  },
+  {
+   "start": "1969-11-20",
+   "end": "1969-12-18",
+   "sessions": 20,
+   "min_spread_pp": -0.34,
+   "min_date": "1969-12-09",
+   "ongoing": false
+  },
+  {
+   "start": "1973-06-01",
+   "end": "1974-02-04",
+   "sessions": 168,
+   "min_spread_pp": -1.87,
+   "min_date": "1973-09-10",
+   "ongoing": false
+  },
+  {
+   "start": "1974-02-07",
+   "end": "1974-06-20",
+   "sessions": 92,
+   "min_spread_pp": -1.24,
+   "min_date": "1974-04-30",
+   "ongoing": false
+  },
+  {
+   "start": "1974-08-01",
+   "end": "1974-09-16",
+   "sessions": 32,
+   "min_spread_pp": -1.59,
+   "min_date": "1974-08-23",
+   "ongoing": false
+  },
+  {
+   "start": "1978-12-15",
+   "end": "1979-04-20",
+   "sessions": 86,
+   "min_spread_pp": -0.58,
+   "min_date": "1979-04-10",
+   "ongoing": false
+  },
+  {
+   "start": "1979-04-27",
+   "end": "1979-06-15",
+   "sessions": 34,
+   "min_spread_pp": -0.6,
+   "min_date": "1979-05-23",
+   "ongoing": false
+  },
+  {
+   "start": "1979-06-27",
+   "end": "1980-04-29",
+   "sessions": 209,
+   "min_spread_pp": -2.98,
+   "min_date": "1980-03-12",
+   "ongoing": false
+  },
+  {
+   "start": "1980-10-27",
+   "end": "1981-03-17",
+   "sessions": 95,
+   "min_spread_pp": -3.73,
+   "min_date": "1980-12-10",
+   "ongoing": false
+  },
+  {
+   "start": "1981-04-24",
+   "end": "1981-09-08",
+   "sessions": 95,
+   "min_spread_pp": -2.95,
+   "min_date": "1981-05-21",
+   "ongoing": false
+  },
+  {
+   "start": "2000-08-01",
+   "end": "2001-01-11",
+   "sessions": 114,
+   "min_spread_pp": -0.76,
+   "min_date": "2001-01-02",
+   "ongoing": false
+  },
+  {
+   "start": "2006-08-15",
+   "end": "2006-09-15",
+   "sessions": 23,
+   "min_spread_pp": -0.17,
+   "min_date": "2006-08-25",
+   "ongoing": false
+  },
+  {
+   "start": "2006-09-19",
+   "end": "2007-05-14",
+   "sessions": 162,
+   "min_spread_pp": -0.48,
+   "min_date": "2007-02-27",
+   "ongoing": false
+  },
+  {
+   "start": "2019-07-31",
+   "end": "2019-09-12",
+   "sessions": 31,
+   "min_spread_pp": -0.47,
+   "min_date": "2019-08-28",
+   "ongoing": false
+  },
+  {
+   "start": "2022-11-10",
+   "end": "2024-11-11",
+   "sessions": 503,
+   "min_spread_pp": -1.7,
+   "min_date": "2023-05-04",
+   "ongoing": false
+  }
+ ],
+ "forward_after_inversion": [
+  {
+   "episode_start": "2000-08-01",
+   "sessions": 114,
+   "spy_fwd_6m_pct": -4.2,
+   "spy_fwd_12m_pct": -14.2,
+   "spy_fwd_24m_pct": -37.2
+  },
+  {
+   "episode_start": "2006-09-19",
+   "sessions": 162,
+   "spy_fwd_6m_pct": 9.7,
+   "spy_fwd_12m_pct": 17.1,
+   "spy_fwd_24m_pct": -2.0
+  },
+  {
+   "episode_start": "2022-11-10",
+   "sessions": 503,
+   "spy_fwd_6m_pct": 5.5,
+   "spy_fwd_12m_pct": 13.3,
+   "spy_fwd_24m_pct": 55.8
+  }
+ ],
+ "snapshots": [
+  {
+   "key": "latest",
+   "label": "Última sesión (2026-12-11)",
+   "curve": [
+    {
+     "tenor": "3 meses",
+     "years": 0.25,
+     "yield_pct": 4.24
+    },
+    {
+     "tenor": "5 años",
+     "years": 5.0,
+     "yield_pct": 4.73
+    },
+    {
+     "tenor": "10 años",
+     "years": 10.0,
+     "yield_pct": 4.88
+    },
+    {
+     "tenor": "30 años",
+     "years": 30.0,
+     "yield_pct": 5.27
+    }
+   ]
+  },
+  {
+   "key": "median",
+   "label": "Mediana 1977–2026 (4 patas)",
+   "curve": [
+    {
+     "tenor": "3 meses",
+     "years": 0.25,
+     "yield_pct": 4.25
+    },
+    {
+     "tenor": "5 años",
+     "years": 5.0,
+     "yield_pct": 4.71
+    },
+    {
+     "tenor": "10 años",
+     "years": 10.0,
+     "yield_pct": 4.97
+    },
+    {
+     "tenor": "30 años",
+     "years": 30.0,
+     "yield_pct": 5.36
+    }
+   ]
+  },
+  {
+   "key": "deepest",
+   "label": "Inversión más profunda (1980-12-10)",
+   "curve": [
+    {
+     "tenor": "3 meses",
+     "years": 0.25,
+     "yield_pct": 16.88
+    },
+    {
+     "tenor": "5 años",
+     "years": 5.0,
+     "yield_pct": 13.63
+    },
+    {
+     "tenor": "10 años",
+     "years": 10.0,
+     "yield_pct": 13.15
+    },
+    {
+     "tenor": "30 años",
+     "years": 30.0,
+     "yield_pct": 12.8
+    }
+   ]
+  },
+  {
+   "key": "steepest",
+   "label": "Curva más empinada (1982-08-26)",
+   "curve": [
+    {
+     "tenor": "3 meses",
+     "years": 0.25,
+     "yield_pct": 7.14
+    },
+    {
+     "tenor": "5 años",
+     "years": 5.0,
+     "yield_pct": 12.32
+    },
+    {
+     "tenor": "10 años",
+     "years": 10.0,
+     "yield_pct": 12.55
+    },
+    {
+     "tenor": "30 años",
+     "years": 30.0,
+     "yield_pct": 12.31
+    }
+   ]
+  }
+ ]
+}

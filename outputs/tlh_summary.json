@@ -1,0 +1,317 @@
+{
+ "meta": {
+  "kind": "modelo aritmético etiquetado, sin datos de mercado",
+  "ordinary_limit": 3000.0,
+  "note": "No es asesoramiento fiscal. Wash sale y reglas por país no modeladas: verificar antes de actuar."
+ },
+ "base": {
+  "loss": 20000,
+  "gain": 15000,
+  "rate_pct": 20,
+  "offset_gain": 15000,
+  "offset_ordinary": 3000.0,
+  "carried_forward": 2000.0,
+  "saving_now": 3600.0,
+  "future_cost_if_recovers": 3600.0,
+  "net_if_same_rate": 0.0
+ },
+ "grid": [
+  {
+   "loss": 5000,
+   "gain": 0,
+   "rate_pct": 15,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 450.0,
+   "future_cost_if_recovers": 450.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 0,
+   "rate_pct": 20,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 600.0,
+   "future_cost_if_recovers": 600.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 0,
+   "rate_pct": 30,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 900.0,
+   "future_cost_if_recovers": 900.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 15000,
+   "rate_pct": 15,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 750.0,
+   "future_cost_if_recovers": 750.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 15000,
+   "rate_pct": 20,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 1000.0,
+   "future_cost_if_recovers": 1000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 15000,
+   "rate_pct": 30,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 1500.0,
+   "future_cost_if_recovers": 1500.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 50000,
+   "rate_pct": 15,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 750.0,
+   "future_cost_if_recovers": 750.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 50000,
+   "rate_pct": 20,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 1000.0,
+   "future_cost_if_recovers": 1000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 5000,
+   "gain": 50000,
+   "rate_pct": 30,
+   "offset_gain": 5000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 1500.0,
+   "future_cost_if_recovers": 1500.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 0,
+   "rate_pct": 15,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 17000.0,
+   "saving_now": 450.0,
+   "future_cost_if_recovers": 450.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 0,
+   "rate_pct": 20,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 17000.0,
+   "saving_now": 600.0,
+   "future_cost_if_recovers": 600.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 0,
+   "rate_pct": 30,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 17000.0,
+   "saving_now": 900.0,
+   "future_cost_if_recovers": 900.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 15000,
+   "rate_pct": 15,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 2700.0,
+   "future_cost_if_recovers": 2700.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 15000,
+   "rate_pct": 20,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 3600.0,
+   "future_cost_if_recovers": 3600.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 15000,
+   "rate_pct": 30,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 2000.0,
+   "saving_now": 5400.0,
+   "future_cost_if_recovers": 5400.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 50000,
+   "rate_pct": 15,
+   "offset_gain": 20000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 3000.0,
+   "future_cost_if_recovers": 3000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 50000,
+   "rate_pct": 20,
+   "offset_gain": 20000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 4000.0,
+   "future_cost_if_recovers": 4000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 20000,
+   "gain": 50000,
+   "rate_pct": 30,
+   "offset_gain": 20000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 6000.0,
+   "future_cost_if_recovers": 6000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 0,
+   "rate_pct": 15,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 47000.0,
+   "saving_now": 450.0,
+   "future_cost_if_recovers": 450.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 0,
+   "rate_pct": 20,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 47000.0,
+   "saving_now": 600.0,
+   "future_cost_if_recovers": 600.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 0,
+   "rate_pct": 30,
+   "offset_gain": 0,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 47000.0,
+   "saving_now": 900.0,
+   "future_cost_if_recovers": 900.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 15000,
+   "rate_pct": 15,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 32000.0,
+   "saving_now": 2700.0,
+   "future_cost_if_recovers": 2700.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 15000,
+   "rate_pct": 20,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 32000.0,
+   "saving_now": 3600.0,
+   "future_cost_if_recovers": 3600.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 15000,
+   "rate_pct": 30,
+   "offset_gain": 15000,
+   "offset_ordinary": 3000.0,
+   "carried_forward": 32000.0,
+   "saving_now": 5400.0,
+   "future_cost_if_recovers": 5400.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 50000,
+   "rate_pct": 15,
+   "offset_gain": 50000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 7500.0,
+   "future_cost_if_recovers": 7500.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 50000,
+   "rate_pct": 20,
+   "offset_gain": 50000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 10000.0,
+   "future_cost_if_recovers": 10000.0,
+   "net_if_same_rate": 0.0
+  },
+  {
+   "loss": 50000,
+   "gain": 50000,
+   "rate_pct": 30,
+   "offset_gain": 50000,
+   "offset_ordinary": 0,
+   "carried_forward": 0,
+   "saving_now": 15000.0,
+   "future_cost_if_recovers": 15000.0,
+   "net_if_same_rate": 0.0
+  }
+ ]
+}

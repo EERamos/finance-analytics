@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "source": "yfinance (Yahoo Finance), niveles de cierre",
+    "generated_by": "risk/options_iv.py",
+    "cutoff": "2026-12-11",
+    "starts": {
+      "VIX9D": "2011-01-04",
+      "VIX": "1990-01-02",
+      "VIX3M": "2006-07-17",
+      "VIX6M": "2008-01-02"
+    },
+    "tenors_days": {
+      "VIX9D": 9,
+      "VIX": 30,
+      "VIX3M": 90,
+      "VIX6M": 180
+    },
+    "note": "VIX = IV del S&P 500; no es IV de SOXL ni de una acción"
+  },
+  "common_start": "2011-01-04",
+  "n_common": 4009,
+  "latest": {
+    "date": "2026-12-11",
+    "values": {
+      "VIX9D": 23.29,
+      "VIX": 23.25,
+      "VIX3M": 24.22,
+      "VIX6M": 24.89
+    }
+  },
+  "median_curve": {
+    "VIX9D": 15.28,
+    "VIX": 16.44,
+    "VIX3M": 18.75,
+    "VIX6M": 20.39
+  },
+  "crisis_example": {
+    "date": "2020-03-16",
+    "values": {
+      "VIX9D": 106.66,
+      "VIX": 82.69,
+      "VIX3M": 67.7,
+      "VIX6M": 55.4
+    }
+  },
+  "calm_example": {
+    "date": "2017-11-03",
+    "values": {
+      "VIX9D": 7.84,
+      "VIX": 9.14,
+      "VIX3M": 12.42,
+      "VIX6M": 14.81
+    }
+  },
+  "median_contango_curve": {
+    "VIX9D": 14.85,
+    "VIX": 16.06,
+    "VIX3M": 18.32,
+    "VIX6M": 20.05
+  },
+  "median_inverted_curve": {
+    "VIX9D": 29.62,
+    "VIX": 27.29,
+    "VIX3M": 25.57,
+    "VIX6M": 25.15
+  },
+  "stats": {
+    "slope_vix3m_minus_vix_now": 0.97,
+    "slope_median": 2.07,
+    "slope_percentile_now": 18.6,
+    "pct_days_contango_slope_pos": 92.2,
+    "pct_days_inverted_slope_neg": 7.7,
+    "pct_days_front_up_vix_gt_vix9d": 73.3,
+    "pct_days_fully_upward": 71.8,
+    "pct_days_fully_downward": 4.4,
+    "vix_median_common": 16.44,
+    "vix_max_common": 82.69,
+    "vix_min_common": 9.14
+  },
+  "payoff_reference": {
+    "call": {
+      "breakevens": [
+        105.0
+      ],
+      "at_spot": {
+        "80": -5.0,
+        "90": -5.0,
+        "100": -5.0,
+        "110": 5.0,
+        "120": 15.0
+      }
+    },
+    "put": {
+      "breakevens": [
+        95.0
+      ],
+      "at_spot": {
+        "80": 15.0,
+        "90": 5.0,
+        "100": -5.0,
+        "110": -5.0,
+        "120": -5.0
+      }
+    },
+    "straddle": {
+      "breakevens": [
+        90.0,
+        110.0
+      ],
+      "at_spot": {
+        "80": 10.0,
+        "90": 0.0,
+        "100": -10.0,
+        "110": 0.0,
+        "120": 10.0
+      }
+    }
+  }
+}

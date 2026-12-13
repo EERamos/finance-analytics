@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "source": "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza",
+    "generated_by": "risk/vol_targeting.py",
+    "cutoff": "2026-12-11",
+    "cost_bp_on_weight_change": 10.0,
+    "rv_window_sessions": 21,
+    "rule": "w_t = min(1, objetivo / RV21 hasta t-1); resto efectivo 0%; sin apalancamiento",
+    "spy_period": "historia completa tras calentar RV",
+    "soxl_period": "desde 2010-04-16 (RV calentada con precios previos)"
+  },
+  "assets": {
+    "SPY": {
+      "targets_pct": [
+        10.0,
+        15.0,
+        20.0
+      ],
+      "rows": [
+        {
+          "target_vol_pct": null,
+          "start": "1993-03-03",
+          "end": "2026-12-11",
+          "n_days": 8504,
+          "final_multiple": 28.641,
+          "cagr_pct": 10.44,
+          "vol_pct": 18.57,
+          "sharpe": 0.628,
+          "max_drawdown_pct": -55.2,
+          "max_dd_date": "2009-03-09",
+          "mean_weight": 1.0,
+          "median_weight": 1.0,
+          "pct_days_full_weight": 100.0,
+          "pct_days_weight_below_half": 0.0,
+          "turnover_per_year": 0.03,
+          "total_cost_drag_pct_of_capital": 0.1
+        },
+        {
+          "target_vol_pct": 10.0,
+          "start": "1993-03-03",
+          "end": "2026-12-11",
+          "n_days": 8504,
+          "final_multiple": 9.585,
+          "cagr_pct": 6.92,
+          "vol_pct": 10.24,
+          "sharpe": 0.706,
+          "max_drawdown_pct": -34.2,
+          "max_dd_date": "2003-03-11",
+          "mean_weight": 0.727,
+          "median_weight": 0.75,
+          "pct_days_full_weight": 27.6,
+          "pct_days_weight_below_half": 22.5,
+          "turnover_per_year": 4.22,
+          "total_cost_drag_pct_of_capital": 14.26
+        },
+        {
+          "target_vol_pct": 15.0,
+          "start": "1993-03-03",
+          "end": "2026-12-11",
+          "n_days": 8504,
+          "final_multiple": 16.696,
+          "cagr_pct": 8.69,
+          "vol_pct": 13.24,
+          "sharpe": 0.697,
+          "max_drawdown_pct": -45.1,
+          "max_dd_date": "2003-03-11",
+          "mean_weight": 0.879,
+          "median_weight": 1.0,
+          "pct_days_full_weight": 58.6,
+          "pct_days_weight_below_half": 6.2,
+          "turnover_per_year": 2.6,
+          "total_cost_drag_pct_of_capital": 8.79
+        },
+        {
+          "target_vol_pct": 20.0,
+          "start": "1993-03-03",
+          "end": "2026-12-11",
+          "n_days": 8504,
+          "final_multiple": 22.79,
+          "cagr_pct": 9.7,
+          "vol_pct": 15.11,
+          "sharpe": 0.689,
+          "max_drawdown_pct": -49.2,
+          "max_dd_date": "2003-03-11",
+          "mean_weight": 0.945,
+          "median_weight": 1.0,
+          "pct_days_full_weight": 77.6,
+          "pct_days_weight_below_half": 2.5,
+          "turnover_per_year": 1.49,
+          "total_cost_drag_pct_of_capital": 5.04
+        }
+      ]
+    },
+    "SOXL": {
+      "targets_pct": [
+        30.0,
+        50.0,
+        70.0
+      ],
+      "rows": [
+        {
+          "target_vol_pct": null,
+          "start": "2010-04-16",
+          "end": "2026-12-11",
+          "n_days": 4190,
+          "final_multiple": 42.687,
+          "cagr_pct": 25.28,
+          "vol_pct": 94.54,
+          "sharpe": 0.718,
+          "max_drawdown_pct": -90.5,
+          "max_dd_date": "2022-10-14",
+          "mean_weight": 1.0,
+          "median_weight": 1.0,
+          "pct_days_full_weight": 100.0,
+          "pct_days_weight_below_half": 0.0,
+          "turnover_per_year": 0.06,
+          "total_cost_drag_pct_of_capital": 0.1
+        },
+        {
+          "target_vol_pct": 30.0,
+          "start": "2010-04-16",
+          "end": "2026-12-11",
+          "n_days": 4190,
+          "final_multiple": 26.417,
+          "cagr_pct": 21.72,
+          "vol_pct": 32.66,
+          "sharpe": 0.767,
+          "max_drawdown_pct": -41.4,
+          "max_dd_date": "2025-04-08",
+          "mean_weight": 0.422,
+          "median_weight": 0.404,
+          "pct_days_full_weight": 1.2,
+          "pct_days_weight_below_half": 69.3,
+          "turnover_per_year": 4.05,
+          "total_cost_drag_pct_of_capital": 6.74
+        },
+        {
+          "target_vol_pct": 50.0,
+          "start": "2010-04-16",
+          "end": "2026-12-11",
+          "n_days": 4190,
+          "final_multiple": 80.224,
+          "cagr_pct": 30.12,
+          "vol_pct": 52.51,
+          "sharpe": 0.767,
+          "max_drawdown_pct": -61.3,
+          "max_dd_date": "2012-10-24",
+          "mean_weight": 0.673,
+          "median_weight": 0.673,
+          "pct_days_full_weight": 13.2,
+          "pct_days_weight_below_half": 29.7,
+          "turnover_per_year": 4.96,
+          "total_cost_drag_pct_of_capital": 8.26
+        },
+        {
+          "target_vol_pct": 70.0,
+          "start": "2010-04-16",
+          "end": "2026-12-11",
+          "n_days": 4190,
+          "final_multiple": 125.144,
+          "cagr_pct": 33.64,
+          "vol_pct": 66.99,
+          "sharpe": 0.772,
+          "max_drawdown_pct": -75.2,
+          "max_dd_date": "2025-04-08",
+          "mean_weight": 0.831,
+          "median_weight": 0.943,
+          "pct_days_full_weight": 44.8,
+          "pct_days_weight_below_half": 7.4,
+          "turnover_per_year": 3.53,
+          "total_cost_drag_pct_of_capital": 5.87
+        }
+      ]
+    }
+  }
+}

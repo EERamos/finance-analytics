@@ -1,0 +1,11 @@
+# Dependencias fijadas a las versiones con las que se generaron los
+# resultados publicados (ola 6, 2026-12-13, Python 3.12).
+# Solo se usan estas cinco (xlrd solo lee el .xls de Shiller, ola 7); pyproject.toml declara extras históricos
+# (seaborn/scipy/sklearn/jupyter) que ningún script importa: no hacen
+# falta para reproducir. Actualizar una versión exige re-correr
+# `make test` y comparar outputs/*.json antes de publicar cifras nuevas.
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+yfinance==1.8.0
+xlrd==2.0.2
