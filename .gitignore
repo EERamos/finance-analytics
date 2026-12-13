@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+# data caches (regenerable, often large)
+**/cache/
+*.parquet
+*.pkl
+.DS_Store
+.env
