@@ -1,0 +1,80 @@
+{
+  "corte": "2026-12-13",
+  "fuente": "Yahoo Finance vía yfinance, precios ajustados, retornos diarios",
+  "correlacion_vs_spy": {
+    "3 meses": {
+      "BTC-USD": 0.52,
+      "GLD": 0.49,
+      "MXN=X": 0.03,
+      "SPY": 1.0,
+      "TLT": -0.15,
+      "XLP": 0.04
+    },
+    "6 meses": {
+      "BTC-USD": 0.47,
+      "GLD": 0.52,
+      "MXN=X": -0.01,
+      "SPY": 1.0,
+      "TLT": 0.08,
+      "XLP": -0.06
+    },
+    "1 año": {
+      "BTC-USD": 0.49,
+      "GLD": 0.4,
+      "MXN=X": -0.04,
+      "SPY": 1.0,
+      "TLT": 0.08,
+      "XLP": 0.01
+    }
+  },
+  "matriz_1a": {
+    "BTC-USD": {
+      "BTC-USD": 1.0,
+      "GLD": 0.31,
+      "MXN=X": 0.01,
+      "SPY": 0.49,
+      "TLT": -0.03,
+      "XLP": -0.06
+    },
+    "GLD": {
+      "BTC-USD": 0.31,
+      "GLD": 1.0,
+      "MXN=X": -0.1,
+      "SPY": 0.4,
+      "TLT": 0.15,
+      "XLP": 0.02
+    },
+    "MXN=X": {
+      "BTC-USD": 0.01,
+      "GLD": -0.1,
+      "MXN=X": 1.0,
+      "SPY": -0.04,
+      "TLT": 0.13,
+      "XLP": 0.08
+    },
+    "SPY": {
+      "BTC-USD": 0.49,
+      "GLD": 0.4,
+      "MXN=X": -0.04,
+      "SPY": 1.0,
+      "TLT": 0.08,
+      "XLP": 0.01
+    },
+    "TLT": {
+      "BTC-USD": -0.03,
+      "GLD": 0.15,
+      "MXN=X": 0.13,
+      "SPY": 0.08,
+      "TLT": 1.0,
+      "XLP": 0.26
+    },
+    "XLP": {
+      "BTC-USD": -0.06,
+      "GLD": 0.02,
+      "MXN=X": 0.08,
+      "SPY": 0.01,
+      "TLT": 0.26,
+      "XLP": 1.0
+    }
+  }
+}

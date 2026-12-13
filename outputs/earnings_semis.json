@@ -1,0 +1,104 @@
+{
+  "generado_utc": "2026-12-13T20:08:53+00:00",
+  "fuente": "Yahoo Finance vía yfinance (calendario de earnings; fechas estimadas por la fuente, pueden cambiar)",
+  "eventos": [
+    {
+      "ticker": "MU",
+      "nombre": "Micron",
+      "fecha": "2026-12-17",
+      "eps_consenso": 38.3243,
+      "ingresos_consenso_usd": 61987453200
+    },
+    {
+      "ticker": "TSM",
+      "nombre": "TSMC",
+      "fecha": "2027-01-14",
+      "eps_consenso": 5.1641,
+      "ingresos_consenso_usd": 1710372945580
+    },
+    {
+      "ticker": "TXN",
+      "nombre": "Texas Instruments",
+      "fecha": "2027-01-26",
+      "eps_consenso": 2.65963,
+      "ingresos_consenso_usd": 6067507350
+    },
+    {
+      "ticker": "ASML",
+      "nombre": "ASML",
+      "fecha": "2027-01-27",
+      "eps_consenso": 15.38838,
+      "ingresos_consenso_usd": 14815250410
+    },
+    {
+      "ticker": "LRCX",
+      "nombre": "Lam Research",
+      "fecha": "2027-01-27",
+      "eps_consenso": 2.34941,
+      "ingresos_consenso_usd": 8643520980
+    },
+    {
+      "ticker": "KLAC",
+      "nombre": "KLA",
+      "fecha": "2027-01-28",
+      "eps_consenso": 1.4492,
+      "ingresos_consenso_usd": 4720182520
+    },
+    {
+      "ticker": "INTC",
+      "nombre": "Intel",
+      "fecha": "2027-01-28",
+      "eps_consenso": 0.24892,
+      "ingresos_consenso_usd": 15617554360
+    },
+    {
+      "ticker": "AMD",
+      "nombre": "AMD",
+      "fecha": "2027-02-02",
+      "eps_consenso": 2.93078,
+      "ingresos_consenso_usd": 17056738549
+    },
+    {
+      "ticker": "ARM",
+      "nombre": "Arm",
+      "fecha": "2027-02-03",
+      "eps_consenso": 0.56353,
+      "ingresos_consenso_usd": 1538284740
+    },
+    {
+      "ticker": "QCOM",
+      "nombre": "Qualcomm",
+      "fecha": "2027-02-03",
+      "eps_consenso": 2.25456,
+      "ingresos_consenso_usd": 10821305400
+    },
+    {
+      "ticker": "AMAT",
+      "nombre": "Applied Materials",
+      "fecha": "2027-02-11",
+      "eps_consenso": 4.36824,
+      "ingresos_consenso_usd": 11121643790
+    },
+    {
+      "ticker": "NVDA",
+      "nombre": "NVIDIA",
+      "fecha": "2027-02-24",
+      "eps_consenso": 2.86961,
+      "ingresos_consenso_usd": 130265250480
+    },
+    {
+      "ticker": "AVGO",
+      "nombre": "Broadcom",
+      "fecha": "2027-03-03",
+      "eps_consenso": 3.82818,
+      "ingresos_consenso_usd": 38797154780
+    },
+    {
+      "ticker": "MRVL",
+      "nombre": "Marvell",
+      "fecha": "2027-03-04",
+      "eps_consenso": 1.47227,
+      "ingresos_consenso_usd": 3895483880
+    }
+  ]
+}

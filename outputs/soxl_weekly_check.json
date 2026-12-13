@@ -1,7 +1,7 @@
 {
   "corte": "2026-12-11",
-  "generado_utc": "2026-12-13T19:06:53+00:00",
-  "fuente": "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza",
+  "generado_utc": "2026-12-13T20:09:03+00:00",
+  "fuente": "yfinance (Yahoo Finance, precios ajustados)",
   "proxy": "SMH como proxy del índice de semiconductores (no es el índice exacto de SOXL)",
   "precios": {
     "SOXL": 33.73,
