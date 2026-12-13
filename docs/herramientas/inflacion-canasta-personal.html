@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu inflación personal: la canasta que sí compras | Finance Analytics</title><meta name="description" content="Calculadora de inflación personal: pondera cuánto sube cada parte de tu gasto y obtén tu inflación y tu gasto futuro. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/inflacion-canasta-personal.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Tu inflación personal: la canasta que sí compras"><meta property="og:description" content="Calculadora de inflación personal: pondera cuánto sube cada parte de tu gasto y obtén tu inflación y tu gasto futuro. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/inflacion-canasta-personal.html">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls input,.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.help{font-size:15px;color:var(--ink-soft);margin:4px 0 0}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales en México</p><h1>La inflación oficial <em>no es la tuya.</em></h1><p class="lede"><strong>En simple:</strong> la inflación oficial promedia la canasta de todo el país. La tuya depende de en qué gastas tú: si casi todo se te va en renta y comida, tu inflación es la de la renta y la comida.</p><p class="lede" style="margin-top:14px">Ejemplo: gastas $32,000 al mes entre comida, vivienda, transporte, salud y otros, con subidas supuestas de 3.5% a 7%: tu inflación personal ronda 4.8%, y en 5 años ese mismo nivel de vida costaría unos $40,500 al mes.</p><dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>gasto mensual hoy</dt></div><div><dd id="bn1">—</dd><dt>tu inflación personal</dt></div><div><dd id="bn2">—</dd><dt>gasto en 1 año</dt></div><div><dd id="bn3">—</dd><dt>gasto en 5 años</dt></div></dl></section>
+<section class="section" id="calculadora"><h2>La calculadora</h2>
+<p>Escribe tu gasto por categoría y cuánto crees que sube cada una al año. La herramienta pondera: pesa más lo que más gastas.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="alimentos">Alimentos (pesos/mes)</label><input type="number" id="alimentos" step="500" value="8000"><label for="infAlimentos">Subida anual alimentos (%)</label><input type="number" id="infAlimentos" step="0.5" value="6"><label for="vivienda">Vivienda (pesos/mes)</label><input type="number" id="vivienda" step="500" value="12000"><label for="infVivienda">Subida anual vivienda (%)</label><input type="number" id="infVivienda" step="0.5" value="4"><label for="transporte">Transporte (pesos/mes)</label><input type="number" id="transporte" step="500" value="4000"><label for="infTransporte">Subida anual transporte (%)</label><input type="number" id="infTransporte" step="0.5" value="5"><label for="salud">Salud (pesos/mes)</label><input type="number" id="salud" step="500" value="3000"><label for="infSalud">Subida anual salud (%)</label><input type="number" id="infSalud" step="0.5" value="7"><label for="otros">Otros (pesos/mes)</label><input type="number" id="otros" step="500" value="5000"><label for="infOtros">Subida anual otros (%)</label><input type="number" id="infOtros" step="0.5" value="3.5">
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Gasto de hoy contra gasto futuro <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Gasto de hoy contra gasto futuro"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2>La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Inflación personal = Σ (gasto de cada categoría × su subida) ÷ gasto total. Gasto futuro = cada categoría compuesta a su subida.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>Las subidas son tus supuestos, no pronósticos: un año la comida se dispara y al siguiente no. Y tu canasta cambia con tu vida (hijos, mudanza, coche), así que tu inflación personal también.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>La inflación oficial (INPC) la publica el INEGI en inegi.org.mx; esta herramienta no la reproduce, solo pondera tus supuestos editables por categoría.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni legal. Es una estimación con tus supuestos editables, no una promesa ni el cálculo oficial de ninguna institución. Verifica tu caso concreto (SAT, IMSS, tu banco o tu empleador) antes de decidir.</p></section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+function calcCanasta(a,ia,v,iv,t,it,s,is,o,io){
+  var cats=[["Alimentos",a,ia],["Vivienda",v,iv],["Transporte",t,it],
+    ["Salud",s,is],["Otros",o,io]];
+  var total=cats.reduce(function(x,c){return x+c[1]},0);
+  var en1=cats.reduce(function(x,c){return x+c[1]*(1+c[2]/100)},0);
+  var en5=cats.reduce(function(x,c){return x+c[1]*Math.pow(1+c[2]/100,5)},0);
+  return {total:total,inflacion:total>0?(en1/total-1)*100:0,en1:en1,en5:en5,
+    categorias:cats.map(function(c){return [c[0],c[1],c[2],total>0?c[1]/total*100:0];}),
+    barras:[["Hoy",total,"#14532d"],["En 1 año",en1,"#b45f2f"],["En 5 años",en5,"#3d7ea6"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var fmt2=function(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n,d){return n.toFixed(d===undefined?1:d)+"%"};
+var num=function(n,d){return n.toLocaleString("es-MX",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tiempo=function(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+var ids=['alimentos', 'infAlimentos', 'vivienda', 'infVivienda', 'transporte', 'infTransporte', 'salud', 'infSalud', 'otros', 'infOtros'];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||190;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-250));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);x.fillStyle="#191d17";
+    x.fillText(b[0]+" · "+b[3],w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+  var r=calcCanasta(+$("alimentos").value||0,+$("infAlimentos").value||0,+$("vivienda").value||0,+$("infVivienda").value||0,+$("transporte").value||0,+$("infTransporte").value||0,+$("salud").value||0,+$("infSalud").value||0,+$("otros").value||0,+$("infOtros").value||0);
+  $("bn0").textContent=fmt(r.total);$("bn1").textContent=pct(r.inflacion);
+  $("bn2").textContent=fmt(r.en1);$("bn3").textContent=fmt(r.en5);
+  r.barras=r.barras.map(function(b){return [b[0],b[1],b[2],fmt(b[1])]});
+  $("lectura").textContent="Si tu ingreso no sube al menos "+pct(r.inflacion)+" al año, cada año compras un poco menos con el mismo sueldo. Esa es la vara contra la que medir aumentos y rendimientos.";
+  $("tabla").innerHTML="<caption>Tu canasta, categoría por categoría</caption><thead><tr><th>Categoría</th><th>Gasto</th><th>Subida supuesta</th><th>Peso en tu gasto</th></tr></thead><tbody>"+
+    r.categorias.map(function(c){return "<tr><td>"+c[0]+"</td><td>"+fmt(c[1])+"</td><td>"+pct(c[2])+"</td><td>"+pct(c[3])+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+ids.forEach(function(id){$(""+id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

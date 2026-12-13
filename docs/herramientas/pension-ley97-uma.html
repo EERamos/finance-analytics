@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pensión Ley 97 e UMA: una cuenta simple | Finance Analytics</title><meta name="description" content="Estimación simple de pensión Ley 97 del IMSS: saldo Afore convertido a mensualidad, en pesos y en UMA, con semanas requeridas editables. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/pension-ley97-uma.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Pensión Ley 97 e UMA: una cuenta simple"><meta property="og:description" content="Estimación simple de pensión Ley 97 del IMSS: saldo Afore convertido a mensualidad, en pesos y en UMA, con semanas requeridas editables. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/pension-ley97-uma.html">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls input,.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.help{font-size:15px;color:var(--ink-soft);margin:4px 0 0}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales en México</p><h1>¿Cuánto pagaría <em>tu Afore?</em></h1><p class="lede"><strong>En simple:</strong> si empezaste a cotizar después de julio de 1997, tu pensión sale de lo que juntes en tu Afore. Al retirarte, ese saldo se convierte en pagos mensuales: entre más saldo y más años de pago, cambia la mensualidad.</p><p class="lede" style="margin-top:14px">Ejemplo: saldo de $1,200,000 repartido en 25 años con rendimiento supuesto de 3% anual da unos $5,665 al mes, cerca de 1.6 UMA mensuales.</p><dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>saldo en tu Afore</dt></div><div><dd id="bn1">—</dd><dt>mensualidad estimada</dt></div><div><dd id="bn2">—</dd><dt>en UMA / mes</dt></div><div><dd id="bn3">—</dd><dt>semanas que te faltan</dt></div></dl></section>
+<section class="section" id="calculadora"><h2>La calculadora</h2>
+<p>Cuenta simple y honesta: convierte tu saldo en una mensualidad tipo retiro programado. Las semanas requeridas y la UMA son editables porque cambian con la ley y cada año.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="saldo">Saldo en tu Afore (pesos)</label><input type="number" id="saldo" step="50000" value="1200000"><p class="help">El de tu estado de cuenta, o el que proyectes.</p><label for="semanas">Semanas cotizadas</label><input type="number" id="semanas" step="10" value="1200"><p class="help">Las que llevas o esperas juntar.</p><label for="requeridas">Semanas requeridas (supuesto editable)</label><input type="number" id="requeridas" step="5" value="875"><p class="help">Suben cada año tras la reforma de 2020; verifica el requisito vigente en el IMSS.</p><label for="umaMes">UMA mensual (pesos)</label><input type="number" id="umaMes" step="1" value="3566.22"><p class="help">UMA 2026 mensual según INEGI, citada en este sitio. Editable.</p><label for="rend">Rendimiento anual supuesto en el retiro (%)</label><input type="number" id="rend" step="0.5" value="3"><label for="anios">Años de pago supuestos</label><input type="number" id="anios" step="1" value="25"><p class="help">Más años = mensualidad menor, pero por más tiempo.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Saldo contra mensualidad × 12 <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Saldo contra mensualidad × 12"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2>La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Mensualidad = saldo × r ÷ (1 − (1+r)^−meses), con r = rendimiento mensual supuesto. En UMA = mensualidad ÷ UMA mensual.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>No modela la pensión garantizada, la renta vitalicia con aseguradora, asignaciones familiares, ni el complemento del Fondo de Pensiones para el Bienestar. La edad (cesantía a los 60, vejez a los 65) y tus semanas reales cambian todo: esto ordena la magnitud, no promete una pensión.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Ley del Seguro Social, régimen Ley 97 (cuenta individual en Afore; cesantía en edad avanzada y vejez). Semanas requeridas: supuesto editable, verifica el vigente en imss.gob.mx y tu constancia en consar.gob.mx. UMA 2026: $3,566.22 mensual (INEGI).</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni legal. Es una estimación con tus supuestos editables, no una promesa ni el cálculo oficial de ninguna institución. Verifica tu caso concreto (SAT, IMSS, tu banco o tu empleador) antes de decidir.</p></section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+function calcPension97(saldo,semanas,requeridas,umaMes,rend,anios){
+  var n=Math.max(1,Math.round(anios*12)), r=Math.pow(1+rend/100,1/12)-1;
+  var mensualidad=r>0?saldo*r/(1-Math.pow(1+r,-n)):saldo/n;
+  return {saldo:saldo,mensualidad:mensualidad,enUma:umaMes>0?mensualidad/umaMes:0,
+    faltan:Math.max(0,requeridas-semanas),
+    escenarios:[20,25,30].map(function(a){var m=a*12;
+      return [a,r>0?saldo*r/(1-Math.pow(1+r,-m)):saldo/m];}),
+    barras:[["Saldo",saldo,"#14532d"],["Mensualidad × 12",mensualidad*12,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var fmt2=function(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n,d){return n.toFixed(d===undefined?1:d)+"%"};
+var num=function(n,d){return n.toLocaleString("es-MX",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tiempo=function(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+var ids=['saldo', 'semanas', 'requeridas', 'umaMes', 'rend', 'anios'];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||190;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-250));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);x.fillStyle="#191d17";
+    x.fillText(b[0]+" · "+b[3],w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+  var r=calcPension97(+$("saldo").value||0,+$("semanas").value||0,+$("requeridas").value||0,+$("umaMes").value||0,+$("rend").value||0,+$("anios").value||0);
+  $("bn0").textContent=fmt(r.saldo);$("bn1").textContent=fmt(r.mensualidad);
+  $("bn2").textContent=num(r.enUma,2);$("bn3").textContent=num(r.faltan);
+  r.barras=r.barras.map(function(b){return [b[0],b[1],b[2],fmt(b[1])]});
+  $("lectura").textContent=r.faltan>0?("Con tus supuestos te faltan "+num(r.faltan)+" semanas para el requisito que pusiste: sin cumplirlo no hay pensión por esta vía, aunque tengas saldo."):("Cumples las semanas de tu supuesto. Ojo: la mensualidad real depende de la modalidad (retiro programado o renta vitalicia) y de la pensión garantizada que aplique.");
+  $("tabla").innerHTML="<caption>Mensualidad según años de pago</caption><thead><tr><th>Años</th><th>Mensualidad</th></tr></thead><tbody>"+
+    r.escenarios.map(function(e){return "<tr><td>"+e[0]+"</td><td>"+fmt(e[1])+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+ids.forEach(function(id){$(""+id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

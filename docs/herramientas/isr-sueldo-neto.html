@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sueldo neto estimado: ISR e IMSS en México | Finance Analytics</title><meta name="description" content="Estimación de sueldo neto en México: ISR con la tarifa anual 2026 del art. 152 LISR, cuotas IMSS supuestas y subsidio editable. Estimación, no nómina oficial.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/isr-sueldo-neto.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Sueldo neto estimado: ISR e IMSS en México"><meta property="og:description" content="Estimación de sueldo neto en México: ISR con la tarifa anual 2026 del art. 152 LISR, cuotas IMSS supuestas y subsidio editable. Estimación, no nómina oficial."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/isr-sueldo-neto.html">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls input,.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.help{font-size:15px;color:var(--ink-soft);margin:4px 0 0}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales en México</p><h1>Del sueldo bruto <em>al que llega.</em></h1><p class="lede"><strong>En simple:</strong> tu sueldo bruto no es el que llega a tu cuenta. De ahí salen el ISR (impuesto sobre la renta) y tus cuotas del IMSS. Esta herramienta estima ambos para que veas el neto aproximado.</p><p class="lede" style="margin-top:14px">Ejemplo: sueldo de $35,000: el ISR estimado ronda $5,588 al mes y, con cuotas IMSS supuestas de 2.5% ($875), el neto queda cerca de $28,537.</p><dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>sueldo bruto</dt></div><div><dd id="bn1">—</dd><dt>ISR estimado / mes</dt></div><div><dd id="bn2">—</dd><dt>IMSS supuesto / mes</dt></div><div><dd id="bn3">—</dd><dt>neto estimado</dt></div></dl></section>
+<section class="section" id="calculadora"><h2>La calculadora</h2>
+<p>Es una <strong>estimación</strong>, no tu recibo de nómina: el ISR se aproxima anualizando tu sueldo con la tarifa 2026 y dividiendo entre 12. Ajusta IMSS, subsidio y otros descuentos a tu caso.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="sueldo">Sueldo mensual bruto (pesos)</label><input type="number" id="sueldo" step="1000" value="35000"><label for="imss">Cuotas IMSS del trabajador supuestas (%)</label><input type="number" id="imss" step="0.1" value="2.5"><p class="help">Supuesto editable: depende de tu salario base de cotización y prestaciones.</p><label for="subsidio">Subsidio para el empleo (pesos/mes)</label><input type="number" id="subsidio" step="10" value="0"><p class="help">Si te toca, escríbelo: resta del ISR. Editable.</p><label for="otros">Otros descuentos (pesos/mes)</label><input type="number" id="otros" step="100" value="0"><p class="help">Caja de ahorro, crédito Infonavit, etc.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Bruto contra neto <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Bruto contra neto"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2>La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">ISR mensual estimado ≈ tarifa anual 2026 (sueldo × 12) ÷ 12 − subsidio. Neto = bruto − ISR − IMSS − otros descuentos.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>Tu patrón retiene con la tarifa mensual del art. 96 LISR y ajusta al cierre del año; prestaciones exentas (aguinaldo, prima vacacional), horas extra, bonos y tu salario base de cotización mueven el resultado. Úsalo para ordenar ideas, no para reclamar centavos.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>LISR arts. 94 y 96 (ingresos por salarios y retención mensual) y art. 152 (tarifa anual); tarifa 2026 del Anexo 8 de la Resolución Miscelánea Fiscal, la misma citada en la herramienta de retiro de este sitio. Reglas y calculadoras oficiales: sat.gob.mx. Cuotas IMSS: supuesto editable, verifica en imss.gob.mx.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni legal. Es una estimación con tus supuestos editables, no una promesa ni el cálculo oficial de ninguna institución. Verifica tu caso concreto (SAT, IMSS, tu banco o tu empleador) antes de decidir.</p></section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+var TARIFA_2026=[[0.01,0,1.92],[10135.12,194.59,6.40],[86022.12,5051.37,10.88],
+ [151176.20,12140.13,16.00],[175735.67,16069.64,17.92],[210403.70,22282.14,21.36],
+ [424353.98,67981.92,23.52],[668840.15,125485.07,30.00],[1276925.99,307910.81,32.00],
+ [1702567.98,444116.23,34.00],[5107703.93,1601862.46,35.00]];
+function isrAnual2026(base){if(!(base>0))return 0;var t=TARIFA_2026[0];
+  for(var i=0;i<TARIFA_2026.length;i++)if(base>=TARIFA_2026[i][0])t=TARIFA_2026[i];
+  return t[1]+(base-t[0])*t[2]/100;}
+function calcSueldoNeto(sueldo,imssPct,subsidio,otros){
+  var isr=Math.max(0,isrAnual2026(sueldo*12)/12-subsidio);
+  var imss=sueldo*imssPct/100, neto=sueldo-isr-imss-otros;
+  return {bruto:sueldo,isr:isr,imss:imss,neto:neto,
+    tasaEfectiva:sueldo>0?isr/sueldo*100:0,
+    escenarios:[15000,25000,35000,50000,80000].map(function(s){
+      var i=Math.max(0,isrAnual2026(s*12)/12-subsidio);
+      return [s,i,s-i-s*imssPct/100-otros];}),
+    barras:[["Bruto",sueldo,"#14532d"],["ISR",isr,"#b45f2f"],["Neto",neto,"#3d7ea6"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var fmt2=function(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n,d){return n.toFixed(d===undefined?1:d)+"%"};
+var num=function(n,d){return n.toLocaleString("es-MX",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tiempo=function(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+var ids=['sueldo', 'imss', 'subsidio', 'otros'];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||190;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-250));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);x.fillStyle="#191d17";
+    x.fillText(b[0]+" · "+b[3],w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+  var r=calcSueldoNeto(+$("sueldo").value||0,+$("imss").value||0,+$("subsidio").value||0,+$("otros").value||0);
+  $("bn0").textContent=fmt(r.bruto);$("bn1").textContent=fmt(r.isr);
+  $("bn2").textContent=fmt(r.imss);$("bn3").textContent=fmt(r.neto);
+  r.barras=r.barras.map(function(b){return [b[0],b[1],b[2],fmt(b[1])]});
+  $("lectura").textContent="Tu tasa efectiva de ISR estimada es "+pct(r.tasaEfectiva)+": no pagas la tasa de tu tramo sobre todo el sueldo, solo sobre el excedente de cada tramo.";
+  $("tabla").innerHTML="<caption>Neto estimado según sueldo (mismos supuestos)</caption><thead><tr><th>Bruto</th><th>ISR / mes</th><th>Neto</th></tr></thead><tbody>"+
+    r.escenarios.map(function(e){return "<tr><td>"+fmt(e[0])+"</td><td>"+fmt(e[1])+"</td><td>"+fmt(e[2])+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+ids.forEach(function(id){$(""+id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

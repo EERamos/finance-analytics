@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crédito personal y CAT: el costo de verdad | Finance Analytics</title><meta name="description" content="Calculadora de crédito personal con CAT estimado: tasa, comisión y seguro convertidos al costo anual total. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/credito-personal-cat.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Crédito personal y CAT: el costo de verdad"><meta property="og:description" content="Calculadora de crédito personal con CAT estimado: tasa, comisión y seguro convertidos al costo anual total. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/credito-personal-cat.html">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls input,.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.help{font-size:15px;color:var(--ink-soft);margin:4px 0 0}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales en México</p><h1>La tasa no es <em>el costo.</em></h1><p class="lede"><strong>En simple:</strong> el CAT (costo anual total) junta en un solo número la tasa, las comisiones y el seguro. Es la forma honesta de comparar dos créditos: el CAT menor cuesta menos, aunque su tasa anunciada parezca igual.</p><p class="lede" style="margin-top:14px">Ejemplo: pides $50,000 a 24 meses con tasa de 36%, comisión de 3% y seguro de $100 al mes: pagas unos $3,052 mensuales y el CAT estimado ronda 53%.</p><dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>mensualidad total</dt></div><div><dd id="bn1">—</dd><dt>CAT estimado</dt></div><div><dd id="bn2">—</dd><dt>total que pagas</dt></div><div><dd id="bn3">—</dd><dt>costo del crédito</dt></div></dl></section>
+<section class="section" id="calculadora"><h2>La calculadora</h2>
+<p>Escribe la oferta tal cual te la dieron. La herramienta busca la tasa mensual que iguala lo que recibes con lo que pagas, y la anualiza: eso es el CAT.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="monto">Monto que pides (pesos)</label><input type="number" id="monto" step="5000" value="50000"><label for="plazo">Plazo (meses)</label><input type="number" id="plazo" step="6" value="24"><label for="tasa">Tasa anual nominal supuesta (%)</label><input type="number" id="tasa" step="1" value="36"><p class="help">La del contrato, editable.</p><label for="comision">Comisión de apertura (%)</label><input type="number" id="comision" step="0.5" value="3"><p class="help">Se descuenta de lo que recibes.</p><label for="seguro">Seguro u otros cargos (pesos/mes)</label><input type="number" id="seguro" step="50" value="100">
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Recibes contra pagas <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Recibes contra pagas"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2>La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">CAT: la tasa mensual i que cumple recibido = mensualidad × (1 − (1+i)^−plazo) ÷ i, anualizada como (1+i)^12 − 1.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>El CAT oficial tiene reglas exactas de cálculo y supuestos (por ejemplo, pagos puntuales). Este es un CAT estimado con tus números; el que manda es el del contrato. Multas por atraso no están incluidas.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Definición y metodología del CAT: Banco de México (banxico.org.mx) y CONDUSEF (condusef.gob.mx). Tasa, comisión y seguro: supuestos editables de tu oferta, sin afirmar condiciones de ninguna institución.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni legal. Es una estimación con tus supuestos editables, no una promesa ni el cálculo oficial de ninguna institución. Verifica tu caso concreto (SAT, IMSS, tu banco o tu empleador) antes de decidir.</p></section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+function calcPersonal(monto,plazo,tasa,comisionPct,seguroMes){
+  var r=tasa/100/12;
+  var pagoCredito=r>0?monto*r/(1-Math.pow(1+r,-plazo)):monto/plazo;
+  var pago=pagoCredito+seguroMes, recibido=monto*(1-comisionPct/100);
+  var lo=0,hi=1;
+  for(var i=0;i<200;i++){var mid=(lo+hi)/2;
+    var vp=mid>0?pago*(1-Math.pow(1+mid,-plazo))/mid:pago*plazo;
+    if(vp>recibido)lo=mid;else hi=mid;}
+  var cat=(Math.pow(1+(lo+hi)/2,12)-1)*100;
+  return {pago:pago,cat:cat,recibido:recibido,totalPagado:pago*plazo,
+    costo:pago*plazo-recibido,
+    escenarios:[12,24,36].map(function(p){var pg=r>0?monto*r/(1-Math.pow(1+r,-p)):monto/p;
+      return [p,pg+seguroMes,(pg+seguroMes)*p];}),
+    barras:[["Recibes",recibido,"#14532d"],["Pagas en total",pago*plazo,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var fmt2=function(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n,d){return n.toFixed(d===undefined?1:d)+"%"};
+var num=function(n,d){return n.toLocaleString("es-MX",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tiempo=function(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+var ids=['monto', 'plazo', 'tasa', 'comision', 'seguro'];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||190;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-250));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);x.fillStyle="#191d17";
+    x.fillText(b[0]+" · "+b[3],w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+  var r=calcPersonal(+$("monto").value||0,+$("plazo").value||0,+$("tasa").value||0,+$("comision").value||0,+$("seguro").value||0);
+  $("bn0").textContent=fmt(r.pago);$("bn1").textContent=pct(r.cat);
+  $("bn2").textContent=fmt(r.totalPagado);$("bn3").textContent=fmt(r.costo);
+  r.barras=r.barras.map(function(b){return [b[0],b[1],b[2],fmt(b[1])]});
+  $("lectura").textContent="Recibes "+fmt(r.recibido)+" (ya descontada la comisión) y devuelves "+fmt(r.totalPagado)+". El crédito te cuesta "+fmt(r.costo)+"; por eso el CAT ("+pct(r.cat)+") es mucho mayor que la tasa nominal.";
+  $("tabla").innerHTML="<caption>Mismo monto, distinto plazo</caption><thead><tr><th>Meses</th><th>Mensualidad</th><th>Total pagado</th></tr></thead><tbody>"+
+    r.escenarios.map(function(e){return "<tr><td>"+e[0]+"</td><td>"+fmt(e[1])+"</td><td>"+fmt(e[2])+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+ids.forEach(function(id){$(""+id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

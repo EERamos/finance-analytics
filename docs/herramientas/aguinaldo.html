@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aguinaldo: cuánto te toca y cómo repartirlo | Finance Analytics</title><meta name="description" content="Calculadora de aguinaldo en México: días, parte exenta de 30 UMA, ISR estimado y un plan para repartirlo. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/aguinaldo.html"><meta property="og:type" content="website"><meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Aguinaldo: cuánto te toca y cómo repartirlo"><meta property="og:description" content="Calculadora de aguinaldo en México: días, parte exenta de 30 UMA, ISR estimado y un plan para repartirlo. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/aguinaldo.html">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css"><style>.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls input,.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.help{font-size:15px;color:var(--ink-soft);margin:4px 0 0}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales en México</p><h1>Tu aguinaldo, <em>sin sorpresas.</em></h1><p class="lede"><strong>En simple:</strong> el aguinaldo es un pago extra de fin de año. La ley pide al menos 15 días de sueldo, pagados antes del 20 de diciembre, y una parte no paga impuesto.</p><p class="lede" style="margin-top:14px">Ejemplo: sueldo de $30,000 al mes y 15 días: el aguinaldo bruto es $15,000. Los primeros 30 UMA diarios ($3,519 con UMA de $117.31) van exentos; el resto paga ISR según tu tasa.</p><dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>aguinaldo bruto</dt></div><div><dd id="bn1">—</dd><dt>parte exenta</dt></div><div><dd id="bn2">—</dd><dt>ISR estimado</dt></div><div><dd id="bn3">—</dd><dt>neto para ti</dt></div></dl></section>
+<section class="section" id="calculadora"><h2>La calculadora</h2>
+<p>Mueve sueldo, días y meses trabajados. Abajo repartes el neto entre ahorro, deuda y gusto: tú decides los porcentajes, la herramienta solo hace la cuenta.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="sueldo">Sueldo mensual bruto (pesos)</label><input type="number" id="sueldo" step="1000" value="30000"><p class="help">Antes de impuestos.</p><label for="dias">Días de aguinaldo</label><input type="number" id="dias" step="1" value="15"><p class="help">El mínimo legal es 15; algunas empresas dan más.</p><label for="meses">Meses trabajados en el año</label><input type="number" id="meses" step="1" value="12"><p class="help">Si entraste a mitad de año, te toca la parte proporcional.</p><label for="uma">UMA diaria (pesos)</label><input type="number" id="uma" step="0.01" value="117.31"><p class="help">UMA 2026 según INEGI, citada en este sitio. Editable.</p><label for="tasa">Tu tasa marginal de ISR estimada (%)</label><input type="number" id="tasa" step="0.5" value="16"><p class="help">Supuesto editable: la tasa que paga tu último peso de sueldo.</p><label for="pAhorro">% para ahorro o inversión</label><input type="number" id="pAhorro" step="5" value="50"><label for="pDeuda">% para pagar deuda</label><input type="number" id="pDeuda" step="5" value="30"><p class="help">El resto va a gasto o gusto.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Bruto, exento y neto <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Bruto, exento y neto"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2>La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Aguinaldo bruto = sueldo diario × días × (meses trabajados ÷ 12). Exento = hasta 30 UMA diarias; ISR estimado = resto × tu tasa marginal.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>No sabe si tu sueldo es fijo o variable (con variable se promedia), ni tu retención exacta: tu patrón puede usar el procedimiento del reglamento del ISR, que reparte el impuesto distinto. Por eso la tasa es un supuesto tuyo.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Ley Federal del Trabajo, art. 87 (mínimo 15 días, antes del 20 de diciembre, parte proporcional si no cumpliste el año). LISR, art. 93, fracción XIV (exención de 30 UMA para gratificaciones anuales). UMA 2026: $117.31 diaria (INEGI), editable. Verifica en sat.gob.mx e inegi.org.mx/temas/uma.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni legal. Es una estimación con tus supuestos editables, no una promesa ni el cálculo oficial de ninguna institución. Verifica tu caso concreto (SAT, IMSS, tu banco o tu empleador) antes de decidir.</p></section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+function calcAguinaldo(sueldo,dias,meses,uma,tasa,pAhorro,pDeuda){
+  var bruto=sueldo/30*dias*Math.min(12,Math.max(0,meses))/12;
+  var exento=Math.min(bruto,30*uma), gravable=Math.max(0,bruto-exento);
+  var isr=gravable*tasa/100, neto=bruto-isr;
+  var ahorro=neto*pAhorro/100, deuda=neto*pDeuda/100, gasto=Math.max(0,neto-ahorro-deuda);
+  return {bruto:bruto,exento:exento,gravable:gravable,isr:isr,neto:neto,
+    ahorro:ahorro,deuda:deuda,gasto:gasto,
+    escenarios:[15,20,30].map(function(d){var b=sueldo/30*d*Math.min(12,Math.max(0,meses))/12;
+      var e=Math.min(b,30*uma);return [d,b,b-Math.max(0,b-e)*tasa/100];}),
+    barras:[["Bruto",bruto,"#14532d"],["Exento",exento,"#b45f2f"],["Neto",neto,"#3d7ea6"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var fmt2=function(n){return (n<0?"−$":"$")+Math.abs(n).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(n,d){return n.toFixed(d===undefined?1:d)+"%"};
+var num=function(n,d){return n.toLocaleString("es-MX",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+var tiempo=function(seg){seg=Math.round(seg);var h=Math.floor(seg/3600),m=Math.floor(seg%3600/60),s=seg%60;return (h>0?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0")};
+var ids=['sueldo', 'dias', 'meses', 'uma', 'tasa', 'pAhorro', 'pDeuda'];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||190;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-250));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);x.fillStyle="#191d17";
+    x.fillText(b[0]+" · "+b[3],w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+  var r=calcAguinaldo(+$("sueldo").value||0,+$("dias").value||0,+$("meses").value||0,+$("uma").value||0,+$("tasa").value||0,+$("pAhorro").value||0,+$("pDeuda").value||0);
+  $("bn0").textContent=fmt(r.bruto);$("bn1").textContent=fmt(r.exento);
+  $("bn2").textContent=fmt(r.isr);$("bn3").textContent=fmt(r.neto);
+  r.barras=r.barras.map(function(b){return [b[0],b[1],b[2],fmt(b[1])]});
+  $("lectura").textContent="De "+fmt(r.bruto)+" brutos, "+fmt(r.exento)+" van exentos (30 UMA) y "+fmt(r.gravable)+" pagan ISR a tu tasa supuesta. Plan: "+fmt(r.ahorro)+" a ahorro, "+fmt(r.deuda)+" a deuda y "+fmt(r.gasto)+" a gasto.";
+  $("tabla").innerHTML="<caption>Si tu empresa diera más días</caption><thead><tr><th>Días</th><th>Bruto</th><th>Neto estimado</th></tr></thead><tbody>"+
+    r.escenarios.map(function(e){return "<tr><td>"+e[0]+"</td><td>"+fmt(e[1])+"</td><td>"+fmt(e[2])+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+ids.forEach(function(id){$(""+id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>
