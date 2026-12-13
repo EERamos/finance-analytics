@@ -11717,3 +11717,14 @@ local. Sin dinero ni publicación social.
 
 Análisis y educación únicamente — no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
+
+## Cierre wave 3 + secciones + polish (2026-12-13)
+- Push completado en lotes por el límite del conector (último lote 9,
+  head remoto 33ba2048c8 al verificar). Secciones vivas HTTP 200:
+  raíz, /macro/ y /estrategias/.
+- 3 páginas HTML (raíz + 2 landings de sección) con cientos de análisis
+  en secciones interactivas; olas 1–55.
+- Verificación de cierre: audit_accessibility OK, test_wave55 OK,
+  node --check docs/app.js OK; spot-check humanizer en raíz: cero muletillas.
+- Sin captura visual en la VM; pendiente ojo humano desktop + móvil.
+  Análisis y educación únicamente, no asesoramiento de inversión.
