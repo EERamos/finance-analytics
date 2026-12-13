@@ -149,3 +149,1627 @@ footer nav{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-siz
 .controls.risk-controls{grid-template-columns:1fr 1fr}
 td .sub{display:block;font-size:12px;color:var(--ink-soft);font-weight:400}
 @media (max-width:860px){.controls.risk-controls{grid-template-columns:1fr}}
+
+/* ola 3: celda del mapa DCF cercana a los supuestos elegidos */
+td.hl-cell{outline:2.5px solid var(--ink);outline-offset:-2.5px;font-weight:700}
+
+/* ===== ola 4: polish editorial ===== */
+:root{--space:8px;--measure:72ch;--touch:44px}
+html{scroll-padding-top:18px}
+body{text-rendering:optimizeLegibility}
+main .section[id]{scroll-margin-top:14px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--green);color:var(--paper);
+  font-family:var(--mono);font-size:14px;padding:12px 18px;z-index:20}
+.skip-link:focus{left:12px;top:12px;color:var(--paper)}
+.progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;background:var(--green);
+  transform:scaleX(0);transform-origin:0 50%;z-index:15;pointer-events:none}
+/* nav: una línea deslizable en móvil, estado activo */
+.mast-nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mast-nav::-webkit-scrollbar{display:none}
+.mast-nav a{padding:6px 0;white-space:nowrap;transition:color .18s ease,border-color .18s ease}
+.mast-nav a.active{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+/* hero: índice de edición */
+.contents{margin:34px 0 30px;border-top:1px solid var(--rule);padding-top:16px}
+.contents-title{font-family:var(--mono);font-size:12px;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--green);margin:0 0 10px}
+.contents ol{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(2,1fr);gap:8px 36px}
+.contents a{color:var(--ink);text-decoration:none;font-size:18px;
+  border-bottom:1px solid transparent;transition:border-color .18s ease,color .18s ease}
+.contents a:hover{color:var(--green);border-bottom-color:var(--green)}
+.contents a span{font-family:var(--mono);font-size:13px;color:var(--green);
+  display:inline-block;min-width:64px}
+/* big numbers: dt semántico primero, cifra grande visualmente arriba */
+.big-numbers>div{display:flex;flex-direction:column}
+.big-numbers dd{order:1}
+.big-numbers dt{order:2}
+.greeks-numbers{grid-template-columns:repeat(3,1fr)}
+.greeks-numbers dd{font-size:clamp(28px,3.6vw,42px)}
+.conc-numbers{margin-top:26px}
+/* controles: objetivos táctiles y transiciones */
+.segmented button{min-height:var(--touch);transition:background .15s ease,color .15s ease}
+.segmented.vertical{flex-direction:column}
+.segmented.vertical button{border-right:none;border-bottom:1px solid var(--hair);text-align:left;padding:9px 12px}
+.segmented.vertical button:last-child{border-bottom:none}
+.check{min-height:var(--touch);display:flex;align-items:center;gap:8px}
+.check input{flex:none}
+input[type=range]{min-height:var(--touch)}
+summary{min-height:var(--touch);display:flex;align-items:center}
+.help{font-size:12.5px;line-height:1.55}
+canvas:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* tablas: cabecera fija en scroll alto, cifras alineadas */
+.table-scroll.tall thead th{position:sticky;top:0;background:var(--paper);z-index:2}
+.table-scroll{scrollbar-width:thin}
+td,th{white-space:nowrap}
+td:first-child{white-space:normal}
+/* barras de concentración */
+.conc-bars{margin:22px 0 4px;display:grid;gap:7px}
+.conc-bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:12px;align-items:center;
+  font-family:var(--mono);font-size:13.5px}
+.conc-bar{background:var(--paper-2);height:18px;border:1px solid var(--hair)}
+.conc-bar>span{display:block;height:100%;background:var(--green);
+  transition:width .35s cubic-bezier(.22,1,.36,1)}
+.conc-bar-row:nth-child(1) .conc-bar>span{background:var(--neg)}
+.conc-sliders label{display:block;margin-top:10px}
+.conc-sliders label:first-child{margin-top:0}
+/* reveal (solo con JS y sin reduced-motion; polish.js añade .reveal) */
+.reveal{opacity:0;transform:translateY(14px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.section-intro{text-wrap:pretty}
+h2{text-wrap:balance}
+@media (max-width:860px){
+  .mast-nav{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1*clamp(16px,4vw,56px));
+    padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px)}
+  .contents ol{grid-template-columns:1fr}
+  .greeks-numbers{grid-template-columns:1fr 1fr}
+  .conc-bar-row{grid-template-columns:86px 1fr 56px}
+  .hero{padding-top:30px}
+  .section{padding-top:40px}
+  .big-numbers dd{font-size:clamp(32px,9vw,44px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .conc-bar>span,.segmented button,.mast-nav a,.contents a{transition:none}
+  .progress{display:none}
+}
+@media print{
+  .mast-nav,.progress,.skip-link,.controls,.contents,footer nav{display:none!important}
+  body{background:#fff;font-size:12pt}
+  main{max-width:none}
+  .section{break-inside:avoid-page;padding:22px 0 4px}
+  .chart-wrap canvas{height:260px}
+  .table-scroll.tall{max-height:none;overflow:visible}
+  a{color:var(--ink);text-decoration:none}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ===== ola 5: hero viz, tira de edición, polish 2 ===== */
+.hero-viz{margin:26px 0 0}
+.hero-viz figcaption{font-family:var(--mono);font-size:14px;margin-bottom:10px}
+.hero-viz .chart-wrap.short canvas{height:170px}
+.edition-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  margin:26px 0 30px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair)}
+.edition-strip a{padding:14px 16px 16px 0;color:var(--ink);text-decoration:none;
+  border-right:1px solid var(--hair);transition:background .18s ease}
+.edition-strip a:not(:first-child){padding-left:16px}
+.edition-strip a:last-child{border-right:none}
+.edition-strip a:hover,.edition-strip a:focus-visible{background:var(--paper-2)}
+.edition-strip span{display:block;font-family:var(--mono);font-size:12px;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--green);margin-bottom:6px}
+.edition-strip strong{font-family:var(--display);font-weight:700;
+  font-size:clamp(17px,1.8vw,21px);line-height:1.25;display:block}
+.wd-numbers{margin-top:26px}
+.to-top{position:fixed;right:18px;bottom:18px;z-index:14;min-height:44px;
+  padding:10px 16px;background:var(--green);color:var(--paper);border:none;
+  font-family:var(--mono);font-size:14px;cursor:pointer;
+  box-shadow:0 4px 14px rgba(25,29,23,.28);transition:background .18s ease}
+.to-top:hover{background:var(--green-bright)}
+/* micro-interacciones: filas y enlaces de índice con desplazamiento sutil */
+tbody tr{transition:background .15s ease}
+.contents a,.mast-nav a{display:inline-block}
+@media (hover:hover){
+  .edition-strip a:hover strong{color:var(--green)}
+  .contents a:hover{transform:translateX(3px)}
+  .contents a{transition:color .18s ease,border-color .18s ease,transform .18s ease}
+}
+@media (max-width:860px){
+  .edition-strip{grid-template-columns:1fr 1fr}
+  .edition-strip a{border-bottom:1px solid var(--hair);padding-left:0}
+  .edition-strip a:nth-child(even){padding-left:16px;border-right:none}
+  .edition-strip a:nth-child(n+3){border-bottom:none}
+  .hero-viz .chart-wrap.short canvas{height:140px}
+  .to-top{right:12px;bottom:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .edition-strip a,.to-top,tbody tr,.contents a{transition:none}
+  .contents a:hover{transform:none}
+}
+@media print{
+  .edition-strip,.to-top,.hero-viz .readout{display:none!important}
+}
+
+/* ===== ola 6: dividendos, oro/BTC, FOMC, TLH + polish 3 ===== */
+.gb-numbers,.tlh-numbers{margin-top:26px}
+.fomc-bars{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;
+  align-items:end;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding:18px 0 8px;min-height:190px}
+.fomc-bar{display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.fomc-bar .bar{width:100%;max-width:44px;background:var(--green);
+  transition:height .35s cubic-bezier(.22,1,.36,1)}
+.fomc-bar.neg .bar{background:var(--neg)}
+.fomc-bar.day0 .bar{outline:2.5px solid var(--ink);outline-offset:2px}
+.fomc-bar .val{font-weight:700;color:var(--ink)}
+/* polish 3: foco, enlaces de salto entre secciones, contraste forzado */
+.section[id]{scroll-margin-top:16px}
+a:focus-visible,summary:focus-visible,button:focus-visible{
+  outline:3px solid var(--green);outline-offset:3px}
+.edition-strip{grid-template-rows:auto auto}
+@media (forced-colors:active){
+  .fomc-bar .bar,.conc-bar>span,.progress{forced-color-adjust:none;
+    background:CanvasText}
+  .segmented button[aria-pressed=true]{background:Highlight;color:HighlightText}
+}
+@media (max-width:860px){
+  .fomc-bars{gap:3px;min-height:150px}
+  .fomc-bar{font-size:10px}
+  .gb-numbers,.tlh-numbers{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.fomc-bar .bar{transition:none}}
+@media print{.fomc-bars{break-inside:avoid}}
+
+/* ===== ola 7: factores, escalera, Fed model, secuencia + polish 4 ===== */
+.lad-numbers,.fed-numbers,.gli-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:auto auto auto}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 4: controles con foco interno visible, tablas que no se parten
+   al imprimir, readout con altura mínima (sin saltos de layout) */
+.controls:focus-within{outline:2px solid var(--green);outline-offset:4px}
+.readout{min-height:1.5em}
+.contents a:focus-visible,.edition-strip a:focus-visible{
+  outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:860px){
+  .lad-numbers,.fed-numbers,.gli-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+}
+@media (forced-colors:active){
+  .controls:focus-within{outline-color:Highlight}
+}
+@media print{
+  .table-scroll{break-inside:avoid}
+  .controls{display:none!important}
+}
+
+/* ===== ola 8: estacionalidad, REIT/commodities, híbridos, TIPS + polish 5 ===== */
+.sea-bars{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;
+  align-items:end;border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);padding:18px 0 8px;min-height:180px}
+.sea-bar{display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.sea-bar .bar{width:100%;max-width:44px;background:var(--green);
+  transition:height .35s cubic-bezier(.22,1,.36,1)}
+.sea-bar.neg .bar{background:var(--neg)}
+.sea-bar .val{font-weight:700;color:var(--ink)}
+.rei-numbers,.con-numbers,.tip-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:auto auto auto auto}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 5: tablas anchas con primera columna fija en móvil, foco en
+   la tira, readout de escenario con altura mínima */
+.table-scroll:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:860px){
+  .sea-bars{gap:3px;min-height:150px}
+  .sea-bar{font-size:10px}
+  .sea-bar .val{writing-mode:vertical-rl}
+  .rei-numbers,.con-numbers,.tip-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .table-scroll td:first-child,.table-scroll th:first-child{
+    position:sticky;left:0;background:var(--paper);z-index:1}
+}
+@media (forced-colors:active){
+  .sea-bar .bar{forced-color-adjust:none;background:CanvasText}
+  .sea-bar.neg .bar{background:Highlight}
+}
+@media (prefers-reduced-motion:reduce){.sea-bar .bar{transition:none}}
+@media print{
+  .sea-bars{break-inside:avoid}
+  .edition-strip{display:none!important}
+}
+
+/* ===== ola 9: internacional, efectivo, covered call, crédito + polish 6 ===== */
+.int-numbers,.cash-numbers,.cc-numbers,.cred-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(5,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 6: captions con medida de lectura, números grandes sin
+   desbordar en móvil estrecho, foco en canvas de gráficas */
+caption{max-width:72ch}
+.big-numbers dd{overflow-wrap:anywhere}
+canvas[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:860px){
+  .int-numbers,.cash-numbers,.cc-numbers,.cred-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+}
+@media (forced-colors:active){
+  canvas[tabindex]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 10: inflación, dólar, prima vol, convexidad + polish 7 ===== */
+.infl-numbers,.dxy-numbers,.vrp-numbers,.conv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(6,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 7: tablas con scroll enfocable y sombra de borde al desplazar,
+   tira de 24 entradas legible en móvil, foco en controles de la ola 10 */
+.table-scroll{scrollbar-width:thin}
+.table-scroll:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (max-width:860px){
+  .infl-numbers,.dxy-numbers,.vrp-numbers,.conv-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+}
+@media (forced-colors:active){
+  .table-scroll:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 11: recesión, vivienda, sentimiento, margen + polish 8 ===== */
+.rec-numbers,.hou-numbers,.sen-numbers,.mar-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(7,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 8: tira de 28 entradas, foco visible en sliders de la ola 11,
+   readout con altura mínima para no saltar al mover escenarios */
+input[type="range"]:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.readout{min-height:1.4em}
+@media (max-width:860px){
+  .rec-numbers,.hou-numbers,.sen-numbers,.mar-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 12: prima plazo, prima riesgo, small/value, petróleo + polish 9 ===== */
+.tp-numbers,.erp-numbers,.sv-numbers,.oil-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(8,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 9: tira de 32 entradas sin desbordar, jerarquía de la ola 12,
+   foco en controles nuevos y movimiento reducido en barras/lecturas */
+.section-intro{max-width:72ch}
+.readout{overflow-wrap:anywhere}
+@media (max-width:860px){
+  .tp-numbers,.erp-numbers,.sv-numbers,.oil-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 13: amplitud laboral, SLOOS, equiponderado, cobre/oro + polish 10 ===== */
+.lab-numbers,.slo-numbers,.ew-numbers,.cu-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(9,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 10: tira de 36 entradas (9 filas) sin desbordar, tablas de la
+   ola 13 con primera columna legible y foco en controles nuevos */
+#lab-lag-table td:first-child,#slo-episode-table td:first-child,
+#ew-era-table td:first-child,#cu-bucket-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .lab-numbers,.slo-numbers,.ew-numbers,.cu-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 14: hogares, manufactura, carry MXN, VVIX/SKEW + polish 11 ===== */
+.hh-numbers,.mf-numbers,.carry-numbers,.tail-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(10,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 11: tira de 40 entradas (10 filas) sin desbordar, primeras
+   columnas de tabla de la ola 14 sin partir, foco y print como olas previas */
+#hh-episode-table td:first-child,#mf-bucket-table td:first-child,
+#carry-era-table td:first-child,#tail-vvix-table td:first-child,
+#tail-skew-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .hh-numbers,.mf-numbers,.carry-numbers,.tail-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 15: fiscal, comercio, energía limpia, bono-acción + polish 12 ===== */
+.fs-numbers,.tr-numbers,.ce-numbers,.be-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(11,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 12: tira de 44 entradas (11 filas) sin desbordar, primeras
+   columnas de tabla de la ola 15 sin partir, foco y print como olas previas */
+#fs-decade-table td:first-child,#tr-bucket-table td:first-child,
+#ce-era-table td:first-child,#be-regime-table td:first-child,
+#be-bucket-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .fs-numbers,.tr-numbers,.ce-numbers,.be-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 16: productividad, liquidez, asequibilidad, rendimientos DE/JP + polish 13 ===== */
+.prod-numbers,.liq-numbers,.aff-numbers,.iy-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(12,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 13: tira de 48 entradas (12 filas) sin desbordar, primeras
+   columnas de tabla de la ola 16 sin partir, foco y print como olas previas */
+#prod-era-table td:first-child,#prod-bucket-table td:first-child,
+#liq-bucket-table td:first-child,#liq-m2-table td:first-child,
+#aff-decade-table td:first-child,#aff-bucket-table td:first-child,
+#iy-era-table td:first-child,#iy-bucket-de-table td:first-child,
+#iy-bucket-jp-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .prod-numbers,.liq-numbers,.aff-numbers,.iy-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 17: crédito consumo, beneficios, deuda emergente, bitcoin + polish 14 ===== */
+.ccr-numbers,.cp-numbers,.em-numbers,.cv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(13,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 14: tira de 52 entradas (13 filas) sin desbordar, primeras
+   columnas de tabla de la ola 17 sin partir, foco y print como olas previas */
+#ccr-era-table td:first-child,#ccr-bucket-table td:first-child,
+#cp-era-table td:first-child,#cp-bucket-table td:first-child,
+#em-asset-table td:first-child,#em-bucket-table td:first-child,
+#cv-year-table td:first-child,#cv-episode-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .ccr-numbers,.cp-numbers,.em-numbers,.cv-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 18: ahorro, inventarios, municipales, high yield + polish 15 ===== */
+.sav-numbers,.iv-numbers,.muni-numbers,.hyq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(14,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 15: tira de 56 entradas (14 filas) sin desbordar, primeras
+   columnas de tabla de la ola 18 sin partir, foco y print como olas previas */
+#sav-era-table td:first-child,#sav-bucket-table td:first-child,
+#iv-bucket-table td:first-child,#iv-episode-table td:first-child,
+#muni-era-table td:first-child,#muni-bracket-table td:first-child,
+#hyq-asset-table td:first-child,#hyq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .sav-numbers,.iv-numbers,.muni-numbers,.hyq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 19: NFCI, Phillips, mineras, SCHD + polish 16 ===== */
+.nfci-numbers,.hsi-numbers,.gdx-numbers,.schd-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(15,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 16: tira de 60 entradas (15 filas) sin desbordar, primeras
+   columnas de tabla de la ola 19 sin partir, foco y print como olas previas */
+#nfci-bucket-table td:first-child,#nfci-sub-table td:first-child,
+#hsi-regime-table td:first-child,#hsi-reg-table td:first-child,
+#gdx-asset-table td:first-child,#gdx-era-table td:first-child,
+#schd-asset-table td:first-child,#schd-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .nfci-numbers,.hsi-numbers,.gdx-numbers,.schd-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 20: PIB/GDPNow, Michigan, XLF/XLK, letras + polish 17 ===== */
+.gdp-numbers,.mich-numbers,.sr-numbers,.bs-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(16,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 17: tira de 64 entradas (16 filas) sin desbordar, primeras
+   columnas de tabla de la ola 20 sin partir, foco y print como olas previas */
+#gdp-regime-table td:first-child,#gdp-accuracy-table td:first-child,
+#mich-bucket-table td:first-child,#mich-era-table td:first-child,
+#sr-bucket-table td:first-child,#sr-era-table td:first-child,
+#bs-bucket-table td:first-child,#bs-ladder-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .gdp-numbers,.mich-numbers,.sr-numbers,.bs-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 21: ventas/PCE, confianza, XLU, VYMI + polish 18 ===== */
+.rp-numbers,.bc-numbers,.ut-numbers,.vd-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(17,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 18: tira de 68 entradas (17 filas) sin desbordar, primeras
+   columnas de tabla de la ola 21 sin partir, foco y print como olas previas */
+#rp-bucket-table td:first-child,#rp-component-table td:first-child,
+#bc-bucket-table td:first-child,#bc-era-table td:first-child,
+#ut-asset-table td:first-child,#ut-bucket-table td:first-child,
+#vd-asset-table td:first-child,#vd-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .rp-numbers,.bc-numbers,.ut-numbers,.vd-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 22: JOLTS, amplitud IPC, PAVE/IGF, MTUM/QUAL + polish 19 ===== */
+.jt-numbers,.ib-numbers,.ip-numbers,.mc-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(18,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 19: tira de 72 entradas (18 filas) sin desbordar, primeras
+   columnas de tabla de la ola 22 sin partir, foco y print como olas previas */
+#jt-bucket-table td:first-child,#jt-era-table td:first-child,
+#ib-bucket-table td:first-child,#ib-component-table td:first-child,
+#ip-asset-table td:first-child,#ip-bucket-table td:first-child,
+#mc-asset-table td:first-child,#mc-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .jt-numbers,.ib-numbers,.ip-numbers,.mc-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 23: capex, PPI, defensa, baja vol + polish 20 ===== */
+.cx-numbers,.pp-numbers,.df-numbers,.lv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(19,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 20: tira de 76 entradas (19 filas) sin desbordar, primeras
+   columnas de tabla de la ola 23 sin partir, foco y print como olas previas */
+#cx-bucket-table td:first-child,#cx-era-table td:first-child,
+#pp-bucket-table td:first-child,#pp-era-table td:first-child,
+#df-asset-table td:first-child,#df-bucket-table td:first-child,
+#lv-asset-table td:first-child,#lv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .cx-numbers,.pp-numbers,.df-numbers,.lv-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 24: términos, autos, semiconductores, DGRO/VIG + polish 21 ===== */
+.tt-numbers,.au-numbers,.sc-numbers,.dg-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(20,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 21: tira de 80 entradas (20 filas) sin desbordar, primeras
+   columnas de tabla de la ola 24 sin partir, foco y print como olas previas */
+#tt-bucket-table td:first-child,#tt-era-table td:first-child,
+#au-bucket-table td:first-child,#au-era-table td:first-child,
+#sc-asset-table td:first-child,#sc-era-table td:first-child,
+#dg-asset-table td:first-child,#dg-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .tt-numbers,.au-numbers,.sc-numbers,.dg-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 25: construcción, e-commerce, ciberseguridad, IQLT/VIGI + polish 22 ===== */
+.cs-numbers,.ec-numbers,.cy-numbers,.iq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(21,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 22: tira de 84 entradas (21 filas) sin desbordar, primeras
+   columnas de tabla de la ola 25 sin partir, foco y print como olas previas */
+#cs-bucket-table td:first-child,#cs-era-table td:first-child,
+#ec-bucket-table td:first-child,#ec-era-table td:first-child,
+#cy-asset-table td:first-child,#cy-era-table td:first-child,
+#iq-asset-table td:first-child,#iq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .cs-numbers,.ec-numbers,.cy-numbers,.iq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 26: inventarios/PIB, duraderos PCE, nube SKYY/WCLD, QEMM/DGRE + polish 23 ===== */
+.inv-numbers,.du-numbers,.cl-numbers,.eq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(22,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 23: tira de 88 entradas (22 filas) sin desbordar, primeras
+   columnas de tabla de la ola 26 sin partir, foco y print como olas previas */
+#inv-bucket-table td:first-child,#inv-era-table td:first-child,
+#du-bucket-table td:first-child,#du-era-table td:first-child,
+#cl-asset-table td:first-child,#cl-era-table td:first-child,
+#eq-asset-table td:first-child,#eq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .inv-numbers,.du-numbers,.cl-numbers,.eq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 27: ingreso personal, patrimonio Z.1, robótica ROBO/BOTZ, DGRS/XSHD + polish 24 ===== */
+.pin-numbers,.nw-numbers,.rb-numbers,.sq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(23,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 24: tira de 92 entradas (23 filas) sin desbordar, primeras
+   columnas de tabla de la ola 27 sin partir, foco y print como olas previas */
+#pin-bucket-table td:first-child,#pin-era-table td:first-child,
+#nw-bucket-table td:first-child,#nw-era-table td:first-child,
+#rb-asset-table td:first-child,#rb-era-table td:first-child,
+#sq-asset-table td:first-child,#sq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pin-numbers,.nw-numbers,.rb-numbers,.sq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 28: margen corporativo, inversión empresarial, genómica ARKG/IDNA, XMHQ/DON + polish 25 ===== */
+.cm-numbers,.bi-numbers,.gn-numbers,.mc-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(24,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 25: tira de 96 entradas (24 filas) sin desbordar, primeras
+   columnas de tabla de la ola 28 sin partir, foco y print como olas previas */
+#cm-bucket-table td:first-child,#cm-era-table td:first-child,
+#bi-bucket-table td:first-child,#bi-era-table td:first-child,
+#gn-asset-table td:first-child,#gn-era-table td:first-child,
+#mc-asset-table td:first-child,#mc-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .cm-numbers,.bi-numbers,.gn-numbers,.mc-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 29: ingresos/gasto público, apertura comercial, UFO/ARKX, QUAL/SPHQ + polish 26 ===== */
+.gv-numbers,.op-numbers,.uf-numbers,.lq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(25,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 26: tira de 100 entradas (25 filas) sin desbordar, primeras
+   columnas de tabla de la ola 29 sin partir, foco y print como olas previas */
+#gv-bucket-table td:first-child,#gv-era-table td:first-child,
+#op-bucket-table td:first-child,#op-era-table td:first-child,
+#uf-asset-table td:first-child,#uf-era-table td:first-child,
+#lq-asset-table td:first-child,#lq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .gv-numbers,.op-numbers,.uf-numbers,.lq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 30: impuestos E/L, precios comercio, cannabis MSOS/YOLO, valor VTV/IVE + polish 27 ===== */
+.sl-numbers,.px-numbers,.cn-numbers,.vv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(26,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 27: tira de 104 entradas (26 filas) sin desbordar, primeras
+   columnas de tabla de la ola 30 sin partir, foco y print como olas previas */
+#sl-bucket-table td:first-child,#sl-era-table td:first-child,
+#px-bucket-table td:first-child,#px-era-table td:first-child,
+#cn-asset-table td:first-child,#cn-era-table td:first-child,
+#vv-asset-table td:first-child,#vv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .sl-numbers,.px-numbers,.cn-numbers,.vv-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 31: impuestos federales, volúmenes comercio, BETZ/PEJ, VUG/IVW + polish 28 ===== */
+.ft-numbers,.tv-numbers,.bt-numbers,.gg-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(27,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 28: tira de 108 entradas (27 filas) sin desbordar, primeras
+   columnas de tabla de la ola 31 sin partir, foco y print como olas previas */
+#ft-bucket-table td:first-child,#ft-era-table td:first-child,
+#tv-bucket-table td:first-child,#tv-era-table td:first-child,
+#bt-asset-table td:first-child,#bt-era-table td:first-child,
+#gg-asset-table td:first-child,#gg-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .ft-numbers,.tv-numbers,.bt-numbers,.gg-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 32: gasto federal, exportaciones netas, NERD/HERO, VTI/ITOT + polish 29 ===== */
+.fe-numbers,.nx-numbers,.gm-numbers,.tm-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(28,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 29: tira de 112 entradas (28 filas) sin desbordar, primeras
+   columnas de tabla de la ola 32 sin partir, foco y print como olas previas */
+#fe-bucket-table td:first-child,#fe-era-table td:first-child,
+#nx-bucket-table td:first-child,#nx-era-table td:first-child,
+#gm-asset-table td:first-child,#gm-era-table td:first-child,
+#tm-asset-table td:first-child,#tm-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .fe-numbers,.nx-numbers,.gm-numbers,.tm-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 33: gasto E/L, C/I/G, QTUM/QQQ, VXF/SPTM + polish 30 ===== */
+.sx-numbers,.dc-numbers,.qt-numbers,.xm-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(29,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 30: tira de 116 entradas (29 filas) sin desbordar, primeras
+   columnas de tabla de la ola 33 sin partir, foco y print como olas previas */
+#sx-bucket-table td:first-child,#sx-era-table td:first-child,
+#dc-bucket-table td:first-child,#dc-era-table td:first-child,
+#qt-asset-table td:first-child,#qt-era-table td:first-child,
+#xm-asset-table td:first-child,#xm-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .sx-numbers,.dc-numbers,.qt-numbers,.xm-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 34: PCE, inventarios/fija, BLOK/BKCH, IJR/VB + polish 31 ===== */
+.pc-numbers,.ifx-numbers,.blk-numbers,.sml-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(30,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 31: tira de 120 entradas (30 filas) sin desbordar, primeras
+   columnas de tabla de la ola 34 sin partir, foco y print como olas previas */
+#pc-bucket-table td:first-child,#pc-era-table td:first-child,
+#ifx-bucket-table td:first-child,#ifx-era-table td:first-child,
+#blk-asset-table td:first-child,#blk-era-table td:first-child,
+#sml-asset-table td:first-child,#sml-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pc-numbers,.ifx-numbers,.blk-numbers,.sml-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 35: servicios PCE, residencial/no resid., FINX/IPAY, IJH/VO + polish 32 ===== */
+.psd-numbers,.rni-numbers,.ftx-numbers,.mdc-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(31,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 32: tira de 124 entradas (31 filas) sin desbordar, primeras
+   columnas de tabla de la ola 35 sin partir, foco y print como olas previas */
+#psd-bucket-table td:first-child,#psd-era-table td:first-child,
+#rni-bucket-table td:first-child,#rni-era-table td:first-child,
+#ftx-asset-table td:first-child,#ftx-era-table td:first-child,
+#mdc-asset-table td:first-child,#mdc-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .psd-numbers,.rni-numbers,.ftx-numbers,.mdc-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 36: bienes PCE, equipo/IP, KIE/IAK, IVV/VOO + polish 33 ===== */
+.pgd-numbers,.eip-numbers,.ins-numbers,.lgc-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(32,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 33: tira de 128 entradas (32 filas) sin desbordar, primeras
+   columnas de tabla de la ola 36 sin partir, foco y print como olas previas */
+#pgd-bucket-table td:first-child,#pgd-era-table td:first-child,
+#eip-bucket-table td:first-child,#eip-era-table td:first-child,
+#ins-asset-table td:first-child,#ins-era-table td:first-child,
+#lgc-asset-table td:first-child,#lgc-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pgd-numbers,.eip-numbers,.ins-numbers,.lgc-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 37: recreación/transporte PCE, estructuras, KRE/IAT, SDY/DVY + polish 34 ===== */
+.prt-numbers,.est-numbers,.rbn-numbers,.dva-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(33,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 34: tira de 132 entradas (33 filas) sin desbordar, primeras
+   columnas de tabla de la ola 37 sin partir, foco y print como olas previas */
+#prt-bucket-table td:first-child,#prt-era-table td:first-child,
+#est-bucket-table td:first-child,#est-era-table td:first-child,
+#rbn-asset-table td:first-child,#rbn-era-table td:first-child,
+#dva-asset-table td:first-child,#dva-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .prt-numbers,.est-numbers,.rbn-numbers,.dva-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 38: comida PCE, IP software/I+D, KCE/IAI, SPHD/HDV + polish 35 ===== */
+.pfd-numbers,.ipd-numbers,.cap-numbers,.sph-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(34,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 35: tira de 136 entradas (34 filas) sin desbordar, primeras
+   columnas de tabla de la ola 38 sin partir, foco y print como olas
+   previas; titulares CLXV/CLXVI corregidos (quedaban de la ola 36) */
+#pfd-bucket-table td:first-child,#pfd-era-table td:first-child,
+#ipd-bucket-table td:first-child,#ipd-era-table td:first-child,
+#cap-asset-table td:first-child,#cap-era-table td:first-child,
+#sph-asset-table td:first-child,#sph-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pfd-numbers,.ipd-numbers,.cap-numbers,.sph-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+
+/* ===== ola 39: salud PCE detalle, equipo detalle, REM/MORT, COWZ/CALF + polish 36 ===== */
+.phd-numbers,.eqd-numbers,.mrt-numbers,.cow-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(35,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 36: tira de 140 entradas (35 filas) sin desbordar, primeras
+   columnas de tabla de la ola 39 sin partir, nav con olas 37-39,
+   foco y print como olas previas */
+#phd-bucket-table td:first-child,#phd-era-table td:first-child,
+#eqd-bucket-table td:first-child,#eqd-era-table td:first-child,
+#mrt-asset-table td:first-child,#mrt-era-table td:first-child,
+#cow-asset-table td:first-child,#cow-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .phd-numbers,.eqd-numbers,.mrt-numbers,.cow-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 40: vivienda PCE detalle, estructuras energía/minería, WOOD/CUT, SYLD/FYLD + polish 37 ===== */
+.hsg-numbers,.pwr-numbers,.tim-numbers,.shy-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(36,auto)}
+.edition-strip a{border-bottom:1px solid var(--hair)}
+.edition-strip a:nth-last-child(-n+4){border-bottom:none}
+/* polish 37: tira de 144 entradas (36 filas) sin desbordar, primeras
+   columnas de tabla de la ola 40 sin partir, nav con ola 40,
+   foco y print como olas previas */
+#hsg-bucket-table td:first-child,#hsg-era-table td:first-child,
+#pwr-bucket-table td:first-child,#pwr-era-table td:first-child,
+#tim-asset-table td:first-child,#tim-era-table td:first-child,
+#shy-asset-table td:first-child,#shy-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .hsg-numbers,.pwr-numbers,.tim-numbers,.shy-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip a:nth-last-child(-n+4){border-bottom:1px solid var(--hair)}
+  .edition-strip a:nth-last-child(-n+2){border-bottom:none}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 41: transporte PCE detalle, IP originals, PHO/FIW, QMOM/SPMO + polish 38 ===== */
+.trn-numbers,.ipo-numbers,.wat-numbers,.mmq-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(37,auto)}
+/* polish 38: tira de 148 entradas (37 filas) sin desbordar, primeras
+   columnas de tabla de la ola 41 sin partir, nav con ola 41,
+   foco y print como olas previas */
+#trn-bucket-table td:first-child,#trn-era-table td:first-child,
+#ipo-bucket-table td:first-child,#ipo-era-table td:first-child,
+#wat-asset-table td:first-child,#wat-era-table td:first-child,
+#mmq-asset-table td:first-child,#mmq-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .trn-numbers,.ipo-numbers,.wat-numbers,.mmq-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 42: recreación PCE detalle, estructuras oficina/alojamiento, PBW/QCLN, GSLC/LRGF + polish 39 ===== */
+.rcr-numbers,.ofl-numbers,.cln-numbers,.mlt-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(38,auto)}
+/* polish 39: tira de 152 entradas (38 filas) sin desbordar, primeras
+   columnas de tabla de la ola 42 sin partir, nav con ola 42,
+   foco y print como olas previas */
+#rcr-bucket-table td:first-child,#rcr-era-table td:first-child,
+#ofl-bucket-table td:first-child,#ofl-era-table td:first-child,
+#cln-asset-table td:first-child,#cln-era-table td:first-child,
+#mlt-asset-table td:first-child,#mlt-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .rcr-numbers,.ofl-numbers,.cln-numbers,.mlt-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 43: finanzas PCE detalle, estructuras salud/educación, KWEB/CQQQ, MOAT/MOTI + polish 40 ===== */
+.pfn-numbers,.hde-numbers,.kwb-numbers,.moa-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(39,auto)}
+/* polish 40: tira de 156 entradas (39 filas) sin desbordar, primeras
+   columnas de tabla de la ola 43 sin partir, nav con ola 43,
+   foco y print como olas previas */
+#pfn-bucket-table td:first-child,#pfn-era-table td:first-child,
+#hde-bucket-table td:first-child,#hde-era-table td:first-child,
+#kwb-asset-table td:first-child,#kwb-era-table td:first-child,
+#moa-asset-table td:first-child,#moa-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pfn-numbers,.hde-numbers,.kwb-numbers,.moa-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+}
+@media (prefers-reduced-motion:reduce){
+  .progress{transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+}
+@media print{
+  .edition-strip{display:none!important}
+  .section{break-inside:avoid-page}
+}
+
+/* ===== ola 44: otros servicios PCE, energía/comunicación, FXI/MCHI, DGRW/DGRO + polish 41 ===== */
+.pot-numbers,.spc-numbers,.fxm-numbers,.dgw-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(40,auto)}
+/* polish 41: tira de 160 entradas (40 filas), tema oscuro, ticker,
+   sticky nav, takeaway visual, metodología plegable, draw-in,
+   contadores, descarga PNG/CSV, lazy por content-visibility.
+   Sin gradientes: papel/tinta/verde editorial también en oscuro. */
+html[data-theme="dark"]{
+  --paper:#141711; --paper-2:#1e221b; --ink:#f3eee1; --ink-soft:#d8d2bd;
+  --green:#7fc98f; --green-bright:#9adba9; --rule:#f3eee1; --hair:#4a5042;
+  --neg:#e08a6d;
+}
+html[data-theme="dark"] tr.hl td{background:#24301f}
+html[data-theme="dark"] .tooltip{background:var(--paper-2);color:var(--ink);border:1px solid var(--hair)}
+html{scroll-padding-top:64px}
+.masthead{position:relative}
+.mast-tools{display:flex;gap:8px;margin:0}
+.mast-tools button{min-height:44px;padding:8px 14px;background:transparent;
+  color:var(--ink);border:1.5px solid var(--ink);font-family:var(--mono);
+  font-size:13px;cursor:pointer}
+.mast-tools button:hover{background:var(--paper-2)}
+.mast-tools button[aria-pressed="true"]{background:var(--green);color:var(--paper);font-weight:700}
+.mast-nav{position:sticky;top:3px;z-index:12;background:var(--paper);
+  flex-wrap:nowrap;overflow-x:auto;border-bottom:1px solid var(--hair)}
+.mast-nav a{flex:none}
+h1{animation:hero-rise .7s cubic-bezier(.22,1,.36,1) both}
+h1 em{box-shadow:inset 0 -0.14em 0 var(--paper-2)}
+@keyframes hero-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.live-counters{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 0;
+  font-size:13.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.live-counters strong{font-family:var(--display);font-size:26px;color:var(--green);
+  letter-spacing:0;margin-right:6px}
+.ticker{display:flex;align-items:stretch;gap:0;margin:22px 0 0;
+  border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);
+  font-family:var(--mono);font-size:13.5px;overflow:hidden}
+.ticker[hidden]{display:none}
+.ticker-label{flex:none;display:flex;align-items:center;padding:10px 14px 10px 0;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:700}
+.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker-track{display:inline-flex;gap:0;white-space:nowrap;
+  animation:ticker-move 90s linear infinite;will-change:transform}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+.ticker-item{padding:10px 22px;border-left:1px solid var(--hair)}
+@keyframes ticker-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+html.motion-paused .ticker-track,html.motion-paused h1{animation:none}
+html.motion-paused{scroll-behavior:auto}
+.takeaway{font-family:var(--display);font-size:clamp(21px,2.6vw,28px);
+  font-weight:700;line-height:1.3;max-width:46ch;margin:0 0 18px;
+  border-left:6px solid var(--green);padding:6px 0 6px 18px}
+.takeaway-icon{color:var(--green);margin-right:8px}
+.method{margin:22px 0 4px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.method summary{font-family:var(--mono);font-size:14px;font-weight:700;
+  color:var(--green);cursor:pointer;padding:10px 0}
+.method p{max-width:72ch;margin:0 0 16px}
+.chart-draw canvas{clip-path:inset(0 100% 0 0);
+  transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
+.chart-draw.chart-in canvas{clip-path:inset(0 0 0 0)}
+.chart-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.chart-tools button{min-height:44px;padding:8px 14px;background:transparent;
+  color:var(--ink);border:1.5px solid var(--hair);font-family:var(--mono);
+  font-size:12.5px;cursor:pointer}
+.chart-tools button:hover{border-color:var(--green);color:var(--green)}
+.section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.foot-sources{width:100%;font-size:14px;color:var(--ink-soft);margin:0;max-width:82ch}
+#pot-bucket-table td:first-child,#pot-era-table td:first-child,
+#spc-bucket-table td:first-child,#spc-era-table td:first-child,
+#fxm-asset-table td:first-child,#fxm-era-table td:first-child,
+#dgw-asset-table td:first-child,#dgw-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pot-numbers,.spc-numbers,.fxm-numbers,.dgw-numbers{grid-template-columns:1fr 1fr}
+  .edition-strip strong{font-size:12.5px;line-height:1.35}
+  .mast-nav{scrollbar-width:thin}
+  .ticker-label{display:none}
+  .takeaway{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track,h1{animation:none}
+  .chart-draw canvas{clip-path:none;transition:none}
+  html{scroll-behavior:auto}
+}
+@media (forced-colors:active){
+  input[type="range"]:focus-visible{outline-color:Highlight}
+  .ticker-track,h1{animation:none}
+}
+@media print{
+  .edition-strip,.ticker,.mast-tools,.chart-tools,.live-counters{display:none!important}
+  .section{break-inside:avoid-page;content-visibility:visible}
+  .mast-nav{position:static}
+}
+
+/* ===== ola 45: NPISH PCE, alojamiento/salud, INDA/INDY, VIG/VYM + polish 42 ===== */
+.npf-numbers,.slh-numbers,.ind-numbers,.vvy-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(41,auto)}
+/* polish 42: tira de 164 entradas (41 filas), copiar enlace por
+   sección, sección activa en la tira y distintivo «nuevo».
+   Se mantiene polish41: tema claro/oscuro, ticker pausable,
+   contadores del DOM, count-up, sticky nav con progreso,
+   descarga PNG/CSV, takeaway visual. Sin gradientes. */
+.section-link{display:inline-block;vertical-align:middle;margin-left:14px;
+  min-height:44px;padding:8px 12px;background:transparent;color:var(--green);
+  border:1.5px solid var(--hair);font-family:var(--mono);font-size:12.5px;
+  font-weight:400;cursor:pointer}
+.section-link:hover{border-color:var(--green)}
+.section-link:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.edition-strip a.strip-active{background:var(--paper-2);
+  box-shadow:inset 4px 0 0 var(--green)}
+.strip-badge{display:inline-block;margin-top:4px;padding:1px 7px;
+  background:var(--green);color:var(--paper);font-family:var(--mono);
+  font-size:11px;font-style:normal;font-weight:700;text-transform:uppercase;
+  letter-spacing:.06em}
+#npf-bucket-table td:first-child,#npf-era-table td:first-child,
+#slh-bucket-table td:first-child,#slh-era-table td:first-child,
+#ind-asset-table td:first-child,#ind-era-table td:first-child,
+#vvy-asset-table td:first-child,#vvy-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .npf-numbers,.slh-numbers,.ind-numbers,.vvy-numbers{grid-template-columns:1fr 1fr}
+  .section-link{margin-left:0;margin-top:8px}
+}
+@media print{
+  .section-link,.strip-badge{display:none!important}
+}
+
+/* ===== ola 46: social/religioso PCE, oficina/salud, EWJ/DXJ, HDV/VYM + polish 43 ===== */
+.psr-numbers,.soh-numbers,.jap-numbers,.hvv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(42,auto)}
+/* polish 43: tira de 168 entradas (42 filas), buscador de la
+   tira con conteo, filtro «solo nuevas» y distintivo «nuevo»
+   movido a la ola 46. Se mantiene polish42: copiar enlace,
+   sección activa, tema claro/oscuro, ticker pausable,
+   contadores del DOM, count-up, descarga PNG/CSV, takeaway
+   visual. Sin gradientes. */
+.strip-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
+  margin:26px 0 0;padding:12px 0;border-top:3px solid var(--ink)}
+.strip-search-label{font-family:var(--mono);font-size:13.5px;font-weight:700;
+  color:var(--green);text-transform:uppercase;letter-spacing:.05em}
+.strip-search{min-height:44px;padding:8px 12px;margin-left:8px;
+  background:var(--paper);color:var(--ink);border:1.5px solid var(--hair);
+  font-family:var(--mono);font-size:14px;min-width:min(320px,70vw)}
+.strip-search:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.strip-only-new{display:flex;align-items:center;gap:8px;min-height:44px;
+  font-family:var(--mono);font-size:13.5px;cursor:pointer}
+.strip-only-new input{width:20px;height:20px;accent-color:var(--green)}
+.strip-count{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.edition-strip a[hidden]{display:none}
+#psr-bucket-table td:first-child,#psr-era-table td:first-child,
+#soh-bucket-table td:first-child,#soh-era-table td:first-child,
+#jap-asset-table td:first-child,#jap-era-table td:first-child,
+#hvv-asset-table td:first-child,#hvv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .psr-numbers,.soh-numbers,.jap-numbers,.hvv-numbers{grid-template-columns:1fr 1fr}
+  .strip-search{margin-left:0;margin-top:8px}
+}
+@media print{
+  .strip-tools{display:none!important}
+}
+
+/* ===== ola 47: profesional PCE, comercial/otras, EWG/HEZU, SPYD/VYM + polish 44 ===== */
+.ppd-numbers,.sco-numbers,.ger-numbers,.spv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(43,auto)}
+/* polish 44: tira de 172 entradas (43 filas), barra rehecha
+   con buscador, filtro «solo nuevas» de la ola 47, conteo
+   y salto entre nuevas (botón y tecla «n»), distintivo
+   «nuevo» movido a la ola 47. Se mantiene polish43/42/41:
+   tema claro/oscuro, ticker pausable, contadores del DOM,
+   count-up, sticky nav con progreso, descarga PNG/CSV,
+   copiar enlace, takeaway visual. Sin gradientes. */
+.strip-jump-new{min-height:44px;padding:8px 14px;background:transparent;
+  color:var(--green);border:1.5px solid var(--hair);
+  font-family:var(--mono);font-size:13.5px;cursor:pointer}
+.strip-jump-new:hover{border-color:var(--green)}
+.strip-jump-new:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+#ppd-bucket-table td:first-child,#ppd-era-table td:first-child,
+#sco-bucket-table td:first-child,#sco-era-table td:first-child,
+#ger-asset-table td:first-child,#ger-era-table td:first-child,
+#spv-asset-table td:first-child,#spv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .ppd-numbers,.sco-numbers,.ger-numbers,.spv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-44{display:none!important}
+}
+
+/* ===== ola 48: comunicación PCE, manufactura/comercial, EWU/FLGB, DIV/VYM + polish 45 ===== */
+.pcd-numbers,.smc-numbers,.ukf-numbers,.dvv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(44,auto)}
+/* polish 45: tira de 176 entradas (44 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 48, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 48. Rutas limpias /macro/ y
+   /estrategias/ como puertas de entrada que enlazan a
+   las anclas de siempre, sin romper URLs. Se mantiene
+   polish44/43/42/41: tema claro/oscuro, ticker
+   pausable, contadores del DOM, count-up, sticky nav
+   con progreso, descarga PNG/CSV, copiar enlace,
+   takeaway visual. Sin gradientes. */
+.strip-clear[hidden]{display:none}
+#pcd-bucket-table td:first-child,#pcd-era-table td:first-child,
+#smc-bucket-table td:first-child,#smc-era-table td:first-child,
+#ukf-asset-table td:first-child,#ukf-era-table td:first-child,
+#dvv-asset-table td:first-child,#dvv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .pcd-numbers,.smc-numbers,.ukf-numbers,.dvv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-45{display:none!important}
+}
+
+/* ===== ola 49: educación PCE, minería/manufactura, EWA/FLAU, PEY/VYM + polish 46 ===== */
+.ped-numbers,.smm-numbers,.aus-numbers,.pyv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(45,auto)}
+/* polish 46: tira de 180 entradas (45 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 49, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 49. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 49 sin romper
+   anclas. Se mantiene polish45/44/43/42/41: tema
+   claro/oscuro, ticker pausable, contadores del DOM,
+   count-up, sticky nav con progreso, descarga PNG/CSV,
+   copiar enlace, takeaway visual. Sin gradientes. */
+#ped-bucket-table td:first-child,#ped-era-table td:first-child,
+#smm-bucket-table td:first-child,#smm-era-table td:first-child,
+#aus-asset-table td:first-child,#aus-era-table td:first-child,
+#pyv-asset-table td:first-child,#pyv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .ped-numbers,.smm-numbers,.aus-numbers,.pyv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-46{display:none!important}
+}
+
+/* ===== ola 50: seguro salud PCE, energía/manufactura, EWC/FLCA, FVD/VYM + polish 47 ===== */
+.hsi-numbers,.spm-numbers,.can-numbers,.fvv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(46,auto)}
+/* polish 47: tira de 184 entradas (46 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 50, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 50. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 50 sin romper
+   anclas. Se mantiene polish46/45/44/43/42/41: tema
+   claro/oscuro, ticker pausable, contadores del DOM,
+   count-up, sticky nav con progreso, descarga PNG/CSV,
+   copiar enlace, takeaway visual. Sin gradientes. */
+#hsi-bucket-table td:first-child,#hsi-era-table td:first-child,
+#spm-bucket-table td:first-child,#spm-era-table td:first-child,
+#can-asset-table td:first-child,#can-era-table td:first-child,
+#fvv-asset-table td:first-child,#fvv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .hsi-numbers,.spm-numbers,.can-numbers,.fvv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-47{display:none!important}
+}
+
+/* ===== ola 51: hospitales PCE, alojamiento/manufactura, EWT/FLTW, RDVY/VYM + polish 48 ===== */
+.hos-numbers,.ldm-numbers,.tai-numbers,.rdv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(47,auto)}
+/* polish 48: tira de 188 entradas (47 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 51, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 51. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 51 sin romper
+   anclas. Se mantiene polish47/46/45/44/43/42/41: tema
+   claro/oscuro, ticker pausable, contadores del DOM,
+   count-up, sticky nav con progreso, descarga PNG/CSV,
+   copiar enlace, takeaway visual. Sin gradientes. */
+#hos-bucket-table td:first-child,#hos-era-table td:first-child,
+#ldm-bucket-table td:first-child,#ldm-era-table td:first-child,
+#tai-asset-table td:first-child,#tai-era-table td:first-child,
+#rdv-asset-table td:first-child,#rdv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .hos-numbers,.ldm-numbers,.tai-numbers,.rdv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-48{display:none!important}
+}
+
+/* ===== ola 52: médicos PCE, salud/manufactura, EWW/FLMX, REGL/VYM + polish 49 ===== */
+.phy-numbers,.shm-numbers,.mex-numbers,.rgv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(48,auto)}
+/* polish 49: tira de 192 entradas (48 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 52, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 52. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 52 sin romper
+   anclas. Se mantiene polish48/47/46/45/44/43/42/41:
+   tema claro/oscuro, ticker pausable, contadores del
+   DOM, count-up, sticky nav con progreso, descarga
+   PNG/CSV, copiar enlace, takeaway visual. Sin
+   gradientes. */
+#phy-bucket-table td:first-child,#phy-era-table td:first-child,
+#shm-bucket-table td:first-child,#shm-era-table td:first-child,
+#mex-asset-table td:first-child,#mex-era-table td:first-child,
+#rgv-asset-table td:first-child,#rgv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .phy-numbers,.shm-numbers,.mex-numbers,.rgv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-49{display:none!important}
+}
+
+/* ===== ola 53: residencias PCE, educación/manufactura, EWS/ASEA, SMDV/VYM + polish 50 ===== */
+.nur-numbers,.sem-numbers,.sgp-numbers,.sdv-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(49,auto)}
+/* polish 50: tira de 196 entradas (49 filas), barra con
+   buscador, filtro «solo nuevas» de la ola 53, conteo,
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 53. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 53 sin romper
+   anclas. Lote histórico humanizado: 24 takeaways
+   (CCIII–CCXXVI) sin cambiar cifras. Se mantiene
+   polish49/48/47/46/45/44/43/42/41: tema claro/oscuro,
+   ticker pausable, contadores del DOM, count-up,
+   sticky nav con progreso, descarga PNG/CSV, copiar
+   enlace, takeaway visual. Sin gradientes. */
+#nur-bucket-table td:first-child,#nur-era-table td:first-child,
+#sem-bucket-table td:first-child,#sem-era-table td:first-child,
+#sgp-asset-table td:first-child,#sgp-era-table td:first-child,
+#sdv-asset-table td:first-child,#sdv-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .nur-numbers,.sem-numbers,.sgp-numbers,.sdv-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-50{display:none!important}
+}
+
+/* ===== ola 54: dental PCE, educación/comercial, THD/ASEA, SDOG/VYM + polish 51 ===== */
+/* polish 51: tira de 200 entradas, barra con botón para
+   limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 54. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 54 sin romper
+   anclas. Lote histórico humanizado: 24 takeaways
+   (CCVII–CCXXX) sin cambiar cifras. Se mantiene
+   polish50/49/48/47/46/45/44/43/42/41: tema claro/oscuro,
+   ticker pausable, contadores del DOM, count-up,
+   sticky nav con progreso, descarga PNG/CSV, copiar
+   enlace, takeaway visual. Sin gradientes. */
+#den-bucket-table td:first-child,#den-era-table td:first-child,
+#sec-bucket-table td:first-child,#sec-era-table td:first-child,
+#tha-asset-table td:first-child,#tha-era-table td:first-child,
+#sdo-asset-table td:first-child,#sdo-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .den-numbers,.sec-numbers,.tha-numbers,.sdo-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-51{display:none!important}
+}
+
+/* ===== ola 55: electricidad PCE, educación/energía, EIDO/ASEA, DHS/VYM + polish 52 ===== */
+.ele-numbers,.sep-numbers,.ido-numbers,.dhs-numbers{margin-top:26px}
+.edition-strip{grid-template-rows:repeat(51,auto)}
+/* polish 52: tira de 204 entradas (51 filas), barra con
+   botón para limpiar la búsqueda y saltos a la nueva
+   anterior/siguiente (teclas «p»/«n»), distintivo
+   «nuevo» movido a la ola 55. Rutas limpias /macro/ y
+   /estrategias/ actualizadas a la ola 55 sin romper
+   anclas. Lote histórico humanizado: 24 takeaways
+   (CCXI–CCXXXIV) sin cambiar cifras. Se mantiene
+   polish51/50/49/48/47/46/45/44/43/42/41: tema
+   claro/oscuro, ticker pausable, contadores del DOM,
+   count-up, sticky nav con progreso, descarga
+   PNG/CSV, copiar enlace, takeaway visual. Sin
+   gradientes. */
+#ele-bucket-table td:first-child,#ele-era-table td:first-child,
+#sep-bucket-table td:first-child,#sep-era-table td:first-child,
+#ido-asset-table td:first-child,#ido-era-table td:first-child,
+#dhs-asset-table td:first-child,#dhs-era-table td:first-child{white-space:nowrap}
+@media (max-width:860px){
+  .ele-numbers,.sep-numbers,.ido-numbers,.dhs-numbers{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .strip-tools-52{display:none!important}
+}
