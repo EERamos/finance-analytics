@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de hipoteca en México: pago mensual y amortización | Finance Analytics</title>
+<meta name="description" content="Calculadora hipotecaria para México en español simple: precio, enganche, tasa anual y plazo. Pago mensual, total de intereses y tabla de amortización por año. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/hipoteca.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Hipoteca en México: cuánto pagas al mes y cuánto en intereses">
+<meta property="og:description" content="Calculadora interactiva de amortización: enganche, tasa, plazo, pago mensual y el total de intereses sin letra chica escondida.">
+<meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/hipoteca.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de hipoteca en México">
+<meta name="twitter:description" content="Pago mensual, total de intereses y tabla por año. CAT y seguros no incluidos, y se dice de frente.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="interes-compuesto.html">Interés compuesto</a>
+<a href="kelly.html">Kelly</a><a href="hipoteca.html" aria-current="page">Hipoteca</a>
+<a href="retiro-mexico.html">Retiro en México</a></nav></header>
+
+<main id="contenido">
+<section class="hero">
+<p class="folio">Herramientas · Vivienda en México</p>
+<h1>La hipoteca, <em>sin letra chica escondida.</em></h1>
+<p class="lede">Una hipoteca es un préstamo grande que pagas en mensualidades iguales. Cada mes, una parte de tu pago cubre los intereses de lo que todavía debes y el resto baja la deuda. Al principio casi todo es interés, porque debes mucho; al final casi todo es deuda, porque ya debes poco. Por eso los primeros años se siente que el saldo no se mueve: sí se mueve, pero despacio.</p>
+<p class="lede" style="margin-top:14px">Ejemplo con los números de abajo: casa de $3,000,000, enganche de 20% ($600,000), crédito de $2,400,000 al 10.5% anual a 20 años. La mensualidad sale en unos <strong>$23,960</strong> y en total pagas cerca de <strong>$3.35 millones de intereses</strong>: más que el crédito mismo. Esa segunda cifra es la que casi nadie te pone en letras grandes.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-pago">—</dd><dt>pago mensual</dt></div>
+<div><dd id="bn-credito">—</dd><dt>monto del crédito</dt></div>
+<div><dd id="bn-intereses" class="neg">—</dd><dt>total de intereses</dt></div>
+<div><dd id="bn-total">—</dd><dt>costo total de la casa</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculadora">
+<h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Mueve el enganche, la tasa y el plazo, y mira las dos cifras que importan: la mensualidad y el total de intereses. Un plazo más largo baja la mensualidad pero dispara los intereses; un enganche mayor ataca las dos.</p>
+<div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora">
+<label for="precio">Precio de la casa (pesos)</label>
+<input type="number" id="precio" min="0" step="50000" value="3000000">
+<label for="enganche">Enganche <output id="o-enganche"></output></label>
+<input type="range" id="enganche" min="0" max="60" step="1" value="20">
+<p class="help">Lo que pones de tu bolsa al inicio. El crédito es el resto.</p>
+<label for="tasa">Tasa de interés anual <output id="o-tasa"></output></label>
+<input type="range" id="tasa" min="0" max="18" step="0.05" value="10.5">
+<p class="help">La tasa fija del crédito. No es el CAT: ver la nota de abajo.</p>
+<label for="plazo">Plazo <output id="o-plazo"></output></label>
+<input type="range" id="plazo" min="5" max="30" step="1" value="20">
+<label for="extra">Pago extra mensual a capital (pesos)</label>
+<input type="number" id="extra" min="0" step="500" value="0">
+<p class="help">Opcional. Abonar a capital, sobre todo al principio, recorta intereses y plazo.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Cómo baja tu deuda <span class="fig-note">(verde: saldo que debes · terracota: intereses acumulados pagados)</span></figcaption>
+<div class="chart-wrap"><canvas id="grafica" role="img" aria-label="Gráfica del saldo de la hipoteca y los intereses acumulados por año"></canvas></div>
+</figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll tall"><table id="tabla"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2><span class="h2-num">II.</span> La fórmula y lo que no incluye</h2>
+<p class="section-intro">Con <span class="mono">L</span> = monto del crédito, <span class="mono">i</span> = tasa anual entre 12 y <span class="mono">n</span> = número de mensualidades, el pago fijo es:</p>
+<p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Pago mensual = L × i / (1 − (1+i)<sup>−n</sup>)</p>
+<div class="cols two">
+<div><h3>CAT, seguros y gastos: no incluidos</h3>
+<p>Esta calculadora usa solo la tasa de interés. Tu mensualidad real con el banco también trae seguro de vida, seguro de daños, y a veces comisión por administración; y al inicio hay avalúo, gastos notariales e impuestos de escrituración. El <strong>CAT</strong> (costo anual total) junta tasa más esos cargos en un solo porcentaje: para comparar bancos, compara el CAT y la mensualidad total, no solo la tasa.</p></div>
+<div><h3>Supuestos del modelo</h3>
+<p>Tasa fija todo el plazo, pagos puntuales al final de cada mes y ningún cargo extra. Si tu crédito es a tasa variable, en VSM o en UDIS (como algunos de Infonavit), el pago cambia con el tiempo y esta cuenta es solo una foto inicial. El pago extra se aplica directo a capital cada mes, sin penalización por prepago; confirma que tu contrato lo permite.</p></div>
+</div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría.</strong> No es una cotización ni una recomendación de crédito. Antes de firmar, pide la tabla de amortización y el CAT de tu oferta concreta y compáralos con esta cuenta.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Inicio</a><a href="interes-compuesto.html">Interés compuesto</a><a href="kelly.html">Kelly</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function hipoteca(precio, enganchePct, tasaAnualPct, plazoAnios, extraMensual){
+  var enganche = precio*enganchePct/100;
+  var credito = Math.max(0, precio-enganche);
+  var i = tasaAnualPct/100/12;
+  var n = Math.round(plazoAnios*12);
+  var pago = credito===0 ? 0 : (i===0 ? credito/n : credito*i/(1-Math.pow(1+i,-n)));
+  var saldo = credito, interesesTotal = 0, pagadoTotal = 0, meses = 0;
+  var serie = [{anio:0, saldo:credito, interesesAcum:0}];
+  var tabla = [];
+  var intAnio = 0, capAnio = 0;
+  while(saldo > 0.005 && meses < n){
+    var interes = saldo*i;
+    var abono = Math.min(saldo, pago-interes+extraMensual);
+    saldo -= abono;
+    interesesTotal += interes;
+    pagadoTotal += interes+abono;
+    intAnio += interes; capAnio += abono;
+    meses++;
+    if(meses%12===0 || saldo<=0.005){
+      serie.push({anio:Math.ceil(meses/12), saldo:Math.max(0,saldo), interesesAcum:interesesTotal});
+      tabla.push({anio:Math.ceil(meses/12), intereses:intAnio, capital:capAnio, saldo:Math.max(0,saldo)});
+      intAnio = 0; capAnio = 0;
+    }
+  }
+  return {enganche:enganche, credito:credito, pago:pago, meses:meses,
+          interesesTotal:interesesTotal, pagadoTotal:pagadoTotal,
+          costoTotal:enganche+pagadoTotal, serie:serie, tabla:tabla};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-MX")};
+var ids=["precio","enganche","tasa","plazo","extra"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){ if(q.has(id)) $(id).value=q.get(id); });
+function pintar(){
+  var precio=Math.max(0,+$("precio").value||0), enganche=+$("enganche").value,
+      tasa=+$("tasa").value, plazo=+$("plazo").value,
+      extra=Math.max(0,+$("extra").value||0);
+  var r=hipoteca(precio,enganche,tasa,plazo,extra);
+  $("o-enganche").textContent=enganche+"% ("+fmt(r.enganche)+")";
+  $("o-tasa").textContent=tasa.toFixed(2)+"%";
+  $("o-plazo").textContent=plazo+" años";
+  $("bn-pago").textContent=fmt(r.pago+(extra>0?extra:0));
+  $("bn-credito").textContent=fmt(r.credito);
+  $("bn-intereses").textContent=fmt(r.interesesTotal);
+  $("bn-total").textContent=fmt(r.costoTotal);
+  var aniosReal=(r.meses/12).toFixed(1).replace(".0","");
+  $("lectura").textContent = extra>0
+    ? "Con "+fmt(extra)+" extra al mes terminas en "+aniosReal+" años en vez de "+plazo+", y pagas "+fmt(r.interesesTotal)+" de intereses en total. Mensualidad base sin el extra: "+fmt(r.pago)+"."
+    : "Pagas "+fmt(r.pago)+" al mes durante "+plazo+" años: "+fmt(r.credito)+" de crédito y "+fmt(r.interesesTotal)+" de intereses. Por cada peso que te prestaron, devuelves $"+(r.credito>0?(r.pagadoTotal/r.credito).toFixed(2):"0")+".";
+  $("tabla").innerHTML="<caption>Amortización resumida por año (CAT y seguros no incluidos)</caption><thead><tr><th>Año</th><th>Intereses del año</th><th>Capital del año</th><th>Saldo al cierre</th></tr></thead><tbody>"+
+    r.tabla.map(function(f){return "<tr><td>"+f.anio+"</td><td>"+fmt(f.intereses)+"</td><td>"+fmt(f.capital)+"</td><td>"+fmt(f.saldo)+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r,plazo);
+  var p=new URLSearchParams({precio:precio,enganche:enganche,tasa:tasa,plazo:plazo,extra:extra});
+  history.replaceState(null,"","?"+p.toString());
+}
+function dibujar(r,plazo){
+  var cv=$("grafica"), dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:74,r:16,t:18,b:38};
+  var aniosMax=Math.max(1,r.serie[r.serie.length-1].anio);
+  var ymax=Math.max(r.credito,r.interesesTotal,1)*1.06;
+  var X=function(a){return pad.l+a/aniosMax*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-v/ymax*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  for(var g=0;g<=4;g++){var v=ymax*g/4;
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle="#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText(v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1000)+"k",6,Y(v)+4);}
+  function linea(campo,color,ancho){
+    x.beginPath();
+    r.serie.forEach(function(p,k){k?x.lineTo(X(p.anio),Y(p[campo])):x.moveTo(X(p.anio),Y(p[campo]))});
+    x.strokeStyle=color;x.lineWidth=ancho;x.stroke();
+  }
+  linea("interesesAcum","#b45f2f",2.5);
+  linea("saldo","#14532d",3);
+  x.fillStyle="#14532d";x.fillText("saldo "+fmt(r.credito),pad.l+8,Y(r.credito)-10);
+  x.fillStyle="#b45f2f";x.fillText("intereses "+fmt(r.interesesTotal),Math.max(pad.l,X(aniosMax)-210),Y(r.interesesTotal)-10);
+  x.fillStyle="#3a3428";x.fillText("hoy",pad.l,H-12);x.fillText(aniosMax+" años",W-pad.r-64,H-12);
+}
+ids.forEach(function(id){$(id).addEventListener("input",pintar)});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=url;});
+  }else{$("compartir-msg").textContent=url;}
+});
+pintar();
+})();
+</script>
+</body>
+</html>

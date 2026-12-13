@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de interés compuesto | Finance Analytics</title>
+<meta name="description" content="Qué es el interés compuesto, en palabras simples, con calculadora interactiva: monto inicial, aporte mensual, tasa y años. Gráfica de crecimiento contra lo aportado. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/interes-compuesto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Interés compuesto: tu dinero también trabaja">
+<meta property="og:description" content="Calculadora interactiva en español simple: cuánto crece un ahorro con aportes mensuales, y cuánto de eso pusiste tú.">
+<meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/interes-compuesto.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Calculadora de interés compuesto">
+<meta name="twitter:description" content="Mueve los números y mira la diferencia entre lo que aportas y lo que crece solo.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="interes-compuesto.html" aria-current="page">Interés compuesto</a>
+<a href="kelly.html">Kelly</a><a href="hipoteca.html">Hipoteca</a>
+<a href="retiro-mexico.html">Retiro en México</a></nav></header>
+
+<main id="contenido">
+<section class="hero">
+<p class="folio">Herramientas · Ahorro e inversión</p>
+<h1>Interés compuesto: <em>ganar sobre lo ya ganado.</em></h1>
+<p class="lede">Imagina que dejas $1,000 guardados y te pagan 10% al año. El primer año ganas $100 y tienes $1,100. El segundo año el 10% ya no es sobre tus $1,000, es sobre $1,100: ganas $110. Ese extra —interés sobre el interés— es todo el truco. Al principio parece nada; con años, es lo que hace que la curva se doble hacia arriba.</p>
+<p class="lede" style="margin-top:14px">Ejemplo con los números de abajo: empiezas con $10,000, aportas $2,000 al mes durante 20 años al 8% anual. Tú pones $490,000 en total, pero terminas con cerca de <strong>$1.18 millones</strong>. La diferencia, unos $695,000, no salió de tu bolsillo: la puso el tiempo.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-final">—</dd><dt>saldo al final</dt></div>
+<div><dd id="bn-aportado">—</dd><dt>lo que pusiste tú</dt></div>
+<div><dd id="bn-interes" class="pos">—</dd><dt>lo que puso el interés</dt></div>
+<div><dd id="bn-multiplo">—</dd><dt>veces tu dinero</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculadora">
+<h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Todos los supuestos se pueden mover. La tasa es la que tú creas razonable: nadie te la garantiza, y por eso conviene probar también con una baja, como 4% o 5%, para ver qué pasa si las cosas salen peor de lo esperado.</p>
+<div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora">
+<label for="inicial">Monto inicial (pesos)</label>
+<input type="number" id="inicial" min="0" step="1000" value="10000">
+<label for="aporte">Aporte mensual (pesos) <output id="o-aporte"></output></label>
+<input type="range" id="aporte" min="0" max="20000" step="100" value="2000">
+<label for="tasa">Rendimiento anual supuesto <output id="o-tasa"></output></label>
+<input type="range" id="tasa" min="0" max="15" step="0.25" value="8">
+<p class="help">Tasa efectiva anual, antes de impuestos y costos. Es un supuesto, no una promesa.</p>
+<label for="anios">Años <output id="o-anios"></output></label>
+<input type="range" id="anios" min="1" max="45" step="1" value="20">
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Tu dinero en el tiempo <span class="fig-note">(verde: saldo total · terracota: lo que llevas aportado; la brecha entre las dos es el interés compuesto)</span></figcaption>
+<div class="chart-wrap"><canvas id="grafica" role="img" aria-label="Gráfica del saldo total contra lo aportado, año por año"></canvas></div>
+</figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2><span class="h2-num">II.</span> La fórmula, ahora sí</h2>
+<p class="section-intro">Cada mes el saldo crece con la tasa mensual equivalente, <span class="mono">i = (1 + tasa anual)<sup>1/12</sup> − 1</span>, y al final del mes entra tu aporte. Repetido <span class="mono">n</span> meses, eso se resume en:</p>
+<p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Saldo final = inicial × (1+i)<sup>n</sup> + aporte × [ ((1+i)<sup>n</sup> − 1) / i ]</p>
+<div class="cols two">
+<div><h3>Lo que más pesa: el tiempo</h3>
+<p>Empezar 10 años antes suele valer más que aportar el doble después, porque los primeros pesos son los que más años tienen para multiplicarse. Prueba en la calculadora: baja los años a 10 y duplica el aporte; luego compáralo con 20 años y el aporte original.</p></div>
+<div><h3>Lo que la fórmula no ve</h3>
+<p>La inflación se come parte del crecimiento: $1 millón en 20 años compra menos que $1 millón hoy. Tampoco hay impuestos, comisiones ni años malos en este modelo; el rendimiento real llega a brincos, no en línea recta. Úsala para comparar escenarios, no como pronóstico.</p></div>
+</div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría.</strong> Ningún rendimiento está garantizado y el pasado no asegura el futuro. Antes de invertir, revisa costos, impuestos y qué tanto podrías ver caer tu dinero sin vender en pánico.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Inicio</a><a href="kelly.html">Kelly</a><a href="hipoteca.html">Hipoteca</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function interesCompuesto(inicial, aporte, tasaAnualPct, anios){
+  var meses = Math.round(anios*12);
+  var i = Math.pow(1+tasaAnualPct/100, 1/12)-1;
+  var saldo = inicial, serie = [{anio:0, saldo:inicial, aportado:inicial}];
+  for(var m=1;m<=meses;m++){
+    saldo = saldo*(1+i) + aporte;
+    if(m%12===0) serie.push({anio:m/12, saldo:saldo, aportado:inicial+aporte*m});
+  }
+  var aportado = inicial + aporte*meses;
+  return {saldo:saldo, aportado:aportado, interes:saldo-aportado, serie:serie};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-MX")};
+var ids=["inicial","aporte","tasa","anios"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){ if(q.has(id)) $(id).value=q.get(id); });
+function pintar(){
+  var inicial=Math.max(0,+$("inicial").value||0), aporte=+$("aporte").value,
+      tasa=+$("tasa").value, anios=+$("anios").value;
+  var r=interesCompuesto(inicial,aporte,tasa,anios);
+  $("o-aporte").textContent=fmt(aporte)+"/mes";
+  $("o-tasa").textContent=tasa+"%";
+  $("o-anios").textContent=anios+" años";
+  $("bn-final").textContent=fmt(r.saldo);
+  $("bn-aportado").textContent=fmt(r.aportado);
+  $("bn-interes").textContent=fmt(r.interes);
+  $("bn-multiplo").textContent=r.aportado>0?(r.saldo/r.aportado).toFixed(2)+"×":"—";
+  var pct=r.saldo>0?100*r.interes/r.saldo:0;
+  $("lectura").textContent="De cada $100 al final, $"+Math.round(pct)+" los puso el interés y $"+(100-Math.round(pct))+" salieron de tu bolsillo.";
+  var filas=r.serie.filter(function(p){return p.anio===0||p.anio%5===0||p.anio===anios});
+  $("tabla").innerHTML="<caption>Resumen cada 5 años, con tus supuestos</caption><thead><tr><th>Año</th><th>Saldo</th><th>Aportado por ti</th><th>Interés acumulado</th></tr></thead><tbody>"+
+    filas.map(function(p){return "<tr><td>"+p.anio+"</td><td>"+fmt(p.saldo)+"</td><td>"+fmt(p.aportado)+"</td><td>"+fmt(p.saldo-p.aportado)+"</td></tr>"}).join("")+"</tbody>";
+  dibujar(r,anios);
+  var p=new URLSearchParams({inicial:inicial,aporte:aporte,tasa:tasa,anios:anios});
+  history.replaceState(null,"","?"+p.toString());
+}
+function dibujar(r,anios){
+  var cv=$("grafica"), dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:74,r:16,t:18,b:38};
+  var ymax=Math.max.apply(null,r.serie.map(function(p){return p.saldo}).concat([1]))*1.06;
+  var X=function(a){return pad.l+a/Math.max(1,anios)*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-v/ymax*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  for(var g=0;g<=4;g++){var v=ymax*g/4;
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle="#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText(v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1000)+"k",6,Y(v)+4);}
+  function linea(campo,color,ancho){
+    x.beginPath();
+    r.serie.forEach(function(p,k){k?x.lineTo(X(p.anio),Y(p[campo])):x.moveTo(X(p.anio),Y(p[campo]))});
+    x.strokeStyle=color;x.lineWidth=ancho;x.stroke();
+  }
+  linea("aportado","#b45f2f",2.5);
+  linea("saldo","#14532d",3);
+  x.fillStyle="#14532d";x.fillText("saldo "+fmt(r.saldo),Math.max(pad.l,X(anios)-170),Y(r.saldo)-10);
+  x.fillStyle="#b45f2f";x.fillText("aportado "+fmt(r.aportado),Math.max(pad.l,X(anios)-190),Y(r.aportado)+22);
+  x.fillStyle="#3a3428";x.fillText("hoy",pad.l,H-12);x.fillText(anios+" años",W-pad.r-64,H-12);
+}
+ids.forEach(function(id){$(id).addEventListener("input",pintar)});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=url;});
+  }else{$("compartir-msg").textContent=url;}
+});
+pintar();
+})();
+</script>
+</body>
+</html>
