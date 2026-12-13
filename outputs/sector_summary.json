@@ -1,0 +1,208 @@
+{
+  "start": "1998-12-22",
+  "end": "2026-12-11",
+  "ratio_now": 1.748,
+  "ratio_percentile": 95.8,
+  "ratio_max": 2.481,
+  "ratio_max_date": "2026-10-02",
+  "ratio_min": 0.385,
+  "ratio_min_date": "2008-11-20",
+  "XLP": {
+    "multiple": 6.47,
+    "cagr_pct": 6.9,
+    "vol_pct": 15.3,
+    "max_drawdown_pct": -35.9
+  },
+  "XLK": {
+    "multiple": 13.12,
+    "cagr_pct": 9.64,
+    "vol_pct": 26.2,
+    "max_drawdown_pct": -82.0
+  },
+  "SPY": {
+    "multiple": 9.45,
+    "cagr_pct": 8.36,
+    "vol_pct": 19.2,
+    "max_drawdown_pct": -55.2
+  },
+  "rolling12m": {
+    "xlk_wins_pct": 56.5,
+    "median_gap_pp": 2.7,
+    "xlp_now_pct": 17.3,
+    "xlk_now_pct": 5.5
+  },
+  "corr252_now": -0.35,
+  "corr252_median": 0.6,
+  "years": [
+    {
+      "year": 1999,
+      "xlp_pct": -13.6,
+      "xlk_pct": 63.3,
+      "winner": "XLK"
+    },
+    {
+      "year": 2000,
+      "xlp_pct": 27.1,
+      "xlk_pct": -43.5,
+      "winner": "XLP"
+    },
+    {
+      "year": 2001,
+      "xlp_pct": -8.7,
+      "xlk_pct": -18.6,
+      "winner": "XLP"
+    },
+    {
+      "year": 2002,
+      "xlp_pct": -19.8,
+      "xlk_pct": -39.7,
+      "winner": "XLP"
+    },
+    {
+      "year": 2003,
+      "xlp_pct": 9.1,
+      "xlk_pct": 31.6,
+      "winner": "XLK"
+    },
+    {
+      "year": 2004,
+      "xlp_pct": 8.9,
+      "xlk_pct": 5.1,
+      "winner": "XLP"
+    },
+    {
+      "year": 2005,
+      "xlp_pct": 2.8,
+      "xlk_pct": 0.5,
+      "winner": "XLP"
+    },
+    {
+      "year": 2006,
+      "xlp_pct": 13.8,
+      "xlk_pct": 10.0,
+      "winner": "XLP"
+    },
+    {
+      "year": 2007,
+      "xlp_pct": 12.0,
+      "xlk_pct": 15.1,
+      "winner": "XLK"
+    },
+    {
+      "year": 2008,
+      "xlp_pct": -13.8,
+      "xlk_pct": -40.3,
+      "winner": "XLP"
+    },
+    {
+      "year": 2009,
+      "xlp_pct": 12.7,
+      "xlk_pct": 45.8,
+      "winner": "XLK"
+    },
+    {
+      "year": 2010,
+      "xlp_pct": 12.9,
+      "xlk_pct": 9.8,
+      "winner": "XLP"
+    },
+    {
+      "year": 2011,
+      "xlp_pct": 13.9,
+      "xlk_pct": 1.5,
+      "winner": "XLP"
+    },
+    {
+      "year": 2012,
+      "xlp_pct": 10.8,
+      "xlk_pct": 13.7,
+      "winner": "XLK"
+    },
+    {
+      "year": 2013,
+      "xlp_pct": 23.1,
+      "xlk_pct": 22.2,
+      "winner": "XLP"
+    },
+    {
+      "year": 2014,
+      "xlp_pct": 17.2,
+      "xlk_pct": 19.0,
+      "winner": "XLK"
+    },
+    {
+      "year": 2015,
+      "xlp_pct": 7.2,
+      "xlk_pct": 5.7,
+      "winner": "XLP"
+    },
+    {
+      "year": 2016,
+      "xlp_pct": 6.3,
+      "xlk_pct": 16.5,
+      "winner": "XLK"
+    },
+    {
+      "year": 2017,
+      "xlp_pct": 12.6,
+      "xlk_pct": 33.1,
+      "winner": "XLK"
+    },
+    {
+      "year": 2018,
+      "xlp_pct": -7.5,
+      "xlk_pct": -2.9,
+      "winner": "XLK"
+    },
+    {
+      "year": 2019,
+      "xlp_pct": 28.2,
+      "xlk_pct": 49.8,
+      "winner": "XLK"
+    },
+    {
+      "year": 2020,
+      "xlp_pct": 11.0,
+      "xlk_pct": 41.0,
+      "winner": "XLK"
+    },
+    {
+      "year": 2021,
+      "xlp_pct": 18.5,
+      "xlk_pct": 37.0,
+      "winner": "XLK"
+    },
+    {
+      "year": 2022,
+      "xlp_pct": -0.8,
+      "xlk_pct": -28.4,
+      "winner": "XLP"
+    },
+    {
+      "year": 2023,
+      "xlp_pct": -0.4,
+      "xlk_pct": 57.5,
+      "winner": "XLK"
+    },
+    {
+      "year": 2024,
+      "xlp_pct": 11.0,
+      "xlk_pct": 24.9,
+      "winner": "XLK"
+    },
+    {
+      "year": 2025,
+      "xlp_pct": 1.8,
+      "xlk_pct": 24.9,
+      "winner": "XLK"
+    },
+    {
+      "year": 2026,
+      "xlp_pct": 17.1,
+      "xlk_pct": 8.5,
+      "winner": "XLP"
+    }
+  ],
+  "xlk_years_won": 15,
+  "source": "yfinance (Yahoo Finance, precios ajustados)"
+}

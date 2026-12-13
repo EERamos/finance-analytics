@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOXL con 3 señales — backtest honesto | Finance Analytics</title>
+<meta name="description" content="Backtest reproducible de una estrategia de timing sobre SOXL (3x semiconductores) con costes y drawdown, más rotación sectorial XLP vs XLK. Análisis y educación, no asesoramiento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mast-row">
+    <p class="mast-name">Finance&nbsp;Analytics</p>
+    <p class="mast-meta">Eduardo Ramos, CFA</p>
+    <p class="mast-meta" id="mast-cutoff">Datos hasta —</p>
+  </div>
+  <nav class="mast-nav" aria-label="Secciones">
+    <a href="#backtest">Backtest SOXL</a>
+    <a href="#operaciones">Operaciones</a>
+    <a href="#metodologia">Metodología</a>
+    <a href="#decay">Decay 3x</a>
+    <a href="#sectores">XLP vs XLK</a>
+    <a href="#riesgos">Riesgos</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="folio">Estrategias · Backtest reproducible · <span id="hero-range">—</span></p>
+    <h1>Comprar SOXL solo cuando todo apunta a favor. <em>¿Sirve?</em></h1>
+    <div class="hero-grid">
+      <p class="lede" id="hero-lede">Cargando resultados…</p>
+      <aside class="verdict" aria-label="Veredicto">
+        <h2>Veredicto corto</h2>
+        <p id="verdict-text">—</p>
+      </aside>
+    </div>
+    <dl class="big-numbers" id="big-numbers" aria-label="Cifras principales"></dl>
+  </section>
+
+  <section id="backtest" class="section">
+    <h2><span class="h2-num">I.</span> La curva, sin maquillaje</h2>
+    <p class="section-intro">Capital normalizado a 1 al inicio. Pasa el cursor (o usa las flechas
+      ← → con la gráfica enfocada) para leer valores. Los controles usan una rejilla
+      <strong>precalculada en Python</strong> — cada combinación es un backtest completo, no una aproximación en el navegador.</p>
+
+    <form class="controls" id="controls" aria-label="Controles del backtest">
+      <div class="control">
+        <label for="cost">Coste por operación: <output id="cost-out" for="cost">10 pb</output></label>
+        <input type="range" id="cost" min="0" max="4" step="1" value="2"
+               aria-describedby="cost-help">
+        <p class="help" id="cost-help">0 · 5 · 10 · 25 · 50 puntos base (comisión + slippage supuestos)</p>
+      </div>
+      <fieldset class="control">
+        <legend>Umbral de calma para entrar<br><span class="help">mov. diario medio de SOXL, 21 sesiones</span></legend>
+        <div class="segmented" id="vol-seg" role="group" aria-label="Umbral de volatilidad de entrada"></div>
+      </fieldset>
+      <fieldset class="control">
+        <legend>Series</legend>
+        <label class="check"><input type="checkbox" id="show-soxl" checked> Buy &amp; hold SOXL</label>
+        <label class="check"><input type="checkbox" id="show-spy" checked> Buy &amp; hold SPY</label>
+        <label class="check"><input type="checkbox" id="log-scale" checked> Escala logarítmica</label>
+      </fieldset>
+    </form>
+
+    <figure class="chart-block">
+      <figcaption><strong>Equity</strong> — estrategia vs buy &amp; hold <span class="fig-note" id="equity-note"></span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="equity-chart" tabindex="0" role="img"
+          aria-label="Gráfica de equity de la estrategia frente a buy and hold de SOXL y SPY"></canvas>
+        <div class="tooltip" id="equity-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="equity-readout" aria-live="polite"></p>
+    </figure>
+
+    <figure class="chart-block">
+      <figcaption><strong>Drawdown</strong> de la estrategia <span class="fig-note">caída desde el máximo previo, serie semanal</span></figcaption>
+      <div class="chart-wrap short">
+        <canvas id="dd-chart" tabindex="0" role="img"
+          aria-label="Gráfica de drawdown de la estrategia"></canvas>
+        <div class="tooltip" id="dd-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="dd-readout" aria-live="polite"></p>
+    </figure>
+
+    <div class="table-scroll">
+      <table id="stats-table">
+        <caption>Resultados <span id="stats-caption-note"></span> · Sharpe con tasa libre de riesgo = 0</caption>
+        <thead><tr>
+          <th scope="col"></th><th scope="col">Múltiplo final</th><th scope="col">CAGR</th>
+          <th scope="col">Volatilidad</th><th scope="col">Sharpe</th><th scope="col">Max drawdown</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="mono facts" id="facts-line"></p>
+  </section>
+
+  <section class="section reading">
+    <h2><span class="h2-num">II.</span> Lectura honesta</h2>
+    <div class="cols" id="reading-cols"></div>
+  </section>
+
+  <section id="operaciones" class="section">
+    <h2><span class="h2-num">III.</span> Todas las operaciones</h2>
+    <p class="section-intro">Sin selección: cada entrada y salida que generaron las reglas con los
+      parámetros elegidos arriba. El retorno por operación es precio a precio, antes del coste supuesto.</p>
+    <div class="table-scroll tall">
+      <table id="trades-table">
+        <thead><tr>
+          <th scope="col">#</th><th scope="col">Señal</th><th scope="col">Entrada</th>
+          <th scope="col">Precio</th><th scope="col">Salida</th><th scope="col">Precio</th>
+          <th scope="col">Retorno</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="metodologia" class="section">
+    <h2><span class="h2-num">IV.</span> Metodología</h2>
+    <div class="cols two">
+      <div>
+        <h3>Entrar solo si se cumplen las tres</h3>
+        <ol class="rules">
+          <li><strong>Tendencia:</strong> SMH (proxy de semiconductores) por encima de su media móvil de 200 días.</li>
+          <li><strong>Liderazgo:</strong> SMH está más por encima de su MM200 que el S&amp;P 500 (SPY) de la suya.</li>
+          <li><strong>Calma:</strong> el movimiento diario medio de SOXL en 21 sesiones es menor que el umbral (5% base).</li>
+        </ol>
+        <h3>Salir si ocurre cualquiera</h3>
+        <ul class="rules">
+          <li>SMH cae por debajo de su MM200.</li>
+          <li>El movimiento diario medio de SOXL supera 10%.</li>
+          <li>SMH cae más de 10% en 5 sesiones.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ejecución y supuestos</h3>
+        <ul class="rules">
+          <li>Señales al <strong>cierre semanal</strong>; ejecución al cierre de la <strong>siguiente sesión</strong> (sin look-ahead).</li>
+          <li>Coste base <strong>10 pb por operación</strong>; la rejilla prueba 0–50 pb. Impuestos no incluidos.</li>
+          <li>En efectivo, el capital gana 0% (conservador en épocas de tasas altas).</li>
+          <li>Precios ajustados por splits y dividendos. SMH es un proxy: SOXL sigue otro índice de semiconductores.</li>
+          <li>Código abierto y reproducible: <a href="https://github.com/EERamos/finance-analytics">github.com/EERamos/finance-analytics</a>,
+            <span class="mono">python strategies/soxl_timing.py</span>.</li>
+        </ul>
+        <p class="source mono" id="source-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="decay" class="section">
+    <h2><span class="h2-num">V.</span> El peaje del 3x: decay</h2>
+    <p class="section-intro" id="decay-intro">—</p>
+    <figure class="chart-block">
+      <figcaption><strong>SMH vs SOXL vs 3x diario hipotético sobre SMH</strong>
+        <span class="fig-note">escala log; el hipotético no paga comisiones ni sigue el índice real de SOXL</span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="decay-chart" tabindex="0" role="img"
+          aria-label="Gráfica comparando SMH, SOXL y un 3x diario hipotético"></canvas>
+        <div class="tooltip" id="decay-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="decay-readout" aria-live="polite"></p>
+    </figure>
+    <div class="table-scroll">
+      <table id="decay-years">
+        <caption>Por año calendario: SMH frente a SOXL (el 3x no es «3 veces el año»)</caption>
+        <thead><tr><th scope="col">Año</th><th scope="col">SMH</th><th scope="col">SOXL</th><th scope="col">3 × SMH (referencia ingenua)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sectores" class="section">
+    <h2><span class="h2-num">VI.</span> Rotación sectorial: XLP vs XLK</h2>
+    <p class="section-intro" id="sector-intro">—</p>
+    <figure class="chart-block">
+      <figcaption><strong>Fuerza relativa XLK/XLP</strong> <span class="fig-note">ratio normalizado a 1 al inicio, escala log; sube = tecnología lidera</span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="sector-chart" tabindex="0" role="img"
+          aria-label="Gráfica del ratio de fuerza relativa entre XLK y XLP"></canvas>
+        <div class="tooltip" id="sector-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="sector-readout" aria-live="polite"></p>
+    </figure>
+    <div class="table-scroll">
+      <table id="sector-table">
+        <caption id="sector-caption"></caption>
+        <thead><tr><th scope="col"></th><th scope="col">Múltiplo</th><th scope="col">CAGR</th>
+          <th scope="col">Volatilidad</th><th scope="col">Max drawdown</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <details class="years-details">
+      <summary>Año por año: ¿quién ganó, defensivo o tecnología?</summary>
+      <div class="table-scroll tall">
+        <table id="sector-years">
+          <thead><tr><th scope="col">Año</th><th scope="col">XLP defensivo</th>
+            <th scope="col">XLK tecnología</th><th scope="col">Ganó</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section id="riesgos" class="section">
+    <h2><span class="h2-num">VII.</span> Riesgos y límites</h2>
+    <ul class="risks">
+      <li><strong>SOXL es un ETF apalancado 3x diario.</strong> Está diseñado para un día, no para mantener: el rebalanceo diario erosiona el capital en mercados laterales o volátiles (decay, sección V).</li>
+      <li><strong>El drawdown sigue siendo brutal.</strong> Filtrar por tendencia redujo el peor tramo frente a buy &amp; hold, pero no lo volvió tolerable para la mayoría de carteras.</li>
+      <li><strong>Sensibilidad a parámetros:</strong> mover el umbral de calma de 3% a 8% cambia el CAGR varios puntos. Eso es fragilidad, no precisión: pruébalo arriba.</li>
+      <li><strong>Un solo régimen ganador:</strong> gran parte del resultado viene de pocas operaciones largas en el ciclo alcista de semiconductores. Fuera de ese ciclo, las mismas reglas pueden sangrar en whipsaws.</li>
+      <li><strong>Backtest ≠ futuro.</strong> Sin impuestos, con slippage supuesto, ejecución al cierre y un proxy (SMH) distinto del índice que sigue SOXL.</li>
+    </ul>
+    <p class="disclaimer"><strong>Aviso:</strong> análisis y educación únicamente — no es asesoramiento
+      de inversión ni una recomendación de compra o venta. Rentabilidad pasada no garantiza
+      rentabilidad futura. Verifica cada cifra en el código abierto del repositorio.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-name">Finance Analytics — Eduardo Ramos, CFA</p>
+  <nav aria-label="Sitios hermanos">
+    <a href="https://eeramos.github.io/sports-analytics/">Sports Analytics</a>
+    <a href="https://eeramos.github.io/sports-finance-analytics/">Sports × Finance</a>
+    <a href="https://github.com/EERamos/finance-analytics">Código en GitHub</a>
+  </nav>
+  <p class="foot-note mono" id="foot-note"></p>
+</footer>
+
+<script src="soxl-data.js"></script>
+<script src="sector-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "source": "yfinance (Yahoo Finance, precios ajustados)",
+    "cutoff": "2026-12-11",
+    "start": "2010-04-16",
+    "tickers": {
+      "asset": "SOXL",
+      "semis_proxy": "SMH",
+      "benchmark": "SPY"
+    },
+    "generated_by": "strategies/soxl_timing.py"
+  },
+  "summary": {
+    "start": "2010-04-16",
+    "end": "2026-12-11",
+    "cost_bp": 10.0,
+    "vol_entry_pct": 5.0,
+    "n_entries": 18,
+    "n_closed": 18,
+    "time_in_market_pct": 72.3,
+    "win_rate_pct": 38.9,
+    "currently_invested": false,
+    "strategy": {
+      "final_multiple": 63.119,
+      "total_return_pct": 6211.9,
+      "cagr_pct": 28.26,
+      "vol_pct": 69.9,
+      "sharpe": 0.71,
+      "max_drawdown_pct": -80.5,
+      "max_dd_date": "2025-06-13"
+    },
+    "buy_hold_soxl": {
+      "final_multiple": 42.644,
+      "total_return_pct": 4164.4,
+      "cagr_pct": 25.27,
+      "vol_pct": 94.5,
+      "sharpe": 0.72,
+      "max_drawdown_pct": -90.5,
+      "max_dd_date": "2022-10-14"
+    },
+    "buy_hold_spy": {
+      "final_multiple": 7.897,
+      "total_return_pct": 689.7,
+      "cagr_pct": 13.21,
+      "vol_pct": 17.2,
+      "sharpe": 0.81,
+      "max_drawdown_pct": -33.7,
+      "max_dd_date": "2020-03-23"
+    }
+  },
+  "decay": {
+    "start": "2010-04-16",
+    "end": "2026-12-11",
+    "smh_multiple": 33.48,
+    "soxl_multiple": 42.69,
+    "hypo3x_smh_multiple": 351.52,
+    "years": [
+      {
+        "year": 2010,
+        "smh_pct": 8.3,
+        "soxl_pct": -4.1
+      },
+      {
+        "year": 2011,
+        "smh_pct": -6.9,
+        "soxl_pct": -49.2
+      },
+      {
+        "year": 2012,
+        "smh_pct": 7.1,
+        "soxl_pct": -0.1
+      },
+      {
+        "year": 2013,
+        "smh_pct": 28.3,
+        "soxl_pct": 127.7
+      },
+      {
+        "year": 2014,
+        "smh_pct": 31.6,
+        "soxl_pct": 104.5
+      },
+      {
+        "year": 2015,
+        "smh_pct": -0.1,
+        "soxl_pct": -20.6
+      },
+      {
+        "year": 2016,
+        "smh_pct": 37.0,
+        "soxl_pct": 131.3
+      },
+      {
+        "year": 2017,
+        "smh_pct": 38.2,
+        "soxl_pct": 141.3
+      },
+      {
+        "year": 2018,
+        "smh_pct": -11.4,
+        "soxl_pct": -43.7
+      },
+      {
+        "year": 2019,
+        "smh_pct": 63.3,
+        "soxl_pct": 223.3
+      },
+      {
+        "year": 2020,
+        "smh_pct": 52.0,
+        "soxl_pct": 60.1
+      },
+      {
+        "year": 2021,
+        "smh_pct": 41.8,
+        "soxl_pct": 121.9
+      },
+      {
+        "year": 2022,
+        "smh_pct": -35.0,
+        "soxl_pct": -86.5
+      },
+      {
+        "year": 2023,
+        "smh_pct": 74.7,
+        "soxl_pct": 237.8
+      },
+      {
+        "year": 2024,
+        "smh_pct": 44.0,
+        "soxl_pct": -1.8
+      },
+      {
+        "year": 2025,
+        "smh_pct": 47.6,
+        "soxl_pct": 52.9
+      },
+      {
+        "year": 2026,
+        "smh_pct": 14.4,
+        "soxl_pct": -28.6
+      }
+    ]
+  }
+}
