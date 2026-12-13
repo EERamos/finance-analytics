@@ -8,7 +8,7 @@ H=[("CSPXX N","iShares Core S&P 500",5649.90),("ISAC N","iShares MSCI ACWI",2263
 ("EIMI N","iShares Core MSCI EM IMI",951.44),("NAFTRAC","ETF IPC México",790.24),
 ("FIBRAPL 14","Fibra Prologis",748.17),("FUNO 11","Fibra Uno",554.10),("Liquidez","Efectivo aprox.",154.0)]
 total=sum(v for _,_,v in H)
-data={"snapshot":"2026-11-11","cuenta":"GBM Trading EF42FD02 (snapshot compartido por Eduardo; sin acceso en vivo a la cuenta)",
+data={"snapshot":"2026-11-11","cuenta":"GBM Trading (snapshot compartido por Eduardo; sin acceso en vivo a la cuenta)",
 "total_mxn":round(total,2),"posiciones":[{"ticker":t,"nombre":n,"mxn":v,"peso_pct":round(v/total*100,1)} for t,n,v in H],
 "nota":"Foto del 11-nov-2026 (~$11,111 MXN, ganancia total ~$430, FUNO +24.47% la mejor). No es saldo actual."}
 (ROOT/"outputs/gbm_snapshot.json").write_text(json.dumps(data,indent=2,ensure_ascii=False))
