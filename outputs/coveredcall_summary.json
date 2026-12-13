@@ -1,0 +1,554 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True) + distribuciones yfinance",
+  "cutoff": "2026-12-11",
+  "note": "JEPI desde 2020-05-21 y JEPQ desde 2022-05-04 en Yahoo: sin GFC. Distribución ≠ retorno; sin impuestos."
+ },
+ "jepi_block": {
+  "start": "2020-05-21",
+  "cutoff": "2026-12-11",
+  "sessions": 1649,
+  "bench": "SPY",
+  "solo": [
+   {
+    "ticker": "SPY",
+    "label": "SPY · S&P 500",
+    "inception_in_data": "1993-01-29",
+    "start": "2020-05-21",
+    "end": "2026-12-11",
+    "final_multiple": 2.615,
+    "cagr_pct": 15.79,
+    "vol_pct": 17.04,
+    "sharpe": 0.95,
+    "max_dd_pct": -24.5,
+    "max_dd_date": "2022-10-12",
+    "worst_day_pct": -5.85,
+    "best_day_pct": 10.5
+   },
+   {
+    "ticker": "JEPI",
+    "label": "JEPI · covered call S&P",
+    "inception_in_data": "2020-05-21",
+    "start": "2020-05-21",
+    "end": "2026-12-11",
+    "final_multiple": 1.93,
+    "cagr_pct": 10.55,
+    "vol_pct": 10.85,
+    "sharpe": 0.98,
+    "max_dd_pct": -13.7,
+    "max_dd_date": "2022-09-30",
+    "worst_day_pct": -5.56,
+    "best_day_pct": 7.16,
+    "beta_vs_bench": 0.552,
+    "corr_vs_bench": 0.866,
+    "up_capture_pct": 60.0,
+    "down_capture_pct": 53.8,
+    "up_months": 50,
+    "down_months": 29,
+    "rolling_vs_bench": {
+     "1y": {
+      "years": 1,
+      "windows": 1397,
+      "win_pct": 23.0
+     },
+     "3y": {
+      "years": 3,
+      "windows": 893,
+      "win_pct": 2.6
+     }
+    }
+   }
+  ],
+  "calendar": [
+   {
+    "year": 2021,
+    "SPY": 28.73,
+    "JEPI": 21.52
+   },
+   {
+    "year": 2022,
+    "SPY": -18.18,
+    "JEPI": -3.49
+   },
+   {
+    "year": 2023,
+    "SPY": 26.18,
+    "JEPI": 9.82
+   },
+   {
+    "year": 2024,
+    "SPY": 24.89,
+    "JEPI": 12.57
+   },
+   {
+    "year": 2025,
+    "SPY": 17.72,
+    "JEPI": 8.09
+   }
+  ]
+ },
+ "qyld_block": {
+  "start": "2013-12-12",
+  "cutoff": "2026-12-11",
+  "sessions": 3269,
+  "bench": "QQQ",
+  "solo": [
+   {
+    "ticker": "QQQ",
+    "label": "QQQ · Nasdaq-100",
+    "inception_in_data": "1999-03-10",
+    "start": "2013-12-12",
+    "end": "2026-12-11",
+    "final_multiple": 8.369,
+    "cagr_pct": 17.76,
+    "vol_pct": 21.61,
+    "sharpe": 0.87,
+    "max_dd_pct": -35.1,
+    "max_dd_date": "2022-11-03",
+    "worst_day_pct": -11.98,
+    "best_day_pct": 12.0
+   },
+   {
+    "ticker": "QYLD",
+    "label": "QYLD · covered call Nasdaq",
+    "inception_in_data": "2013-12-12",
+    "start": "2013-12-12",
+    "end": "2026-12-11",
+    "final_multiple": 2.658,
+    "cagr_pct": 7.81,
+    "vol_pct": 14.98,
+    "sharpe": 0.58,
+    "max_dd_pct": -24.8,
+    "max_dd_date": "2020-03-16",
+    "worst_day_pct": -10.23,
+    "best_day_pct": 10.75,
+    "beta_vs_bench": 0.609,
+    "corr_vs_bench": 0.878,
+    "up_capture_pct": 50.3,
+    "down_capture_pct": 55.8,
+    "up_months": 97,
+    "down_months": 59,
+    "rolling_vs_bench": {
+     "1y": {
+      "years": 1,
+      "windows": 3017,
+      "win_pct": 12.3
+     },
+     "3y": {
+      "years": 3,
+      "windows": 2513,
+      "win_pct": 0.0
+     }
+    }
+   }
+  ],
+  "calendar": [
+   {
+    "year": 2014,
+    "QQQ": 19.18,
+    "QYLD": 3.37
+   },
+   {
+    "year": 2015,
+    "QQQ": 9.44,
+    "QYLD": 6.48
+   },
+   {
+    "year": 2016,
+    "QQQ": 7.1,
+    "QYLD": 2.98
+   },
+   {
+    "year": 2017,
+    "QQQ": 32.66,
+    "QYLD": 18.07
+   },
+   {
+    "year": 2018,
+    "QQQ": -0.13,
+    "QYLD": -3.07
+   },
+   {
+    "year": 2019,
+    "QQQ": 38.96,
+    "QYLD": 22.69
+   },
+   {
+    "year": 2020,
+    "QQQ": 48.41,
+    "QYLD": 8.73
+   },
+   {
+    "year": 2021,
+    "QQQ": 27.42,
+    "QYLD": 10.41
+   },
+   {
+    "year": 2022,
+    "QQQ": -32.58,
+    "QYLD": -19.07
+   },
+   {
+    "year": 2023,
+    "QQQ": 54.86,
+    "QYLD": 22.78
+   },
+   {
+    "year": 2024,
+    "QQQ": 25.58,
+    "QYLD": 19.35
+   },
+   {
+    "year": 2025,
+    "QQQ": 20.77,
+    "QYLD": 9.29
+   }
+  ]
+ },
+ "jepq_block": {
+  "start": "2022-05-04",
+  "cutoff": "2026-12-11",
+  "sessions": 1157,
+  "bench": "QQQ",
+  "solo": [
+   {
+    "ticker": "QQQ",
+    "label": "QQQ · Nasdaq-100",
+    "inception_in_data": "1999-03-10",
+    "start": "2022-05-04",
+    "end": "2026-12-11",
+    "final_multiple": 1.997,
+    "cagr_pct": 16.21,
+    "vol_pct": 23.05,
+    "sharpe": 0.77,
+    "max_dd_pct": -22.8,
+    "max_dd_date": "2025-04-08",
+    "worst_day_pct": -6.49,
+    "best_day_pct": 12.0
+   },
+   {
+    "ticker": "JEPQ",
+    "label": "JEPQ · covered call Nasdaq (desde 2022)",
+    "inception_in_data": "2022-05-04",
+    "start": "2022-05-04",
+    "end": "2026-12-11",
+    "final_multiple": 1.734,
+    "cagr_pct": 12.7,
+    "vol_pct": 17.55,
+    "sharpe": 0.77,
+    "max_dd_pct": -20.1,
+    "max_dd_date": "2025-04-08",
+    "worst_day_pct": -5.95,
+    "best_day_pct": 10.48,
+    "beta_vs_bench": 0.734,
+    "corr_vs_bench": 0.964,
+    "up_capture_pct": 72.4,
+    "down_capture_pct": 70.5,
+    "up_months": 33,
+    "down_months": 22,
+    "rolling_vs_bench": {
+     "1y": {
+      "years": 1,
+      "windows": 905,
+      "win_pct": 1.3
+     },
+     "3y": {
+      "years": 3,
+      "windows": 401,
+      "win_pct": 0.0
+     }
+    }
+   }
+  ],
+  "calendar": [
+   {
+    "year": 2023,
+    "QQQ": 54.86,
+    "JEPQ": 36.27
+   },
+   {
+    "year": 2024,
+    "QQQ": 25.58,
+    "JEPQ": 24.85
+   },
+   {
+    "year": 2025,
+    "QQQ": 20.77,
+    "JEPQ": 15.18
+   }
+  ]
+ },
+ "grids": {
+  "spy_jepi": [
+   {
+    "cc_pct": 0,
+    "cagr_pct": 15.79,
+    "vol_pct": 17.04,
+    "sharpe": 0.95,
+    "max_dd_pct": -24.5,
+    "final_multiple": 2.615
+   },
+   {
+    "cc_pct": 10,
+    "cagr_pct": 15.32,
+    "vol_pct": 16.28,
+    "sharpe": 0.96,
+    "max_dd_pct": -23.3,
+    "final_multiple": 2.546
+   },
+   {
+    "cc_pct": 20,
+    "cagr_pct": 14.83,
+    "vol_pct": 15.54,
+    "sharpe": 0.97,
+    "max_dd_pct": -22.1,
+    "final_multiple": 2.477
+   },
+   {
+    "cc_pct": 30,
+    "cagr_pct": 14.34,
+    "vol_pct": 14.82,
+    "sharpe": 0.98,
+    "max_dd_pct": -20.9,
+    "final_multiple": 2.407
+   },
+   {
+    "cc_pct": 40,
+    "cagr_pct": 13.83,
+    "vol_pct": 14.13,
+    "sharpe": 0.99,
+    "max_dd_pct": -19.8,
+    "final_multiple": 2.338
+   },
+   {
+    "cc_pct": 50,
+    "cagr_pct": 13.31,
+    "vol_pct": 13.48,
+    "sharpe": 1.0,
+    "max_dd_pct": -18.6,
+    "final_multiple": 2.269
+   },
+   {
+    "cc_pct": 60,
+    "cagr_pct": 12.78,
+    "vol_pct": 12.85,
+    "sharpe": 1.0,
+    "max_dd_pct": -17.5,
+    "final_multiple": 2.2
+   },
+   {
+    "cc_pct": 70,
+    "cagr_pct": 12.24,
+    "vol_pct": 12.27,
+    "sharpe": 1.0,
+    "max_dd_pct": -16.3,
+    "final_multiple": 2.132
+   },
+   {
+    "cc_pct": 80,
+    "cagr_pct": 11.68,
+    "vol_pct": 11.74,
+    "sharpe": 1.0,
+    "max_dd_pct": -15.2,
+    "final_multiple": 2.064
+   },
+   {
+    "cc_pct": 90,
+    "cagr_pct": 11.12,
+    "vol_pct": 11.26,
+    "sharpe": 1.0,
+    "max_dd_pct": -14.2,
+    "final_multiple": 1.996
+   },
+   {
+    "cc_pct": 100,
+    "cagr_pct": 10.55,
+    "vol_pct": 10.85,
+    "sharpe": 0.98,
+    "max_dd_pct": -13.7,
+    "final_multiple": 1.93
+   }
+  ],
+  "qqq_qyld": [
+   {
+    "cc_pct": 0,
+    "cagr_pct": 17.76,
+    "vol_pct": 21.61,
+    "sharpe": 0.87,
+    "max_dd_pct": -35.1,
+    "final_multiple": 8.369
+   },
+   {
+    "cc_pct": 10,
+    "cagr_pct": 16.83,
+    "vol_pct": 20.8,
+    "sharpe": 0.85,
+    "max_dd_pct": -34.0,
+    "final_multiple": 7.548
+   },
+   {
+    "cc_pct": 20,
+    "cagr_pct": 15.88,
+    "vol_pct": 20.02,
+    "sharpe": 0.84,
+    "max_dd_pct": -33.0,
+    "final_multiple": 6.791
+   },
+   {
+    "cc_pct": 30,
+    "cagr_pct": 14.92,
+    "vol_pct": 19.26,
+    "sharpe": 0.82,
+    "max_dd_pct": -31.9,
+    "final_multiple": 6.096
+   },
+   {
+    "cc_pct": 40,
+    "cagr_pct": 13.95,
+    "vol_pct": 18.52,
+    "sharpe": 0.8,
+    "max_dd_pct": -30.9,
+    "final_multiple": 5.458
+   },
+   {
+    "cc_pct": 50,
+    "cagr_pct": 12.96,
+    "vol_pct": 17.81,
+    "sharpe": 0.78,
+    "max_dd_pct": -29.8,
+    "final_multiple": 4.875
+   },
+   {
+    "cc_pct": 60,
+    "cagr_pct": 11.96,
+    "vol_pct": 17.15,
+    "sharpe": 0.75,
+    "max_dd_pct": -28.8,
+    "final_multiple": 4.342
+   },
+   {
+    "cc_pct": 70,
+    "cagr_pct": 10.95,
+    "vol_pct": 16.52,
+    "sharpe": 0.71,
+    "max_dd_pct": -27.7,
+    "final_multiple": 3.858
+   },
+   {
+    "cc_pct": 80,
+    "cagr_pct": 9.92,
+    "vol_pct": 15.95,
+    "sharpe": 0.67,
+    "max_dd_pct": -26.6,
+    "final_multiple": 3.417
+   },
+   {
+    "cc_pct": 90,
+    "cagr_pct": 8.87,
+    "vol_pct": 15.43,
+    "sharpe": 0.63,
+    "max_dd_pct": -25.6,
+    "final_multiple": 3.018
+   },
+   {
+    "cc_pct": 100,
+    "cagr_pct": 7.81,
+    "vol_pct": 14.98,
+    "sharpe": 0.58,
+    "max_dd_pct": -24.8,
+    "final_multiple": 2.658
+   }
+  ]
+ },
+ "windows": [
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "SPY": -33.72,
+   "JEPI": null,
+   "QQQ": -27.92,
+   "QYLD": -23.96
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "SPY": -24.27,
+   "JEPI": -11.95,
+   "QQQ": -34.77,
+   "QYLD": -24.41
+  },
+  {
+   "window": "2023–corte",
+   "start": "2022-12-30",
+   "end": "2026-12-11",
+   "SPY": 93.35,
+   "JEPI": 38.72,
+   "QQQ": 145.73,
+   "QYLD": 68.55
+  }
+ ],
+ "decomposition": {
+  "SPY": {
+   "first_date": "1993-01-29",
+   "last_date": "2026-12-11",
+   "price_first": 43.94,
+   "price_last": 705.29,
+   "price_change_pct": 1505.2,
+   "dist_count": 136,
+   "dist_sum_per_share": 113.38,
+   "dist_sum_vs_first_price_pct": 258.0,
+   "trailing12m_dist_per_share": 9.414,
+   "trailing12m_yield_pct": 1.33
+  },
+  "JEPI": {
+   "first_date": "2020-05-21",
+   "last_date": "2026-12-11",
+   "price_first": 49.94,
+   "price_last": 55.23,
+   "price_change_pct": 10.6,
+   "dist_count": 78,
+   "dist_sum_per_share": 31.48,
+   "dist_sum_vs_first_price_pct": 63.0,
+   "trailing12m_dist_per_share": 4.602,
+   "trailing12m_yield_pct": 8.33
+  },
+  "QQQ": {
+   "first_date": "1999-03-10",
+   "last_date": "2026-12-11",
+   "price_first": 51.06,
+   "price_last": 640.57,
+   "price_change_pct": 1154.5,
+   "dist_count": 90,
+   "dist_sum_per_share": 27.58,
+   "dist_sum_vs_first_price_pct": 54.0,
+   "trailing12m_dist_per_share": 3.785,
+   "trailing12m_yield_pct": 0.59
+  },
+  "QYLD": {
+   "first_date": "2013-12-12",
+   "last_date": "2026-12-11",
+   "price_first": 25.04,
+   "price_last": 16.66,
+   "price_change_pct": -33.5,
+   "dist_count": 150,
+   "dist_sum_per_share": 28.7,
+   "dist_sum_vs_first_price_pct": 114.6,
+   "trailing12m_dist_per_share": 2.302,
+   "trailing12m_yield_pct": 13.82
+  },
+  "JEPQ": {
+   "first_date": "2022-05-04",
+   "last_date": "2026-12-11",
+   "price_first": 51.1,
+   "price_last": 52.86,
+   "price_change_pct": 3.5,
+   "dist_count": 55,
+   "dist_sum_per_share": 26.88,
+   "dist_sum_vs_first_price_pct": 52.6,
+   "trailing12m_dist_per_share": 7.037,
+   "trailing12m_yield_pct": 13.31
+  }
+ }
+}

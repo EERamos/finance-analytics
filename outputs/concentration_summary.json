@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "kind": "pesos ilustrativos introducidos por el lector; sin datos de cartera real",
+    "generated_by": "risk/concentration.py",
+    "hhi": "suma de pesos normalizados al cuadrado; efectivas = 1/HHI"
+  },
+  "preset": [
+    {
+      "name": "Posición A",
+      "weight_pct": 40
+    },
+    {
+      "name": "Posición B",
+      "weight_pct": 25
+    },
+    {
+      "name": "Posición C",
+      "weight_pct": 15
+    },
+    {
+      "name": "Posición D",
+      "weight_pct": 10
+    },
+    {
+      "name": "Posición E",
+      "weight_pct": 6
+    },
+    {
+      "name": "Posición F",
+      "weight_pct": 4
+    }
+  ],
+  "reference": {
+    "preset_ilustrativo": {
+      "n_positions": 6,
+      "hhi": 0.2602,
+      "hhi_10000": 2602.0,
+      "effective_n": 3.843198,
+      "top1_pct": 40.0,
+      "top3_pct": 80.0,
+      "entropy_norm": 0.851384,
+      "equal_weight_hhi": 0.166667,
+      "shock_top1_minus30_pct": -12.0,
+      "shock_all_minus20_pct": -20.0
+    },
+    "equiponderada_6": {
+      "n_positions": 6,
+      "hhi": 0.166667,
+      "hhi_10000": 1666.666667,
+      "effective_n": 6.0,
+      "top1_pct": 16.666667,
+      "top3_pct": 50.0,
+      "entropy_norm": 1.0,
+      "equal_weight_hhi": 0.166667,
+      "shock_top1_minus30_pct": -5.0,
+      "shock_all_minus20_pct": -20.0
+    },
+    "una_sola": {
+      "n_positions": 1,
+      "hhi": 1.0,
+      "hhi_10000": 10000.0,
+      "effective_n": 1.0,
+      "top1_pct": 100.0,
+      "top3_pct": 100.0,
+      "entropy_norm": 0.0,
+      "equal_weight_hhi": 1.0,
+      "shock_top1_minus30_pct": -30.0,
+      "shock_all_minus20_pct": -20.0
+    },
+    "dos_50_50": {
+      "n_positions": 2,
+      "hhi": 0.5,
+      "hhi_10000": 5000.0,
+      "effective_n": 2.0,
+      "top1_pct": 50.0,
+      "top3_pct": 100.0,
+      "entropy_norm": 1.0,
+      "equal_weight_hhi": 0.5,
+      "shock_top1_minus30_pct": -15.0,
+      "shock_all_minus20_pct": -20.0
+    },
+    "dominante_90": {
+      "n_positions": 5,
+      "hhi": 0.813,
+      "hhi_10000": 8130.0,
+      "effective_n": 1.230012,
+      "top1_pct": 90.0,
+      "top3_pct": 97.0,
+      "entropy_norm": 0.281507,
+      "equal_weight_hhi": 0.2,
+      "shock_top1_minus30_pct": -27.0,
+      "shock_all_minus20_pct": -20.0
+    }
+  }
+}

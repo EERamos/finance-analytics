@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "common_start": "2013-10-10",
+  "sessions": 3313,
+  "note": "Retorno total (ajustado). PKW = proxy cotizado de recompra, no buyback yield contable."
+ },
+ "rows": [
+  {
+   "ticker": "NOBL",
+   "label": "NOBL · aristócratas del dividendo",
+   "inception_in_data": "2013-10-10",
+   "start": "2013-10-10",
+   "end": "2026-12-11",
+   "final_multiple": 3.768,
+   "cagr_pct": 10.6,
+   "vol_pct": 15.78,
+   "sharpe": 0.72,
+   "max_dd_pct": -35.4,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -10.17,
+   "best_day_pct": 9.93
+  },
+  {
+   "ticker": "PKW",
+   "label": "PKW · proxy de recompra (buyback)",
+   "inception_in_data": "2006-12-20",
+   "start": "2013-10-10",
+   "end": "2026-12-11",
+   "final_multiple": 4.14,
+   "cagr_pct": 11.39,
+   "vol_pct": 18.55,
+   "sharpe": 0.68,
+   "max_dd_pct": -40.9,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -12.06,
+   "best_day_pct": 11.81
+  },
+  {
+   "ticker": "SCHD",
+   "label": "SCHD · dividendo calidad",
+   "inception_in_data": "2011-10-20",
+   "start": "2013-10-10",
+   "end": "2026-12-11",
+   "final_multiple": 4.633,
+   "cagr_pct": 12.35,
+   "vol_pct": 15.81,
+   "sharpe": 0.82,
+   "max_dd_pct": -33.4,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -9.95,
+   "best_day_pct": 8.79
+  },
+  {
+   "ticker": "SPY",
+   "label": "SPY · mercado",
+   "inception_in_data": "1993-01-29",
+   "start": "2013-10-10",
+   "end": "2026-12-11",
+   "final_multiple": 5.187,
+   "cagr_pct": 13.31,
+   "vol_pct": 17.11,
+   "sharpe": 0.82,
+   "max_dd_pct": -33.7,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 10.5
+  }
+ ],
+ "windows": [
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "NOBL": -35.04,
+   "PKW": -39.68,
+   "SCHD": -32.77,
+   "SPY": -33.72
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "NOBL": -16.01,
+   "PKW": -19.36,
+   "SCHD": -13.76,
+   "SPY": -24.27
+  },
+  {
+   "window": "Últimos 3 años",
+   "start": "2023-12-11",
+   "end": "2026-12-11",
+   "NOBL": 35.51,
+   "PKW": 51.71,
+   "SCHD": 55.16,
+   "SPY": 58.3
+  }
+ ],
+ "rolling_3y": {
+  "NOBL": {
+   "years": 3,
+   "windows": 2557,
+   "win_pct": 14.7
+  },
+  "PKW": {
+   "years": 3,
+   "windows": 2557,
+   "win_pct": 14.6
+  },
+  "SCHD": {
+   "years": 3,
+   "windows": 2557,
+   "win_pct": 29.8
+  }
+ },
+ "corr_vs_spy": {
+  "NOBL": 0.854,
+  "PKW": 0.904,
+  "SCHD": 0.862
+ }
+}

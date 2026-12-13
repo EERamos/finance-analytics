@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "source": "Robert Shiller, ie_data.xls (econ.yale.edu), mensual P/E/CAPE/GS10; ^TNX yfinance para el rendimiento actual",
+  "shiller_first": "1871-01-01",
+  "shiller_last_ey": "2023-06-01",
+  "months": 1830,
+  "tnx_cutoff": "2026-12-11",
+  "note": "El archivo Shiller termina en 2023-06 (E); no hay earnings yield actual verificado en el repo."
+ },
+ "last_shiller": {
+  "date": "2023-06-01",
+  "ey_pct": 4.17,
+  "gs10_pct": 3.75,
+  "gap_pp": 0.42,
+  "pe": 24.0
+ },
+ "gap_stats": {
+  "median_pp": 2.76,
+  "mean_pp": 2.78,
+  "positive_pct": 80.6,
+  "p10_pp": -1.5,
+  "p90_pp": 6.62,
+  "min_pp": -4.44,
+  "min_date": "1987-09-01",
+  "max_pp": 14.87,
+  "max_date": "1949-06-01"
+ },
+ "eras": [
+  {
+   "era": "1871–1945",
+   "months": 900,
+   "gap_median_pp": 3.57,
+   "gap_positive_pct": 99.9,
+   "ey_median_pct": 7.33,
+   "gs10_median_pct": 3.6
+  },
+  {
+   "era": "1946–1981",
+   "months": 432,
+   "gap_median_pp": 2.02,
+   "gap_positive_pct": 82.2,
+   "ey_median_pct": 7.72,
+   "gs10_median_pct": 4.21
+  },
+  {
+   "era": "1982–1999",
+   "months": 216,
+   "gap_median_pp": -1.69,
+   "gap_positive_pct": 0.5,
+   "ey_median_pct": 5.96,
+   "gs10_median_pct": 7.76
+  },
+  {
+   "era": "2000–2023",
+   "months": 282,
+   "gap_median_pp": 1.57,
+   "gap_positive_pct": 78.0,
+   "ey_median_pct": 4.48,
+   "gs10_median_pct": 3.0
+  }
+ ],
+ "forward_corr": {
+  "1y": {
+   "n": 1821,
+   "corr": 0.123
+  },
+  "5y": {
+   "n": 1773,
+   "corr": 0.199
+  },
+  "10y": {
+   "n": 1713,
+   "corr": 0.342
+  }
+ },
+ "quintiles_10y": [
+  {
+   "quintile": 1,
+   "n": 343,
+   "gap_min_pp": -4.44,
+   "gap_max_pp": -0.14,
+   "fwd_real_ann_pct": 8.13
+  },
+  {
+   "quintile": 2,
+   "n": 342,
+   "gap_min_pp": -0.14,
+   "gap_max_pp": 2.22,
+   "fwd_real_ann_pct": 5.27
+  },
+  {
+   "quintile": 3,
+   "n": 343,
+   "gap_min_pp": 2.24,
+   "gap_max_pp": 3.43,
+   "fwd_real_ann_pct": 5.45
+  },
+  {
+   "quintile": 4,
+   "n": 342,
+   "gap_min_pp": 3.43,
+   "gap_max_pp": 4.94,
+   "fwd_real_ann_pct": 7.47
+  },
+  {
+   "quintile": 5,
+   "n": 343,
+   "gap_min_pp": 4.95,
+   "gap_max_pp": 14.87,
+   "fwd_real_ann_pct": 10.99
+  }
+ ],
+ "quintiles_1y": [
+  {
+   "quintile": 1,
+   "n": 365,
+   "gap_min_pp": -4.44,
+   "gap_max_pp": 0.13,
+   "fwd_real_ann_pct": 9.55
+  },
+  {
+   "quintile": 2,
+   "n": 364,
+   "gap_min_pp": 0.17,
+   "gap_max_pp": 2.22,
+   "fwd_real_ann_pct": 5.78
+  },
+  {
+   "quintile": 3,
+   "n": 364,
+   "gap_min_pp": 2.22,
+   "gap_max_pp": 3.32,
+   "fwd_real_ann_pct": 5.14
+  },
+  {
+   "quintile": 4,
+   "n": 364,
+   "gap_min_pp": 3.32,
+   "gap_max_pp": 4.82,
+   "fwd_real_ann_pct": 8.41
+  },
+  {
+   "quintile": 5,
+   "n": 364,
+   "gap_min_pp": 4.83,
+   "gap_max_pp": 14.87,
+   "fwd_real_ann_pct": 15.61
+  }
+ ],
+ "current_bond": {
+  "tnx_pct": 4.883,
+  "implied_pe_to_match": 20.5,
+  "ey_needed_pct": 4.88
+ }
+}

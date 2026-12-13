@@ -1,0 +1,238 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "common_start": "2000-05-26",
+  "sessions": 6676,
+  "note": "Proxies cotizados Russell, no factores SMB/HML académicos long-short."
+ },
+ "rows": [
+  {
+   "ticker": "IWM",
+   "label": "IWM · small cap (Russell 2000)",
+   "inception_in_data": "2000-05-26",
+   "start": "2000-05-26",
+   "end": "2026-12-11",
+   "final_multiple": 8.099,
+   "cagr_pct": 8.2,
+   "vol_pct": 23.81,
+   "sharpe": 0.45,
+   "max_dd_pct": -58.6,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -13.27,
+   "best_day_pct": 9.15,
+   "beta_vs_spy": 1.104,
+   "alpha_ann_pct": -0.02,
+   "tracking_err_pct": 11.22,
+   "resid_vol_pct": 11.04,
+   "corr_vs_spy": 0.886
+  },
+  {
+   "ticker": "IWD",
+   "label": "IWD · valor large cap (Russell 1000 Value)",
+   "inception_in_data": "2000-05-26",
+   "start": "2000-05-26",
+   "end": "2026-12-11",
+   "final_multiple": 8.004,
+   "cagr_pct": 8.15,
+   "vol_pct": 18.9,
+   "sharpe": 0.51,
+   "max_dd_pct": -60.1,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -11.7,
+   "best_day_pct": 12.83,
+   "beta_vs_spy": 0.933,
+   "alpha_ann_pct": 0.54,
+   "tracking_err_pct": 6.39,
+   "resid_vol_pct": 6.26,
+   "corr_vs_spy": 0.944
+  },
+  {
+   "ticker": "IWF",
+   "label": "IWF · crecimiento large cap (Russell 1000 Growth)",
+   "inception_in_data": "2000-05-26",
+   "start": "2000-05-26",
+   "end": "2026-12-11",
+   "final_multiple": 7.166,
+   "cagr_pct": 7.7,
+   "vol_pct": 20.97,
+   "sharpe": 0.46,
+   "max_dd_pct": -64.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -11.79,
+   "best_day_pct": 12.31,
+   "beta_vs_spy": 1.037,
+   "alpha_ann_pct": -0.48,
+   "tracking_err_pct": 6.9,
+   "resid_vol_pct": 6.86,
+   "corr_vs_spy": 0.945
+  },
+  {
+   "ticker": "SPY",
+   "label": "SPY · mercado (S&P 500)",
+   "inception_in_data": "1993-01-29",
+   "start": "2000-05-26",
+   "end": "2026-12-11",
+   "final_multiple": 8.156,
+   "cagr_pct": 8.23,
+   "vol_pct": 19.11,
+   "sharpe": 0.51,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  }
+ ],
+ "windows": [
+  {
+   "window": "GFC 2007–2009",
+   "start": "2007-10-09",
+   "end": "2009-03-09",
+   "IWM": -58.39,
+   "IWD": -59.85,
+   "IWF": -51.01,
+   "SPY": -55.19
+  },
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "IWM": -40.68,
+   "IWD": -38.37,
+   "IWF": -31.55,
+   "SPY": -33.72
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "IWM": -25.24,
+   "IWD": -16.88,
+   "IWF": -32.34,
+   "SPY": -24.27
+  },
+  {
+   "window": "Últimos 10 años",
+   "start": "2016-12-11",
+   "end": "2026-12-11",
+   "IWM": 118.01,
+   "IWD": 170.25,
+   "IWF": 336.98,
+   "SPY": 265.03
+  }
+ ],
+ "eras": [
+  {
+   "era": "2000–2009",
+   "start": "2000-05-26",
+   "end": "2009-12-31",
+   "IWM": 53.45,
+   "IWD": 28.5,
+   "IWF": -29.96,
+   "SPY": -4.07
+  },
+  {
+   "era": "2010–2019",
+   "start": "2009-12-31",
+   "end": "2019-12-31",
+   "IWM": 205.87,
+   "IWD": 199.49,
+   "IWF": 304.27,
+   "SPY": 252.76
+  },
+  {
+   "era": "2020–corte",
+   "start": "2019-12-31",
+   "end": "2026-12-11",
+   "IWM": 72.54,
+   "IWD": 107.97,
+   "IWF": 153.1,
+   "SPY": 141.0
+  }
+ ],
+ "rolling": {
+  "IWM": {
+   "3y": {
+    "years": 3,
+    "windows": 5920,
+    "win_pct": 39.6
+   },
+   "5y": {
+    "years": 5,
+    "windows": 5416,
+    "win_pct": 43.9
+   },
+   "10y": {
+    "years": 10,
+    "windows": 4156,
+    "win_pct": 39.4
+   }
+  },
+  "IWD": {
+   "3y": {
+    "years": 3,
+    "windows": 5920,
+    "win_pct": 30.1
+   },
+   "5y": {
+    "years": 5,
+    "windows": 5416,
+    "win_pct": 21.3
+   },
+   "10y": {
+    "years": 10,
+    "windows": 4156,
+    "win_pct": 23.8
+   }
+  },
+  "IWF": {
+   "3y": {
+    "years": 3,
+    "windows": 5920,
+    "win_pct": 66.5
+   },
+   "5y": {
+    "years": 5,
+    "windows": 5416,
+    "win_pct": 77.4
+   },
+   "10y": {
+    "years": 10,
+    "windows": 4156,
+    "win_pct": 88.8
+   }
+  }
+ },
+ "ratios": {
+  "iwd_iwf": {
+   "final": 1.117,
+   "max": 2.317,
+   "max_date": "2006-08-08",
+   "min": 0.79,
+   "min_date": "2025-10-29",
+   "pct_from_max": -51.8
+  },
+  "iwm_spy": {
+   "final": 0.993,
+   "max": 1.809,
+   "max_date": "2011-04-05",
+   "min": 0.919,
+   "min_date": "2025-04-11",
+   "pct_from_max": -45.1
+  }
+ },
+ "year_wins": {
+  "IWM": {
+   "years": 26,
+   "beat_spy_years": 13
+  },
+  "IWD": {
+   "years": 26,
+   "beat_spy_years": 12
+  },
+  "IWF": {
+   "years": 26,
+   "beat_spy_years": 14
+  }
+ }
+}

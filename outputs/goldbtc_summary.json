@@ -1,0 +1,283 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "common_start": "2014-09-17",
+  "sessions": 3078,
+  "cost_bp": 10,
+  "btc_inception_in_data": "2014-09-17",
+  "gld_inception_in_data": "2004-11-18",
+  "note": "BTC muestreado en sesiones SPY; rebalanceo anual; sin custodia/spreads/impuestos."
+ },
+ "rows": [
+  {
+   "key": "spy100",
+   "label": "100% SPY",
+   "turnover_per_year": 0.0,
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 4.307,
+   "cagr_pct": 12.68,
+   "vol_pct": 17.55,
+   "sharpe": 0.77,
+   "max_dd_pct": -33.7,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 10.5
+  },
+  {
+   "key": "gold10",
+   "label": "90% SPY + 10% oro",
+   "turnover_per_year": 0.012,
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 4.209,
+   "cagr_pct": 12.47,
+   "vol_pct": 15.87,
+   "sharpe": 0.82,
+   "max_dd_pct": -30.7,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -9.79,
+   "best_day_pct": 9.63
+  },
+  {
+   "key": "btc5",
+   "label": "95% SPY + 5% BTC",
+   "turnover_per_year": 0.059,
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 8.14,
+   "cagr_pct": 18.7,
+   "vol_pct": 18.66,
+   "sharpe": 1.01,
+   "max_dd_pct": -33.9,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -11.39,
+   "best_day_pct": 10.4
+  },
+  {
+   "key": "btc10",
+   "label": "90% SPY + 10% BTC",
+   "turnover_per_year": 0.095,
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 13.128,
+   "cagr_pct": 23.43,
+   "vol_pct": 20.66,
+   "sharpe": 1.12,
+   "max_dd_pct": -34.1,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -13.15,
+   "best_day_pct": 14.33
+  },
+  {
+   "key": "mix",
+   "label": "90% SPY + 5% oro + 5% BTC",
+   "turnover_per_year": 0.06,
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 8.064,
+   "cagr_pct": 18.61,
+   "vol_pct": 17.87,
+   "sharpe": 1.05,
+   "max_dd_pct": -32.3,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -11.02,
+   "best_day_pct": 9.96
+  }
+ ],
+ "btc_grid": [
+  {
+   "btc_pct": 0,
+   "cagr_pct": 12.68,
+   "vol_pct": 17.55,
+   "sharpe": 0.77,
+   "max_dd_pct": -33.7,
+   "final_multiple": 4.307
+  },
+  {
+   "btc_pct": 1,
+   "cagr_pct": 14.03,
+   "vol_pct": 17.6,
+   "sharpe": 0.84,
+   "max_dd_pct": -33.7,
+   "final_multiple": 4.984
+  },
+  {
+   "btc_pct": 2,
+   "cagr_pct": 15.3,
+   "vol_pct": 17.77,
+   "sharpe": 0.89,
+   "max_dd_pct": -33.7,
+   "final_multiple": 5.705
+  },
+  {
+   "btc_pct": 3,
+   "cagr_pct": 16.49,
+   "vol_pct": 18.01,
+   "sharpe": 0.94,
+   "max_dd_pct": -33.7,
+   "final_multiple": 6.471
+  },
+  {
+   "btc_pct": 4,
+   "cagr_pct": 17.62,
+   "vol_pct": 18.32,
+   "sharpe": 0.98,
+   "max_dd_pct": -33.8,
+   "final_multiple": 7.282
+  },
+  {
+   "btc_pct": 5,
+   "cagr_pct": 18.7,
+   "vol_pct": 18.66,
+   "sharpe": 1.01,
+   "max_dd_pct": -33.9,
+   "final_multiple": 8.14
+  },
+  {
+   "btc_pct": 6,
+   "cagr_pct": 19.72,
+   "vol_pct": 19.02,
+   "sharpe": 1.04,
+   "max_dd_pct": -33.9,
+   "final_multiple": 9.044
+  },
+  {
+   "btc_pct": 7,
+   "cagr_pct": 20.71,
+   "vol_pct": 19.41,
+   "sharpe": 1.07,
+   "max_dd_pct": -34.0,
+   "final_multiple": 9.994
+  },
+  {
+   "btc_pct": 8,
+   "cagr_pct": 21.65,
+   "vol_pct": 19.82,
+   "sharpe": 1.09,
+   "max_dd_pct": -34.0,
+   "final_multiple": 10.992
+  },
+  {
+   "btc_pct": 9,
+   "cagr_pct": 22.55,
+   "vol_pct": 20.23,
+   "sharpe": 1.11,
+   "max_dd_pct": -34.1,
+   "final_multiple": 12.037
+  },
+  {
+   "btc_pct": 10,
+   "cagr_pct": 23.43,
+   "vol_pct": 20.66,
+   "sharpe": 1.12,
+   "max_dd_pct": -34.1,
+   "final_multiple": 13.128
+  }
+ ],
+ "gold_long": [
+  {
+   "label": "100% SPY",
+   "turnover_per_year": 0.0,
+   "start": "2004-11-18",
+   "end": "2026-12-11",
+   "final_multiple": 8.866,
+   "cagr_pct": 10.4,
+   "vol_pct": 18.88,
+   "sharpe": 0.62,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  {
+   "label": "90% SPY + 10% oro",
+   "turnover_per_year": 0.014,
+   "start": "2004-11-18",
+   "end": "2026-12-11",
+   "final_multiple": 9.147,
+   "cagr_pct": 10.55,
+   "vol_pct": 16.98,
+   "sharpe": 0.68,
+   "max_dd_pct": -49.5,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -9.79,
+   "best_day_pct": 12.13
+  },
+  {
+   "label": "80% SPY + 20% oro",
+   "turnover_per_year": 0.025,
+   "start": "2004-11-18",
+   "end": "2026-12-11",
+   "final_multiple": 9.342,
+   "cagr_pct": 10.66,
+   "vol_pct": 15.44,
+   "sharpe": 0.73,
+   "max_dd_pct": -43.6,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -8.68,
+   "best_day_pct": 9.99
+  }
+ ],
+ "solo": {
+  "SPY": {
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 4.307,
+   "cagr_pct": 12.68,
+   "vol_pct": 17.55,
+   "sharpe": 0.77,
+   "max_dd_pct": -33.7,
+   "max_dd_date": "2020-03-23",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 10.5
+  },
+  "GLD": {
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 2.899,
+   "cagr_pct": 9.09,
+   "vol_pct": 16.59,
+   "sharpe": 0.61,
+   "max_dd_pct": -34.9,
+   "max_dd_date": "2026-11-20",
+   "worst_day_pct": -10.27,
+   "best_day_pct": 6.36
+  },
+  "BTC-USD": {
+   "start": "2014-09-17",
+   "end": "2026-12-11",
+   "final_multiple": 102.617,
+   "cagr_pct": 46.02,
+   "vol_pct": 65.53,
+   "sharpe": 0.91,
+   "max_dd_pct": -83.0,
+   "max_dd_date": "2018-12-14",
+   "worst_day_pct": -37.17,
+   "best_day_pct": 25.25
+  }
+ },
+ "windows": [
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "SPY": -33.72,
+   "GLD": -3.62,
+   "BTC-USD": -33.4
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "SPY": -24.27,
+   "GLD": -9.12,
+   "BTC-USD": -58.7
+  }
+ ],
+ "corr_vs_spy": {
+  "GLD": 0.085,
+  "BTC-USD": 0.232
+ }
+}

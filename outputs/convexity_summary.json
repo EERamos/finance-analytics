@@ -1,0 +1,456 @@
+{
+ "meta": {
+  "source": "FRED (Federal Reserve Bank of St. Louis) vía fredgraph.csv (consultado 2026-12-13) (DGS2/5/10/30, DFII5/10/30)",
+  "asof": "2026-12-10",
+  "note": "MODELO etiquetado: bonos hipotéticos par/cero valorados a rendimientos reales FRED del corte; cupón anual, sin impuestos ni costes. La inmunización clásica exige rebalancear y solo protege ante shocks paralelos pequeños."
+ },
+ "curve": {
+  "asof": "2026-12-10",
+  "nominal": [
+   {
+    "years": 2,
+    "yield_pct": 4.78
+   },
+   {
+    "years": 5,
+    "yield_pct": 4.78
+   },
+   {
+    "years": 10,
+    "yield_pct": 4.93
+   },
+   {
+    "years": 30,
+    "yield_pct": 5.3
+   }
+  ],
+  "real_tips": [
+   {
+    "years": 5,
+    "yield_pct": 2.64
+   },
+   {
+    "years": 10,
+    "yield_pct": 2.8
+   },
+   {
+    "years": 30,
+    "yield_pct": 3.18
+   }
+  ],
+  "breakeven_10y_pp": 2.13
+ },
+ "bonds": [
+  {
+   "years": 2,
+   "yield_pct": 4.78,
+   "price_par": 100.0,
+   "macaulay": 1.954,
+   "modified_duration": 1.865,
+   "convexity": 5.3,
+   "dv01_per_100": 0.0187
+  },
+  {
+   "years": 10,
+   "yield_pct": 4.93,
+   "price_par": 100.0,
+   "macaulay": 8.13,
+   "modified_duration": 7.748,
+   "convexity": 75.38,
+   "dv01_per_100": 0.0775
+  },
+  {
+   "years": 30,
+   "yield_pct": 5.3,
+   "price_par": 100.0,
+   "macaulay": 15.648,
+   "modified_duration": 14.86,
+   "convexity": 332.42,
+   "dv01_per_100": 0.1486
+  }
+ ],
+ "shock_grid": [
+  {
+   "shock_bp": -200,
+   "exact_2y_pct": 3.839,
+   "dur_2y_pct": 3.73,
+   "durconv_2y_pct": 3.836,
+   "exact_10y_pct": 17.122,
+   "dur_10y_pct": 15.496,
+   "durconv_10y_pct": 17.004,
+   "exact_30y_pct": 37.723,
+   "dur_30y_pct": 29.72,
+   "durconv_30y_pct": 36.368
+  },
+  {
+   "shock_bp": -175,
+   "exact_2y_pct": 3.347,
+   "dur_2y_pct": 3.264,
+   "durconv_2y_pct": 3.345,
+   "exact_10y_pct": 14.792,
+   "dur_10y_pct": 13.559,
+   "durconv_10y_pct": 14.713,
+   "exact_30y_pct": 31.985,
+   "dur_30y_pct": 26.005,
+   "durconv_30y_pct": 31.095
+  },
+  {
+   "shock_bp": -150,
+   "exact_2y_pct": 2.859,
+   "dur_2y_pct": 2.797,
+   "durconv_2y_pct": 2.857,
+   "exact_10y_pct": 12.519,
+   "dur_10y_pct": 11.622,
+   "durconv_10y_pct": 12.47,
+   "exact_30y_pct": 26.58,
+   "dur_30y_pct": 22.29,
+   "durconv_30y_pct": 26.03
+  },
+  {
+   "shock_bp": -125,
+   "exact_2y_pct": 2.374,
+   "dur_2y_pct": 2.331,
+   "durconv_2y_pct": 2.373,
+   "exact_10y_pct": 10.302,
+   "dur_10y_pct": 9.685,
+   "durconv_10y_pct": 10.274,
+   "exact_30y_pct": 21.484,
+   "dur_30y_pct": 18.575,
+   "durconv_30y_pct": 21.172
+  },
+  {
+   "shock_bp": -100,
+   "exact_2y_pct": 1.892,
+   "dur_2y_pct": 1.865,
+   "durconv_2y_pct": 1.892,
+   "exact_10y_pct": 8.139,
+   "dur_10y_pct": 7.748,
+   "durconv_10y_pct": 8.125,
+   "exact_30y_pct": 16.679,
+   "dur_30y_pct": 14.86,
+   "durconv_30y_pct": 16.522
+  },
+  {
+   "shock_bp": -75,
+   "exact_2y_pct": 1.414,
+   "dur_2y_pct": 1.399,
+   "durconv_2y_pct": 1.414,
+   "exact_10y_pct": 6.029,
+   "dur_10y_pct": 5.811,
+   "durconv_10y_pct": 6.023,
+   "exact_30y_pct": 12.145,
+   "dur_30y_pct": 11.145,
+   "durconv_30y_pct": 12.08
+  },
+  {
+   "shock_bp": -50,
+   "exact_2y_pct": 0.939,
+   "dur_2y_pct": 0.932,
+   "durconv_2y_pct": 0.939,
+   "exact_10y_pct": 3.97,
+   "dur_10y_pct": 3.874,
+   "durconv_10y_pct": 3.968,
+   "exact_30y_pct": 7.865,
+   "dur_30y_pct": 7.43,
+   "durconv_30y_pct": 7.846
+  },
+  {
+   "shock_bp": -25,
+   "exact_2y_pct": 0.468,
+   "dur_2y_pct": 0.466,
+   "durconv_2y_pct": 0.468,
+   "exact_10y_pct": 1.961,
+   "dur_10y_pct": 1.937,
+   "durconv_10y_pct": 1.961,
+   "exact_30y_pct": 3.821,
+   "dur_30y_pct": 3.715,
+   "durconv_30y_pct": 3.819
+  },
+  {
+   "shock_bp": 0,
+   "exact_2y_pct": 0.0,
+   "dur_2y_pct": -0.0,
+   "durconv_2y_pct": 0.0,
+   "exact_10y_pct": 0.0,
+   "dur_10y_pct": -0.0,
+   "durconv_10y_pct": 0.0,
+   "exact_30y_pct": 0.0,
+   "dur_30y_pct": -0.0,
+   "durconv_30y_pct": 0.0
+  },
+  {
+   "shock_bp": 25,
+   "exact_2y_pct": -0.465,
+   "dur_2y_pct": -0.466,
+   "durconv_2y_pct": -0.465,
+   "exact_10y_pct": -1.914,
+   "dur_10y_pct": -1.937,
+   "durconv_10y_pct": -1.913,
+   "exact_30y_pct": -3.613,
+   "dur_30y_pct": -3.715,
+   "durconv_30y_pct": -3.611
+  },
+  {
+   "shock_bp": 50,
+   "exact_2y_pct": -0.926,
+   "dur_2y_pct": -0.932,
+   "durconv_2y_pct": -0.926,
+   "exact_10y_pct": -3.781,
+   "dur_10y_pct": -3.874,
+   "durconv_10y_pct": -3.78,
+   "exact_30y_pct": -7.032,
+   "dur_30y_pct": -7.43,
+   "durconv_30y_pct": -7.014
+  },
+  {
+   "shock_bp": 75,
+   "exact_2y_pct": -1.384,
+   "dur_2y_pct": -1.399,
+   "durconv_2y_pct": -1.384,
+   "exact_10y_pct": -5.605,
+   "dur_10y_pct": -5.811,
+   "durconv_10y_pct": -5.599,
+   "exact_30y_pct": -10.269,
+   "dur_30y_pct": -11.145,
+   "durconv_30y_pct": -10.21
+  },
+  {
+   "shock_bp": 100,
+   "exact_2y_pct": -1.839,
+   "dur_2y_pct": -1.865,
+   "durconv_2y_pct": -1.838,
+   "exact_10y_pct": -7.385,
+   "dur_10y_pct": -7.748,
+   "durconv_10y_pct": -7.371,
+   "exact_30y_pct": -13.334,
+   "dur_30y_pct": -14.86,
+   "durconv_30y_pct": -13.198
+  },
+  {
+   "shock_bp": 125,
+   "exact_2y_pct": -2.291,
+   "dur_2y_pct": -2.331,
+   "durconv_2y_pct": -2.29,
+   "exact_10y_pct": -9.122,
+   "dur_10y_pct": -9.685,
+   "durconv_10y_pct": -9.096,
+   "exact_30y_pct": -16.239,
+   "dur_30y_pct": -18.575,
+   "durconv_30y_pct": -15.978
+  },
+  {
+   "shock_bp": 150,
+   "exact_2y_pct": -2.739,
+   "dur_2y_pct": -2.797,
+   "durconv_2y_pct": -2.738,
+   "exact_10y_pct": -10.819,
+   "dur_10y_pct": -11.622,
+   "durconv_10y_pct": -10.774,
+   "exact_30y_pct": -18.994,
+   "dur_30y_pct": -22.29,
+   "durconv_30y_pct": -18.55
+  },
+  {
+   "shock_bp": 175,
+   "exact_2y_pct": -3.185,
+   "dur_2y_pct": -3.264,
+   "durconv_2y_pct": -3.183,
+   "exact_10y_pct": -12.475,
+   "dur_10y_pct": -13.559,
+   "durconv_10y_pct": -12.405,
+   "exact_30y_pct": -21.607,
+   "dur_30y_pct": -26.005,
+   "durconv_30y_pct": -20.915
+  },
+  {
+   "shock_bp": 200,
+   "exact_2y_pct": -3.627,
+   "dur_2y_pct": -3.73,
+   "durconv_2y_pct": -3.624,
+   "exact_10y_pct": -14.093,
+   "dur_10y_pct": -15.496,
+   "durconv_10y_pct": -13.988,
+   "exact_30y_pct": -24.088,
+   "dur_30y_pct": -29.72,
+   "durconv_30y_pct": -23.072
+  }
+ ],
+ "immunization": {
+  "liability_years": 10,
+  "liability_pv": 100.0,
+  "liability_face": 161.81,
+  "barbell_weight_short_pv_pct": 71.43,
+  "barbell_weight_long_pv_pct": 28.57,
+  "face_short_2y": 78.42,
+  "face_long_30y": 134.52,
+  "duration_liability": 10.0,
+  "duration_barbell": 10.0,
+  "convexity_bullet": 99.91,
+  "convexity_barbell": 243.54,
+  "parallel_grid": [
+   {
+    "shock_bp": -200,
+    "pv_liability": 121.221,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 3.804,
+    "pv_barbell": 125.025
+   },
+   {
+    "shock_bp": -175,
+    "pv_liability": 118.315,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 2.797,
+    "pv_barbell": 121.112
+   },
+   {
+    "shock_bp": -150,
+    "pv_liability": 115.487,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 1.972,
+    "pv_barbell": 117.459
+   },
+   {
+    "shock_bp": -125,
+    "pv_liability": 112.732,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 1.313,
+    "pv_barbell": 114.045
+   },
+   {
+    "shock_bp": -100,
+    "pv_liability": 110.049,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.804,
+    "pv_barbell": 110.853
+   },
+   {
+    "shock_bp": -75,
+    "pv_liability": 107.437,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.43,
+    "pv_barbell": 107.867
+   },
+   {
+    "shock_bp": -50,
+    "pv_liability": 104.892,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.18,
+    "pv_barbell": 105.072
+   },
+   {
+    "shock_bp": -25,
+    "pv_liability": 102.414,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.04,
+    "pv_barbell": 102.454
+   },
+   {
+    "shock_bp": 0,
+    "pv_liability": 100.0,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.0,
+    "pv_barbell": 100.0
+   },
+   {
+    "shock_bp": 25,
+    "pv_liability": 97.648,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.05,
+    "pv_barbell": 97.698
+   },
+   {
+    "shock_bp": 50,
+    "pv_liability": 95.357,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.181,
+    "pv_barbell": 95.538
+   },
+   {
+    "shock_bp": 75,
+    "pv_liability": 93.126,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.383,
+    "pv_barbell": 93.509
+   },
+   {
+    "shock_bp": 100,
+    "pv_liability": 90.951,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.651,
+    "pv_barbell": 91.602
+   },
+   {
+    "shock_bp": 125,
+    "pv_liability": 88.832,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.975,
+    "pv_barbell": 89.807
+   },
+   {
+    "shock_bp": 150,
+    "pv_liability": 86.767,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 1.351,
+    "pv_barbell": 88.118
+   },
+   {
+    "shock_bp": 175,
+    "pv_liability": 84.755,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 1.771,
+    "pv_barbell": 86.526
+   },
+   {
+    "shock_bp": 200,
+    "pv_liability": 82.794,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 2.231,
+    "pv_barbell": 85.026
+   }
+  ],
+  "twists": [
+   {
+    "name": "Paralelo +100 pb",
+    "pv_liability": 90.951,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.651,
+    "pv_barbell": 91.602
+   },
+   {
+    "name": "Paralelo −100 pb",
+    "pv_liability": 110.049,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 0.804,
+    "pv_barbell": 110.853
+   },
+   {
+    "name": "Empinamiento: 2a −100, 10a 0, 30a +100",
+    "pv_liability": 100.0,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": -5.671,
+    "pv_barbell": 94.329
+   },
+   {
+    "name": "Aplanamiento: 2a +100, 10a 0, 30a −100",
+    "pv_liability": 100.0,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": 8.126,
+    "pv_barbell": 108.126
+   },
+   {
+    "name": "Solo 30a +100 pb",
+    "pv_liability": 100.0,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": -7.054,
+    "pv_barbell": 92.946
+   },
+   {
+    "name": "Solo 2a +100 pb",
+    "pv_liability": 100.0,
+    "surplus_bullet": 0.0,
+    "surplus_barbell": -1.344,
+    "pv_barbell": 98.656
+   }
+  ]
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "source": "FRED (Federal Reserve Bank of St. Louis) vía fredgraph.csv (consultado 2026-12-13) (TB3MS/DTB3/CPIAUCSL) + yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "asof_month": "2026-11-01",
+  "etf_start": "2007-05-30",
+  "etf_cutoff": "2026-12-11",
+  "note": "Real ex post = letra 3m menos inflación IPC interanual (aproximado). Sin impuestos."
+ },
+ "current": {
+  "asof_month": "2026-11-01",
+  "nominal_monthly_pct": 4.12,
+  "inflation_yoy_pct": 3.733,
+  "real_simple_pp": 0.387,
+  "real_fisher_pct": 0.374,
+  "dtb3_daily_pct": 4.25,
+  "dtb3_date": "2026-12-10"
+ },
+ "stats": {
+  "nominal": {
+   "start": "1948-01-01",
+   "end": "2026-11-01",
+   "obs": 946,
+   "current_pct": 4.12,
+   "median_pct": 3.74,
+   "mean_pct": 3.982,
+   "min_pct": 0.01,
+   "min_date": "2011-09-01",
+   "max_pct": 16.3,
+   "max_date": "1981-05-01",
+   "percentile": 54.0,
+   "pct_negative": 0.0
+  },
+  "inflation": {
+   "start": "1948-01-01",
+   "end": "2026-11-01",
+   "obs": 946,
+   "current_pct": 3.733,
+   "median_pct": 2.871,
+   "mean_pct": 3.523,
+   "min_pct": -2.988,
+   "min_date": "1949-08-01",
+   "max_pct": 14.592,
+   "max_date": "1980-03-01",
+   "percentile": 67.1,
+   "pct_negative": 4.2
+  },
+  "real": {
+   "start": "1948-01-01",
+   "end": "2026-11-01",
+   "obs": 946,
+   "current_pct": 0.387,
+   "median_pct": 0.743,
+   "mean_pct": 0.459,
+   "min_pct": -9.272,
+   "min_date": "1948-01-01",
+   "max_pct": 6.884,
+   "max_date": "1983-08-01",
+   "percentile": 44.2,
+   "pct_negative": 38.1
+  }
+ },
+ "eras": [
+  {
+   "era": "1954–1969",
+   "months": 192,
+   "nominal_mean_pct": 3.34,
+   "inflation_mean_pct": 2.0,
+   "real_mean_pp": 1.35,
+   "pct_months_negative_real": 10.9
+  },
+  {
+   "era": "1970–1982 inflación",
+   "months": 156,
+   "nominal_mean_pct": 7.62,
+   "inflation_mean_pct": 7.77,
+   "real_mean_pp": -0.15,
+   "pct_months_negative_real": 57.1
+  },
+  {
+   "era": "1983–2007",
+   "months": 300,
+   "nominal_mean_pct": 5.04,
+   "inflation_mean_pct": 3.11,
+   "real_mean_pp": 1.93,
+   "pct_months_negative_real": 15.3
+  },
+  {
+   "era": "2008–2021 tipos cero",
+   "months": 168,
+   "nominal_mean_pct": 0.54,
+   "inflation_mean_pct": 1.94,
+   "real_mean_pp": -1.4,
+   "pct_months_negative_real": 83.9
+  },
+  {
+   "era": "2022–corte",
+   "months": 58,
+   "nominal_mean_pct": 3.98,
+   "inflation_mean_pct": 4.33,
+   "real_mean_pp": -0.35,
+   "pct_months_negative_real": 36.2
+  }
+ ],
+ "purchasing_power": [
+  {
+   "start": "1954-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 1.675,
+   "real_cagr_pct": 0.71,
+   "worst_real_dd_pct": -23.7,
+   "worst_real_dd_date": "2022-10-01"
+  },
+  {
+   "start": "1970-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 1.381,
+   "real_cagr_pct": 0.57,
+   "worst_real_dd_pct": -23.7,
+   "worst_real_dd_date": "2022-10-01"
+  },
+  {
+   "start": "1980-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 1.517,
+   "real_cagr_pct": 0.89,
+   "worst_real_dd_pct": -23.7,
+   "worst_real_dd_date": "2022-10-01"
+  },
+  {
+   "start": "2000-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 0.843,
+   "real_cagr_pct": -0.63,
+   "worst_real_dd_pct": -23.7,
+   "worst_real_dd_date": "2022-10-01"
+  },
+  {
+   "start": "2010-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 0.828,
+   "real_cagr_pct": -1.12,
+   "worst_real_dd_pct": -21.8,
+   "worst_real_dd_date": "2022-10-01"
+  },
+  {
+   "start": "2020-01-01",
+   "end": "2026-11-01",
+   "real_multiple": 0.932,
+   "real_cagr_pct": -1.03,
+   "worst_real_dd_pct": -13.2,
+   "worst_real_dd_date": "2022-10-01"
+  }
+ ],
+ "rolling10y_real": {
+  "months": 837,
+  "median_pct": 0.96,
+  "min_pct": -1.93,
+  "min_end": "2022-06-01",
+  "max_pct": 4.15,
+  "max_end": "1990-12-01",
+  "pct_negative": 36.2,
+  "current_pct": -0.89
+ },
+ "longest_negative_streak_months": 62,
+ "scenario_grid": [
+  {
+   "inflation_pct": 0.0,
+   "real_simple_pp": 4.25,
+   "real_fisher_pct": 4.25
+  },
+  {
+   "inflation_pct": 0.5,
+   "real_simple_pp": 3.75,
+   "real_fisher_pct": 3.731
+  },
+  {
+   "inflation_pct": 1.0,
+   "real_simple_pp": 3.25,
+   "real_fisher_pct": 3.218
+  },
+  {
+   "inflation_pct": 1.5,
+   "real_simple_pp": 2.75,
+   "real_fisher_pct": 2.709
+  },
+  {
+   "inflation_pct": 2.0,
+   "real_simple_pp": 2.25,
+   "real_fisher_pct": 2.206
+  },
+  {
+   "inflation_pct": 2.5,
+   "real_simple_pp": 1.75,
+   "real_fisher_pct": 1.707
+  },
+  {
+   "inflation_pct": 3.0,
+   "real_simple_pp": 1.25,
+   "real_fisher_pct": 1.214
+  },
+  {
+   "inflation_pct": 3.5,
+   "real_simple_pp": 0.75,
+   "real_fisher_pct": 0.725
+  },
+  {
+   "inflation_pct": 4.0,
+   "real_simple_pp": 0.25,
+   "real_fisher_pct": 0.24
+  },
+  {
+   "inflation_pct": 4.5,
+   "real_simple_pp": -0.25,
+   "real_fisher_pct": -0.239
+  },
+  {
+   "inflation_pct": 5.0,
+   "real_simple_pp": -0.75,
+   "real_fisher_pct": -0.714
+  },
+  {
+   "inflation_pct": 5.5,
+   "real_simple_pp": -1.25,
+   "real_fisher_pct": -1.185
+  },
+  {
+   "inflation_pct": 6.0,
+   "real_simple_pp": -1.75,
+   "real_fisher_pct": -1.651
+  },
+  {
+   "inflation_pct": 6.5,
+   "real_simple_pp": -2.25,
+   "real_fisher_pct": -2.113
+  },
+  {
+   "inflation_pct": 7.0,
+   "real_simple_pp": -2.75,
+   "real_fisher_pct": -2.57
+  },
+  {
+   "inflation_pct": 7.5,
+   "real_simple_pp": -3.25,
+   "real_fisher_pct": -3.023
+  },
+  {
+   "inflation_pct": 8.0,
+   "real_simple_pp": -3.75,
+   "real_fisher_pct": -3.472
+  }
+ ],
+ "solo": [
+  {
+   "ticker": "BIL",
+   "inception_in_data": "2007-05-30",
+   "start": "2007-05-30",
+   "end": "2026-12-11",
+   "final_multiple": 1.317,
+   "cagr_pct": 1.42,
+   "vol_pct": 0.48,
+   "sharpe": 2.91,
+   "max_dd_pct": -0.8,
+   "max_dd_date": "2015-12-09",
+   "worst_day_pct": -0.39,
+   "best_day_pct": 0.44
+  },
+  {
+   "ticker": "SHY",
+   "inception_in_data": "2002-07-30",
+   "start": "2007-05-30",
+   "end": "2026-12-11",
+   "final_multiple": 1.43,
+   "cagr_pct": 1.85,
+   "vol_pct": 1.53,
+   "sharpe": 1.21,
+   "max_dd_pct": -5.7,
+   "max_dd_date": "2022-10-20",
+   "worst_day_pct": -0.66,
+   "best_day_pct": 1.0
+  },
+  {
+   "ticker": "SPY",
+   "inception_in_data": "1993-01-29",
+   "start": "2007-05-30",
+   "end": "2026-12-11",
+   "final_multiple": 6.561,
+   "cagr_pct": 10.11,
+   "vol_pct": 19.72,
+   "sharpe": 0.59,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  }
+ ],
+ "windows": [
+  {
+   "window": "GFC 2007–2009",
+   "start": "2007-10-09",
+   "end": "2009-03-09",
+   "BIL": 2.71,
+   "SHY": 8.85,
+   "SPY": -55.19
+  },
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "BIL": 0.26,
+   "SHY": 2.09,
+   "SPY": -33.72
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "BIL": 0.64,
+   "SHY": -4.73,
+   "SPY": -24.27
+  },
+  {
+   "window": "2022–corte",
+   "start": "2022-01-03",
+   "end": "2026-12-11",
+   "BIL": 20.67,
+   "SHY": 11.06,
+   "SPY": 57.3
+  }
+ ]
+}
