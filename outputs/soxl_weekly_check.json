@@ -1,0 +1,35 @@
+{
+  "corte": "2026-12-11",
+  "generado_utc": "2026-12-13T19:06:53+00:00",
+  "fuente": "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza",
+  "proxy": "SMH como proxy del índice de semiconductores (no es el índice exacto de SOXL)",
+  "precios": {
+    "SOXL": 33.73,
+    "SMH": 427.03,
+    "SPY": 705.29
+  },
+  "mm200": {
+    "SMH": 527.15,
+    "SPY": 733.24
+  },
+  "distancia_mm200_pct": {
+    "SMH": -18.99,
+    "SPY": -3.81
+  },
+  "soxl_mov_diario_medio_21s_pct": 12.6,
+  "smh_retorno_5_sesiones_pct": -3.12,
+  "condiciones_entrada": {
+    "tendencia_smh_sobre_mm200": false,
+    "semis_lideran_vs_spy": false,
+    "volatilidad_tranquila_menor_5pct": false
+  },
+  "senal_entrada": false,
+  "condiciones_salida": {
+    "smh_bajo_mm200": true,
+    "mov_diario_medio_mayor_10pct": true,
+    "smh_cae_mas_10pct_en_5_sesiones": false
+  },
+  "senal_salida": true,
+  "estado_segun_reglas": "en efectivo",
+  "aviso": "Análisis educativo con datos públicos; no es recomendación de inversión. Revisar al cierre semanal."
+}

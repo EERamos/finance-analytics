@@ -1,0 +1,50 @@
+{
+  "snapshot": "2026-11-11",
+  "cuenta": "GBM Trading EF42FD02 (snapshot compartido por Eduardo; sin acceso en vivo a la cuenta)",
+  "total_mxn": 11111.57,
+  "posiciones": [
+    {
+      "ticker": "CSPXX N",
+      "nombre": "iShares Core S&P 500",
+      "mxn": 5649.9,
+      "peso_pct": 50.8
+    },
+    {
+      "ticker": "ISAC N",
+      "nombre": "iShares MSCI ACWI",
+      "mxn": 2263.72,
+      "peso_pct": 20.4
+    },
+    {
+      "ticker": "EIMI N",
+      "nombre": "iShares Core MSCI EM IMI",
+      "mxn": 951.44,
+      "peso_pct": 8.6
+    },
+    {
+      "ticker": "NAFTRAC",
+      "nombre": "ETF IPC México",
+      "mxn": 790.24,
+      "peso_pct": 7.1
+    },
+    {
+      "ticker": "FIBRAPL 14",
+      "nombre": "Fibra Prologis",
+      "mxn": 748.17,
+      "peso_pct": 6.7
+    },
+    {
+      "ticker": "FUNO 11",
+      "nombre": "Fibra Uno",
+      "mxn": 554.1,
+      "peso_pct": 5.0
+    },
+    {
+      "ticker": "Liquidez",
+      "nombre": "Efectivo aprox.",
+      "mxn": 154.0,
+      "peso_pct": 1.4
+    }
+  ],
+  "nota": "Foto del 11-nov-2026 (~$11,111 MXN, ganancia total ~$430, FUNO +24.47% la mejor). No es saldo actual."
+}
