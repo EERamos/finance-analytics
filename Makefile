@@ -344,6 +344,11 @@ test:
 	node tests/validate_wave53.js
 	node tests/validate_wave54.js
 	node tests/validate_wave55.js
+	$(PY) tests/test_backtests.py
+	node tests/test_retiro_mexico.js
+	node tests/test_herramientas_personales.js
+	node tools/test_tools_a.mjs
+	node tools/test_tools_b.mjs
 	$(PY) tests/audit_accessibility.py
 
 audit:
