@@ -23,6 +23,9 @@
     <a href="#metodologia">Metodología</a>
     <a href="#decay">Decay 3x</a>
     <a href="#sectores">XLP vs XLK</a>
+    <a href="#drawdowns">Drawdowns</a>
+    <a href="#correlaciones">Correlaciones</a>
+    <a href="#volatilidad">Volatilidad</a>
     <a href="#riesgos">Riesgos</a>
   </nav>
 </header>
@@ -206,14 +209,138 @@
     </details>
   </section>
 
+
+  <section id="drawdowns" class="section">
+    <h2><span class="h2-num">VII.</span> Drawdown y tiempo bajo el agua</h2>
+    <p class="section-intro" id="dd-intro">—</p>
+    <form class="controls risk-controls" id="dd-controls" aria-label="Controles de drawdown">
+      <fieldset class="control">
+        <legend>Activos</legend>
+        <label class="check"><input type="checkbox" id="dd-spy" checked> SPY (desde 1993)</label>
+        <label class="check"><input type="checkbox" id="dd-xlp" checked> XLP defensivo (desde 1998)</label>
+        <label class="check"><input type="checkbox" id="dd-soxl" checked> SOXL 3x (desde 2010)</label>
+      </fieldset>
+      <div class="control">
+        <p class="help">Cada curva es la caída desde el máximo previo (cierre, dividendos
+        reinvertidos). Donde un activo aún no existía no hay curva: SOXL no cubre 2008
+        y XLP no cubre los noventa. Un episodio termina cuando el cierre iguala o
+        supera el máximo anterior.</p>
+      </div>
+    </form>
+    <figure class="chart-block">
+      <figcaption><strong>Drawdown</strong> — SPY vs XLP vs SOXL <span class="fig-note">serie semanal; el detalle diario está en la tabla</span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="dd2-chart" tabindex="0" role="img"
+          aria-label="Gráfica de drawdown de SPY, XLP y SOXL"></canvas>
+        <div class="tooltip" id="dd2-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="dd2-readout" aria-live="polite"></p>
+    </figure>
+    <div class="table-scroll">
+      <table id="dd-summary-table">
+        <caption id="dd-summary-caption"></caption>
+        <thead><tr><th scope="col">Activo</th><th scope="col">Peor drawdown</th>
+          <th scope="col">Hoy vs máximo</th><th scope="col">% sesiones ≤ −10%</th>
+          <th scope="col">% sesiones ≤ −20%</th><th scope="col">Episodios ≤ −20%</th>
+          <th scope="col">Episodio más largo</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="table-scroll tall">
+      <table id="dd-episodes-table">
+        <caption>Peores episodios por activo (máximo → valle → recuperación)</caption>
+        <thead><tr><th scope="col">Activo</th><th scope="col">Máximo</th><th scope="col">Valle</th>
+          <th scope="col">Profundidad</th><th scope="col">Recuperación</th>
+          <th scope="col">Años bajo el agua</th><th scope="col">Subida necesaria desde el valle</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="mono facts" id="dd-facts"></p>
+  </section>
+
+  <section id="correlaciones" class="section">
+    <h2><span class="h2-num">VIII.</span> ¿Se rompe la diversificación en crisis?</h2>
+    <p class="section-intro" id="corr-intro">—</p>
+    <form class="controls risk-controls" id="corr-controls" aria-label="Controles de correlación">
+      <fieldset class="control">
+        <legend>Correlación de SPY con…</legend>
+        <div class="segmented" id="corr-pair-seg" role="group" aria-label="Activo a comparar con SPY"></div>
+      </fieldset>
+      <fieldset class="control">
+        <legend>Ventana rodante</legend>
+        <div class="segmented" id="corr-win-seg" role="group" aria-label="Ventana de correlación"></div>
+        <p class="help">63 sesiones ≈ un trimestre · 252 ≈ un año. Bandas rosadas:
+        crisis financiera, COVID y 2022.</p>
+      </fieldset>
+    </form>
+    <figure class="chart-block">
+      <figcaption><strong>Correlación rodante vs SPY</strong> <span class="fig-note" id="corr-note"></span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="corr-chart" tabindex="0" role="img"
+          aria-label="Gráfica de correlación rodante frente a SPY con crisis sombreadas"></canvas>
+        <div class="tooltip" id="corr-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="corr-readout" aria-live="polite"></p>
+    </figure>
+    <div class="table-scroll">
+      <table id="corr-windows-table">
+        <caption id="corr-windows-caption"></caption>
+        <thead><tr><th scope="col">Ventana</th><th scope="col">SPY</th><th scope="col">XLP</th>
+          <th scope="col">SMH</th><th scope="col">SOXL</th><th scope="col">TLT bonos largos</th>
+          <th scope="col">IEF bonos intermedios</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="mono facts" id="corr-facts"></p>
+  </section>
+
+  <section id="volatilidad" class="section">
+    <h2><span class="h2-num">IX.</span> Volatilidad implícita vs realizada: la prima</h2>
+    <p class="section-intro" id="vol-intro">—</p>
+    <form class="controls risk-controls" id="vol-controls" aria-label="Controles de volatilidad">
+      <fieldset class="control">
+        <legend>Series</legend>
+        <label class="check"><input type="checkbox" id="vol-rvfwd" checked> RV futura 21 sesiones (ex post)</label>
+        <label class="check"><input type="checkbox" id="vol-soxl"> RV realizada de SOXL (sin IV: ver límites)</label>
+      </fieldset>
+      <div class="control">
+        <p class="help">VIX = volatilidad implícita del S&amp;P 500 a 30 días. RV = volatilidad
+        realizada de SPY (21 sesiones, anualizada). La «prima» es VIX menos la RV de las
+        21 sesiones siguientes: solo se conoce después.</p>
+      </div>
+    </form>
+    <figure class="chart-block">
+      <figcaption><strong>VIX vs volatilidad realizada de SPY</strong> <span class="fig-note">% anualizado, serie semanal</span></figcaption>
+      <div class="chart-wrap">
+        <canvas id="vol-chart" tabindex="0" role="img"
+          aria-label="Gráfica del VIX frente a la volatilidad realizada de SPY"></canvas>
+        <div class="tooltip" id="vol-tip" hidden></div>
+      </div>
+      <p class="readout mono" id="vol-readout" aria-live="polite"></p>
+    </figure>
+    <div class="table-scroll">
+      <table id="vol-decade-table">
+        <caption>Prima ex post por década (VIX − RV de las 21 sesiones siguientes)</caption>
+        <thead><tr><th scope="col">Década</th><th scope="col">VIX mediano</th>
+          <th scope="col">RV futura mediana</th><th scope="col">Prima mediana</th>
+          <th scope="col">Prima media</th><th scope="col">% días prima &gt; 0</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="mono facts" id="vol-facts"></p>
+  </section>
+
   <section id="riesgos" class="section">
-    <h2><span class="h2-num">VII.</span> Riesgos y límites</h2>
+    <h2><span class="h2-num">X.</span> Riesgos y límites</h2>
     <ul class="risks">
       <li><strong>SOXL es un ETF apalancado 3x diario.</strong> Está diseñado para un día, no para mantener: el rebalanceo diario erosiona el capital en mercados laterales o volátiles (decay, sección V).</li>
       <li><strong>El drawdown sigue siendo brutal.</strong> Filtrar por tendencia redujo el peor tramo frente a buy &amp; hold, pero no lo volvió tolerable para la mayoría de carteras.</li>
       <li><strong>Sensibilidad a parámetros:</strong> mover el umbral de calma de 3% a 8% cambia el CAGR varios puntos. Eso es fragilidad, no precisión: pruébalo arriba.</li>
       <li><strong>Un solo régimen ganador:</strong> gran parte del resultado viene de pocas operaciones largas en el ciclo alcista de semiconductores. Fuera de ese ciclo, las mismas reglas pueden sangrar en whipsaws.</li>
       <li><strong>Backtest ≠ futuro.</strong> Sin impuestos, con slippage supuesto, ejecución al cierre y un proxy (SMH) distinto del índice que sigue SOXL.</li>
+      <li><strong>Recuperar no está garantizado.</strong> Los tiempos bajo el agua de la sección VII son historia de índices que sobrevivieron; un activo concreto puede no volver nunca a su máximo. SOXL, además, puede perder casi todo y tardar años — o no recuperar — por el decay.</li>
+      <li><strong>La correlación cambia de régimen.</strong> Bonos y acciones se cubrieron en 2008 y 2020 y cayeron juntos en 2022 (sección VIII). Una correlación histórica no es una promesa de cobertura en la próxima crisis, que puede ser de inflación y no de demanda.</li>
+      <li><strong>La prima de volatilidad es asimétrica.</strong> Cobrarla (vender opciones/volatilidad) gana poco muchas veces y pierde mucho de golpe: la peor lectura ex post fue −66.5 puntos en febrero de 2020 (sección IX). El VIX es del S&amp;P 500, no de SOXL; no hay historia gratuita de IV de SOXL.</li>
     </ul>
     <p class="disclaimer"><strong>Aviso:</strong> análisis y educación únicamente — no es asesoramiento
       de inversión ni una recomendación de compra o venta. Rentabilidad pasada no garantiza
@@ -233,6 +360,10 @@
 
 <script src="soxl-data.js"></script>
 <script src="sector-data.js"></script>
+<script src="drawdown-data.js"></script>
+<script src="correlation-data.js"></script>
+<script src="vol-data.js"></script>
 <script src="app.js"></script>
+<script src="risk.js"></script>
 </body>
 </html>

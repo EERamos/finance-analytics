@@ -27,6 +27,30 @@ El sitio permite variar coste (0–50 pb) y umbral de calma (3–8%) sobre una
 rejilla de 25 backtests precalculados, ver todas las operaciones, el decay
 del 3x y la rotación sectorial XLP vs XLK (1998–2026).
 
+## Ola 2: riesgo (drawdowns, correlaciones, prima de volatilidad)
+
+Secciones VII–IX del sitio, datos yfinance, corte 2026-12-11
+(`risk/drawdowns.py`, `risk/correlations.py`, `risk/vol_premium.py`):
+
+- **Drawdown y recuperación:** SPY −55.2% (valle 2009-03-09), 4.9 años
+  bajo el agua; su episodio más largo fue el dot-com (2000-03-24 →
+  2006-10-26, 6.6 años, −47.5%). XLP «defensivo»: −35.9% peor episodio.
+  SOXL: −90.5% (2021-12-27 → 2022-10-14), recuperado 2026-02-25 tras
+  4.2 años; desde el valle hacía falta +948% para empatar. Al corte,
+  SOXL está −88.8% bajo su máximo de 2026-06-22 (episodio abierto).
+  SOXL no cubre 2008 (desde 2010) y XLP no cubre los noventa (desde 1998).
+- **Correlaciones en crisis:** TLT cubrió en la GFC (+14.2% con SPY
+  −36.6%, corr −0.44) y en el COVID (+14.2% vs SPY −33.7%), pero en
+  2022 cayó −29.4% junto a SPY (−18.6%): la cobertura de bonos depende
+  del tipo de crisis. XLP no cubre, amortigua (corr 0.92 en el COVID,
+  −24.2%). Correlación rodante 63/252 sesiones con crisis sombreadas.
+- **Prima de volatilidad:** desde 1993, VIX mediano 17.7 y prima ex
+  post (VIX − RV de SPY en las 21 sesiones siguientes) mediana
+  +4.4 puntos, positiva 83% de los días; peor lectura −66.5 puntos el
+  2020-02-19. El VIX es del S&P 500, no de SOXL: no hay historia
+  gratuita de IV de SOXL (yfinance solo da la cadena vigente), así que
+  SOXL entra solo con su RV realizada (mediana 73.8% vs 12.5% de SPY).
+
 ## Cómo ejecutar
 
 ```bash
@@ -34,7 +58,12 @@ python3 -m venv .venv
 .venv/bin/pip install pandas numpy matplotlib yfinance
 .venv/bin/python strategies/soxl_timing.py --refresh   # regenera docs/soxl-data.js
 .venv/bin/python strategies/sector_rotation.py          # regenera docs/sector-data.js
-.venv/bin/python tests/test_soxl_timing.py              # tests
+.venv/bin/python risk/drawdowns.py --refresh            # ola 2: docs/drawdown-data.js
+.venv/bin/python risk/correlations.py                   # ola 2: docs/correlation-data.js
+.venv/bin/python risk/vol_premium.py                    # ola 2: docs/vol-data.js
+.venv/bin/python tests/test_soxl_timing.py              # tests ola 1
+.venv/bin/python tests/test_risk_wave2.py               # tests ola 2
+node tests/validate_wave2.js                            # validación web sin navegador
 # sitio: abrir docs/index.html o servir docs/ con cualquier servidor estático
 ```
 

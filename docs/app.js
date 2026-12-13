@@ -24,11 +24,11 @@ function makeChart(canvas, tip, readout, cfg) {
     canvas.width = W * dpr; canvas.height = H * dpr;
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const { dates, series, log, yFmt, fillFirst } = cfg();
+    const { dates, series, log, yFmt, fillFirst, bands, zero } = cfg();
     const padL = 58, padR = 14, padT = 14, padB = 30;
     const iw = W - padL - padR, ih = H - padT - padB;
     let vals = [];
-    series.forEach(s => { vals = vals.concat(s.data); });
+    series.forEach(s => { vals = vals.concat(s.data.filter(v => v != null)); });
     let lo = Math.min(...vals), hi = Math.max(...vals);
     if (log) { lo = Math.log10(Math.max(lo, 1e-6)); hi = Math.log10(hi); }
     const span = (hi - lo) || 1; lo -= span * 0.04; hi += span * 0.04;
@@ -54,7 +54,22 @@ function makeChart(canvas, tip, readout, cfg) {
         ctx.beginPath(); ctx.moveTo(X(i), padT); ctx.lineTo(X(i), padT + ih); ctx.stroke();
       } else if (y !== lastYear) lastYear = y;
     });
-    // series
+    // bandas de crisis (ola 2): sombreado + etiqueta
+    (bands || []).forEach(b => {
+      let i0 = dates.findIndex(d => d >= b.start);
+      let i1 = dates.length - 1;
+      while (i1 > 0 && dates[i1] > b.end) i1--;
+      if (i0 < 0 || i1 < i0) return;
+      ctx.fillStyle = "rgba(140,47,27,.10)";
+      ctx.fillRect(X(i0), padT, Math.max(2, X(i1) - X(i0)), ih);
+      ctx.fillStyle = "#8c2f1b"; ctx.textAlign = "left";
+      ctx.fillText(b.label, X(i0) + 4, padT + 12);
+    });
+    if (zero && lo < 0 && hi > 0) {
+      ctx.strokeStyle = "#191d17"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke();
+    }
+    // series (null = el activo aún no existía: se salta el tramo)
     series.forEach((s, si) => {
       if (fillFirst && si === 0) {
         ctx.beginPath();
@@ -65,11 +80,18 @@ function makeChart(canvas, tip, readout, cfg) {
       ctx.beginPath();
       ctx.strokeStyle = s.color; ctx.lineWidth = s.width || 1.6;
       ctx.setLineDash(s.dash || []);
-      s.data.forEach((v, i) => i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)));
+      let pen = false, lastI = -1;
+      s.data.forEach((v, i) => {
+        if (v == null) { pen = false; return; }
+        if (pen) ctx.lineTo(X(i), Y(v)); else ctx.moveTo(X(i), Y(v));
+        pen = true; lastI = i;
+      });
       ctx.stroke(); ctx.setLineDash([]);
-      // etiqueta al final de la línea
-      ctx.fillStyle = s.color; ctx.textAlign = "right"; ctx.font = "bold 12px 'IBM Plex Mono', monospace";
-      ctx.fillText(s.label, W - padR - 2, Math.max(padT + 10, Y(s.data[s.data.length - 1]) - 6));
+      // etiqueta al final de la línea (último valor válido)
+      if (lastI >= 0) {
+        ctx.fillStyle = s.color; ctx.textAlign = "right"; ctx.font = "bold 12px 'IBM Plex Mono', monospace";
+        ctx.fillText(s.label, W - padR - 2, Math.max(padT + 10, Y(s.data[lastI]) - 6));
+      }
       ctx.font = "11.5px 'IBM Plex Mono', monospace";
     });
     // cursor
@@ -78,12 +100,14 @@ function makeChart(canvas, tip, readout, cfg) {
       ctx.strokeStyle = "#191d17"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ih); ctx.stroke();
       series.forEach(s => {
+        if (s.data[cursor] == null) return;
         ctx.beginPath(); ctx.fillStyle = s.color;
         ctx.arc(x, Y(s.data[cursor]), 4, 0, 7); ctx.fill();
         ctx.strokeStyle = "#f3eee1"; ctx.stroke();
       });
       const lines = [dates[cursor]].concat(
-        series.map(s => s.label + "  " + s.fmt(s.data[cursor])));
+        series.map(s => s.label + "  " +
+          (s.data[cursor] == null ? "sin datos" : s.fmt(s.data[cursor]))));
       tip.innerHTML = lines.join("<br>");
       tip.hidden = false;
       tip.style.left = Math.min(Math.max(x, 80), W - 80) + "px";
@@ -293,3 +317,6 @@ $("controls").addEventListener("submit", e => e.preventDefault());
 
 renderHero(); renderStats(); renderReading(); renderDecay(); renderSector();
 equityChart.draw(); ddChart.draw(); decayChart.draw(); sectorChart.draw();
+
+/* helpers compartidos con risk.js (secciones VII–IX) */
+window.FA = { makeChart, fmt, pct, $ };

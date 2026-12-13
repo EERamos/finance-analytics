@@ -1,0 +1,135 @@
+{
+  "start": "1993-03-02",
+  "end": "2026-12-11",
+  "cutoff": "2026-12-11",
+  "vix": {
+    "mean": 19.5,
+    "median": 17.6,
+    "p10": 12.1,
+    "p90": 28.7,
+    "max": 82.7,
+    "max_date": "2020-03-16",
+    "min": 9.1,
+    "min_date": "2017-11-03"
+  },
+  "rv21": {
+    "mean": 15.8,
+    "median": 13.3,
+    "p10": 7.6,
+    "p90": 26.5,
+    "max": 93.7,
+    "max_date": "2020-04-06",
+    "min": 3.4,
+    "min_date": "2017-10-11"
+  },
+  "spread_vs_past": {
+    "mean": 3.7,
+    "median": 4.1,
+    "p10": -1.2,
+    "p90": 8.6,
+    "max": 25.3,
+    "max_date": "2009-01-20",
+    "min": -48.4,
+    "min_date": "2020-04-06",
+    "pct_time_positive": 85.6
+  },
+  "premium_expost": {
+    "mean": 3.6,
+    "median": 4.4,
+    "p10": -2.3,
+    "p90": 9.7,
+    "max": 34.7,
+    "max_date": "2008-12-01",
+    "min": -66.5,
+    "min_date": "2020-02-19",
+    "pct_time_positive": 83.0,
+    "n_obs": 8505
+  },
+  "corr_vix_rv_past": 0.86,
+  "corr_vix_rv_fwd": 0.71,
+  "vix_now": 23.2,
+  "rv_now": 27.0,
+  "soxl_rv": {
+    "mean": 85.4,
+    "median": 74.2,
+    "p10": 47.1,
+    "p90": 130.8,
+    "max": 347.5,
+    "max_date": "2020-04-06",
+    "min": 19.2,
+    "min_date": "2014-06-19",
+    "start": "2010-04-12"
+  },
+  "spy_rv_same_window_median": 12.5,
+  "by_decade": [
+    {
+      "decade": "1990s",
+      "n": 1749,
+      "vix_median": 16.8,
+      "rv_fwd_median": 12.3,
+      "premium_median": 4.5,
+      "premium_mean": 4.1,
+      "pct_positive": 86.3
+    },
+    {
+      "decade": "2000s",
+      "n": 2515,
+      "vix_median": 20.6,
+      "rv_fwd_median": 16.0,
+      "premium_median": 4.0,
+      "premium_mean": 3.2,
+      "pct_positive": 79.8
+    },
+    {
+      "decade": "2010s",
+      "n": 2516,
+      "vix_median": 15.5,
+      "rv_fwd_median": 11.2,
+      "premium_median": 4.5,
+      "premium_mean": 3.7,
+      "pct_positive": 83.6
+    },
+    {
+      "decade": "2020s",
+      "n": 1725,
+      "vix_median": 18.6,
+      "rv_fwd_median": 13.8,
+      "premium_median": 4.7,
+      "premium_mean": 3.7,
+      "pct_positive": 83.5
+    }
+  ],
+  "worst_premium_days": [
+    {
+      "date": "2020-02-19",
+      "premium": -66.5,
+      "vix": 14.4,
+      "rv_fwd": 80.9
+    },
+    {
+      "date": "2020-02-14",
+      "premium": -66.4,
+      "vix": 13.7,
+      "rv_fwd": 80.0
+    },
+    {
+      "date": "2020-02-18",
+      "premium": -66.2,
+      "vix": 14.8,
+      "rv_fwd": 81.0
+    },
+    {
+      "date": "2020-02-20",
+      "premium": -65.8,
+      "vix": 15.6,
+      "rv_fwd": 81.3
+    },
+    {
+      "date": "2020-02-26",
+      "premium": -64.6,
+      "vix": 27.6,
+      "rv_fwd": 92.2
+    }
+  ],
+  "source": "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza"
+}
