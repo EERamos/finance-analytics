@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rentar vs comprar en México: la cuenta completa | Finance Analytics</title><meta name="description" content="Rentar vs comprar con la cuenta justa: enganche, hipoteca, apreciación supuesta, y rentar invirtiendo la diferencia. Todos los supuestos editables. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/rentar-vs-comprar.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Rentar vs comprar en México: la cuenta completa">
+<meta property="og:description" content="Rentar vs comprar con la cuenta justa: enganche, hipoteca, apreciación supuesta, y rentar invirtiendo la diferencia. Todos los supuestos editables. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/rentar-vs-comprar.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Vivienda en México</p>
+<h1>Rentar no es tirar dinero. <em>Comprar tampoco es gratis.</em></h1><p class="lede">La comparación honesta no es “renta contra mensualidad”. Comprar inmoviliza tu enganche, pagas intereses, escrituras y mantenimiento; rentar te deja invertir ese enganche y la diferencia mensual. Gana quien acumula más patrimonio al final, con los supuestos que tú pongas.</p>
+<p class="lede" style="margin-top:14px">Ejemplo: renta de $18,000 contra casa de $3,000,000 con 20% de enganche al 10.5% a 20 años, viviendo ahí 10 años. Comprando terminas con unos <strong>$2,664,980</strong> de patrimonio (casa menos deuda); rentando e invirtiendo la diferencia al 7% supuesto, unos <strong>$2,403,461</strong>. Cambia la apreciación o los años y el ganador puede voltearse.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>comprar: patrimonio final</dt></div><div><dd id="bn1">—</dd><dt>rentar: patrimonio final</dt></div><div><dd id="bn2">—</dd><dt>diferencia (comprar − rentar)</dt></div><div><dd id="bn3">—</dd><dt>mensualidad hipotecaria</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">La variable que más manda suele ser cuántos años te quedas: los costos de compra se reparten entre más años. La segunda es la apreciación supuesta de la casa — y esa nadie te la puede prometer.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="renta">Renta mensual hoy (pesos)</label><input type="number" id="renta" min="0" step="500" value="18000"><label for="precio">Precio de la casa (pesos)</label><input type="number" id="precio" min="0" step="50000" value="3000000"><label for="enganche">Enganche <output id="o-enganche"></output></label><input type="range" id="enganche" min="0" max="60" step="1" value="20"><label for="tasa">Tasa hipotecaria anual supuesta <output id="o-tasa"></output></label><input type="range" id="tasa" min="0" max="18" step="0.25" value="10.5"><p class="help">Supuesto editable: usa la tasa de tu oferta real si la tienes.</p><label for="plazo">Plazo de la hipoteca <output id="o-plazo"></output></label><input type="range" id="plazo" min="5" max="30" step="1" value="20"><label for="vivir">Años que vivirías ahí <output id="o-vivir"></output></label><input type="range" id="vivir" min="1" max="30" step="1" value="10"><label for="apreciacion">Apreciación anual supuesta de la casa <output id="o-apreciacion"></output></label><input type="range" id="apreciacion" min="-2" max="12" step="0.5" value="4"><p class="help">Supuesto editable, no un pronóstico.</p><label for="suberenta">Aumento anual supuesto de la renta <output id="o-suberenta"></output></label><input type="range" id="suberenta" min="0" max="12" step="0.5" value="4"><label for="rendinv">Rendimiento anual supuesto si rentas e inviertes <output id="o-rendinv"></output></label><input type="range" id="rendinv" min="0" max="14" step="0.5" value="7"><p class="help">Supuesto editable.</p><label for="costos">Costos de compra (escrituras, avalúo…) <output id="o-costos"></output></label><input type="range" id="costos" min="0" max="12" step="0.5" value="5"><p class="help">Supuesto editable, como % del precio.</p><label for="manto">Mantenimiento + predial anual <output id="o-manto"></output></label><input type="range" id="manto" min="0" max="4" step="0.25" value="1"><p class="help">Supuesto editable, como % del valor de la casa.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Patrimonio al final del periodo, cada camino <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Patrimonio al final del periodo, cada camino"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Comprar: patrimonio = valor de la casa − saldo de la hipoteca. Rentar: el enganche + costos de compra se invierten, y cada mes se suma (costo de comprar − renta). Mismo dinero inicial en ambos caminos.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>No incluye CAT/seguros de la hipoteca, costo de vender la casa, impuestos al vender, ni el valor emocional de que sea tuya — que es real, pero no es aritmética. Tampoco supone que de verdad inviertas la diferencia al rentar: si te la gastas, rentar pierde por goleada.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin datos externos: tasa, apreciación, aumentos y rendimiento son supuestos editables etiquetados como tales; ninguna cifra aquí afirma tasas vigentes. Corte: no aplica. Detalle hipotecario en la <a href="hipoteca.html">calculadora de hipoteca</a>.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcRentarComprar(renta,precio,enganchePct,tasa,plazoAnios,aniosVivir,apreciacion,subeRenta,rendInversion,costosCompraPct,mantenimientoPct){
+  var enganche=precio*enganchePct/100, cierre=precio*costosCompraPct/100, credito=Math.max(0,precio-enganche);
+  var i=tasa/100/12, n=Math.round(plazoAnios*12);
+  var pago=credito===0?0:(i===0?credito/n:credito*i/(1-Math.pow(1+i,-n)));
+  var saldo=credito, valor=precio, portafolio=enganche+cierre, rentaMes=renta, equilibrio=null, serie=[];
+  var meses=Math.round(aniosVivir*12), ri=Math.pow(1+rendInversion/100,1/12)-1;
+  for(var m=1;m<=meses;m++){
+    var interes=saldo*i, abono=Math.min(saldo,Math.max(0,pago-interes)); saldo-=abono;
+    var costoComprar=(saldo>0||abono>0?pago:0)+valor*mantenimientoPct/100/12;
+    portafolio=portafolio*(1+ri)+(costoComprar-rentaMes);
+    valor*=Math.pow(1+apreciacion/100,1/12); rentaMes*=Math.pow(1+subeRenta/100,1/12);
+    if(m%12===0){var patrimonio=valor-saldo; serie.push([m/12,patrimonio,portafolio]);
+      if(equilibrio===null&&patrimonio>=portafolio) equilibrio=m/12;}
+  }
+  var patrimonioComprar=valor-saldo;
+  return {enganche:enganche,cierre:cierre,credito:credito,pago:pago,valorFinal:valor,saldoFinal:saldo,
+    patrimonioComprar:patrimonioComprar,patrimonioRentar:portafolio,diferencia:patrimonioComprar-portafolio,
+    equilibrio:equilibrio,serie:serie,
+    barras:[["Comprar: casa menos deuda",patrimonioComprar,"#14532d"],["Rentar e invertir la diferencia",portafolio,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["renta", "precio", "enganche", "tasa", "plazo", "vivir", "apreciacion", "suberenta", "rendinv", "costos", "manto"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var v=function(id){return +$(id).value||0};
+  var r=calcRentarComprar(v("renta"),v("precio"),v("enganche"),v("tasa"),v("plazo"),v("vivir"),v("apreciacion"),v("suberenta"),v("rendinv"),v("costos"),v("manto"));
+  $("o-enganche").textContent=v("enganche")+"% ("+fmt(r.enganche)+")";$("o-tasa").textContent=v("tasa")+"%";$("o-plazo").textContent=v("plazo")+" años";
+  $("o-vivir").textContent=v("vivir")+" años";$("o-apreciacion").textContent=v("apreciacion")+"%";$("o-suberenta").textContent=v("suberenta")+"%";
+  $("o-rendinv").textContent=v("rendinv")+"%";$("o-costos").textContent=v("costos")+"% ("+fmt(r.cierre)+")";$("o-manto").textContent=v("manto")+"%";
+  $("bn0").textContent=fmt(r.patrimonioComprar);$("bn1").textContent=fmt(r.patrimonioRentar);
+  $("bn2").textContent=fmt(r.diferencia);$("bn2").className=r.diferencia>=0?"pos":"neg";$("bn3").textContent=fmt(r.pago);
+  $("lectura").textContent=(r.diferencia>=0?"Con estos supuestos comprar gana por "+fmt(r.diferencia):"Con estos supuestos rentar e invertir gana por "+fmt(-r.diferencia))+" al cabo de "+v("vivir")+" años."+(r.equilibrio?" Comprar empieza a ir adelante en el año "+r.equilibrio+".":" Comprar no alcanza a rentar dentro del periodo.")+" La casa valdría "+fmt(r.valorFinal)+" y aún deberías "+fmt(r.saldoFinal)+".";
+  $("tabla").innerHTML="<caption>Patrimonio por año: comprar (casa − deuda) vs rentar e invertir</caption><thead><tr><th>Año</th><th>Comprar</th><th>Rentar</th></tr></thead><tbody>"+r.serie.map(function(f){{return "<tr><td>"+f[0]+"</td><td>"+fmt(f[1])+"</td><td>"+fmt(f[2])+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

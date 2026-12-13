@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago mínimo de tarjeta: la trampa en números | Finance Analytics</title><meta name="description" content="Cuánto tardas y cuántos intereses pagas pagando solo el mínimo de tu tarjeta, contra un pago fijo. Saldo, tasa y mínimo editables. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/tarjeta-pago-minimo.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Pago mínimo de tarjeta: la trampa en números">
+<meta property="og:description" content="Cuánto tardas y cuántos intereses pagas pagando solo el mínimo de tu tarjeta, contra un pago fijo. Saldo, tasa y mínimo editables. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/tarjeta-pago-minimo.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Deuda</p>
+<h1>El pago mínimo es <em>el negocio del banco.</em></h1><p class="lede">El pago mínimo está diseñado para que puedas pagarlo, no para que salgas de la deuda. Como se calcula como un porcentaje de lo que debes, cada mes baja… y la deuda se estira por años mientras los intereses se acumulan.</p>
+<p class="lede" style="margin-top:14px">Ejemplo: debes $30,000 a una tasa supuesta de 55% anual y pagas solo el mínimo de 6% del saldo. Tardas <strong>187 meses</strong> y pagas <strong>$89,384 de intereses</strong> — más que la deuda original. Con un pago fijo de $3,000 al mes sales en 14 meses y pagas $11,058 de intereses.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>meses pagando el mínimo</dt></div><div><dd id="bn1">—</dd><dt>intereses con el mínimo</dt></div><div><dd id="bn2">—</dd><dt>meses con pago fijo</dt></div><div><dd id="bn3">—</dd><dt>intereses con pago fijo</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Compara los dos caminos con tu saldo y tu tasa reales (están en tu estado de cuenta). La diferencia de intereses es el precio de pagar “lo que pide el banco”.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="saldo">Saldo que debes (pesos)</label><input type="number" id="saldo" min="0" step="500" value="30000"><label for="tasa">Tasa de interés anual <output id="o-tasa"></output></label><input type="range" id="tasa" min="0" max="120" step="1" value="55"><p class="help">Supuesto editable: usa la tasa de tu tarjeta. El CAT suele ser mayor porque incluye comisiones.</p><label for="minimo">Pago mínimo como % del saldo <output id="o-minimo"></output></label><input type="range" id="minimo" min="1" max="20" step="0.5" value="6"><p class="help">Cada banco lo calcula distinto; ajusta al de tu estado de cuenta.</p><label for="piso">Pago mínimo en pesos (piso)</label><input type="number" id="piso" min="0" step="50" value="200"><label for="fijo">Pago fijo alternativo mensual (pesos)</label><input type="number" id="fijo" min="0" step="100" value="3000"><p class="help">El mismo monto cada mes, sin bajarlo cuando baje el saldo.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Intereses totales: mínimo vs pago fijo <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Intereses totales: mínimo vs pago fijo"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Cada mes: interés = saldo × tasa anual ÷ 12. Pago mínimo = máximo(% del saldo, piso en pesos). Se repite hasta que el saldo llega a cero.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>Supone que no vuelves a usar la tarjeta y que pagas puntual: una sola compra nueva o un pago tardío (con su comisión y posible tasa moratoria) alarga todo. Tu banco puede calcular el mínimo con otra fórmula; el orden de magnitud es el mensaje.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin datos externos: tasa y mínimo son supuestos editables; ninguna cifra afirma la tasa vigente de ningún banco. Corte: no aplica.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function simulaTarjeta(saldo,tasaAnual,pagoFn){
+  var i=tasaAnual/100/12, s=saldo, intereses=0, meses=0, nunca=false;
+  while(s>0.005&&meses<1200){var interes=s*i; var pago=Math.min(s+interes,pagoFn(s,interes));
+    if(pago<=interes+0.005&&s+interes-pago>=s){nunca=true;break;}
+    intereses+=interes; s=s+interes-pago; meses++;}
+  if(meses>=1200) nunca=true;
+  return {meses:meses,intereses:intereses,total:saldo+intereses,nunca:nunca};
+}
+function calcTarjeta(saldo,tasa,minimoPct,piso,pagoFijo){
+  var minimo=simulaTarjeta(saldo,tasa,function(s){return Math.max(s*minimoPct/100,piso)});
+  var fijo=simulaTarjeta(saldo,tasa,function(){return pagoFijo});
+  var primerMinimo=Math.min(saldo+saldo*tasa/100/12,Math.max(saldo*minimoPct/100,piso));
+  return {minimo:minimo,fijo:fijo,primerMinimo:primerMinimo,
+    ahorroIntereses:minimo.intereses-fijo.intereses,mesesMenos:minimo.meses-fijo.meses,
+    barras:[["Intereses pagando el mínimo",minimo.intereses,"#8c2f1b"],["Intereses con pago fijo",fijo.intereses,"#14532d"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["saldo", "tasa", "minimo", "piso", "fijo"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var saldo=+$("saldo").value||0,tasa=+$("tasa").value,minimo=+$("minimo").value,piso=+$("piso").value||0,fijo=+$("fijo").value||0;
+  var r=calcTarjeta(saldo,tasa,minimo,piso,fijo);
+  $("o-tasa").textContent=tasa+"%";$("o-minimo").textContent=minimo+"%";
+  $("bn0").textContent=r.minimo.nunca?"∞":r.minimo.meses;$("bn1").textContent=fmt(r.minimo.intereses);
+  $("bn2").textContent=r.fijo.nunca?"∞":r.fijo.meses;$("bn3").textContent=fmt(r.fijo.intereses);
+  $("lectura").textContent="Tu primer pago mínimo sería "+fmt(r.primerMinimo)+". "+(r.minimo.nunca?"Con ese mínimo la deuda nunca baja: el pago no cubre ni los intereses.":"Pagando solo el mínimo tardas "+r.minimo.meses+" meses ("+(r.minimo.meses/12).toFixed(1)+" años).")+(r.fijo.nunca?" El pago fijo tampoco cubre los intereses: súbelo.":" Con "+fmt(fijo)+" fijos sales "+r.mesesMenos+" meses antes y te ahorras "+fmt(r.ahorroIntereses)+" de intereses.");
+  $("tabla").innerHTML="<caption>Los dos caminos, lado a lado</caption><thead><tr><th>Camino</th><th>Meses</th><th>Intereses</th><th>Total pagado</th></tr></thead><tbody>"+[["Solo el mínimo",r.minimo],["Pago fijo",r.fijo]].map(function(f){{return "<tr><td>"+f[0]+"</td><td>"+(f[1].nunca?"nunca":f[1].meses)+"</td><td>"+fmt(f[1].intereses)+"</td><td>"+fmt(f[1].total)+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

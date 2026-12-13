@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMM: deducible, coaseguro y tope, sin sorpresas | Finance Analytics</title><meta name="description" content="Gastos médicos mayores en simple: cuánto pagas tú y cuánto la aseguradora según deducible, coaseguro, tope y suma asegurada. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/gmm-deducible-coaseguro.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="GMM: deducible, coaseguro y tope, sin sorpresas">
+<meta property="og:description" content="Gastos médicos mayores en simple: cuánto pagas tú y cuánto la aseguradora según deducible, coaseguro, tope y suma asegurada. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/gmm-deducible-coaseguro.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Seguros en México</p>
+<h1>El seguro médico, <em>antes de necesitarlo.</em></h1><p class="lede">En un gasto médico mayor pagas en este orden: primero el deducible completo, de tu bolsa. Después, del resto, pagas un porcentaje (el coaseguro) hasta un tope. La aseguradora paga lo demás, hasta tu suma asegurada. Entender ese orden es entender tu póliza.</p>
+<p class="lede" style="margin-top:14px">Ejemplo: cuenta de hospital de $300,000, deducible de $25,000, coaseguro de 10% con tope de $50,000 y suma asegurada de $5,000,000. Pagas $25,000 de deducible más 10% de los $275,000 restantes ($27,500): en total <strong>$52,500</strong>. La aseguradora pone $247,500.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>pagas tú en total</dt></div><div><dd id="bn1">—</dd><dt>deducible</dt></div><div><dd id="bn2">—</dd><dt>tu coaseguro</dt></div><div><dd id="bn3">—</dd><dt>paga la aseguradora</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Prueba con cuentas de distinto tamaño: en gastos chicos el deducible manda; en gastos grandes, el tope de coaseguro es tu mejor amigo. Revisa esos tres números en tu póliza real.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="gasto">Cuenta del hospital / gasto elegible (pesos)</label><input type="number" id="gasto" min="0" step="10000" value="300000"><label for="suma">Suma asegurada (pesos)</label><input type="number" id="suma" min="0" step="100000" value="5000000"><p class="help">El máximo que paga la aseguradora por evento o periodo, según tu póliza.</p><label for="deducible">Deducible (pesos)</label><input type="number" id="deducible" min="0" step="1000" value="25000"><label for="coaseguro">Coaseguro <output id="o-coaseguro"></output></label><input type="range" id="coaseguro" min="0" max="30" step="1" value="10"><p class="help">Tu porcentaje del gasto después del deducible.</p><label for="tope">Tope de coaseguro (pesos)</label><input type="number" id="tope" min="0" step="5000" value="50000"><p class="help">Lo máximo que pagas de coaseguro, aunque el porcentaje dé más.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Quién paga qué en este gasto <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Quién paga qué en este gasto"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Pagas tú = deducible + mínimo(tope, coaseguro% × (gasto − deducible)). La aseguradora paga el resto, hasta la suma asegurada.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>Las pólizas reales traen letra que esto no modela: periodos de espera, preexistencias, tabuladores de honorarios, red de hospitales, deducible por evento o por año y gastos no cubiertos. El gasto aquí se supone 100% elegible. Lee tu póliza o pregunta a tu agente antes de un procedimiento programado.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin datos externos: deducible, coaseguro, tope y suma son los de tu póliza (editables); ninguna cifra afirma condiciones de ninguna aseguradora. Corte: no aplica.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcGMM(gasto,sumaAsegurada,deducible,coaseguroPct,topeCoaseguro){
+  var tuParte;
+  if(gasto<=deducible) tuParte=gasto;
+  else tuParte=deducible+Math.min(topeCoaseguro,(gasto-deducible)*coaseguroPct/100);
+  var coaseguro=gasto<=deducible?0:Math.min(topeCoaseguro,(gasto-deducible)*coaseguroPct/100);
+  var aseguradora=Math.min(sumaAsegurada,Math.max(0,gasto-tuParte));
+  var tuTotal=gasto-aseguradora;
+  var escenarios=[50000,150000,500000,1000000].map(function(g){
+    var tp=g<=deducible?g:deducible+Math.min(topeCoaseguro,(g-deducible)*coaseguroPct/100);
+    var ase=Math.min(sumaAsegurada,Math.max(0,g-tp)); return [g,g-ase,ase];});
+  return {tuParte:tuParte,coaseguro:coaseguro,aseguradora:aseguradora,tuTotal:tuTotal,
+    excedenteSuma:Math.max(0,gasto-tuParte-sumaAsegurada),escenarios:escenarios,
+    barras:[["Pagas tú",tuTotal,"#8c2f1b"],["Paga la aseguradora",aseguradora,"#14532d"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["gasto", "suma", "deducible", "coaseguro", "tope"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var gasto=+$("gasto").value||0,suma=+$("suma").value||0,ded=+$("deducible").value||0,coa=+$("coaseguro").value,tope=+$("tope").value||0;
+  var r=calcGMM(gasto,suma,ded,coa,tope);
+  $("o-coaseguro").textContent=coa+"%";
+  $("bn0").textContent=fmt(r.tuTotal);$("bn1").textContent=fmt(Math.min(ded,gasto));$("bn2").textContent=fmt(r.coaseguro);$("bn3").textContent=fmt(r.aseguradora);
+  $("lectura").textContent=gasto<=ded?"El gasto no pasa tu deducible: lo pagas todo tú y la aseguradora no entra.":
+   "Pagas "+fmt(ded)+" de deducible + "+fmt(r.coaseguro)+" de coaseguro"+(r.coaseguro>=tope&&tope>0?" (pegaste con el tope)":"")+"."+
+   (r.excedenteSuma>0?" Ojo: el gasto rebasa tu suma asegurada por "+fmt(r.excedenteSuma)+", y ese excedente también sale de tu bolsa.":"");
+  $("tabla").innerHTML="<caption>Con tu misma póliza, según el tamaño de la cuenta</caption><thead><tr><th>Cuenta</th><th>Pagas tú</th><th>Paga la aseguradora</th></tr></thead><tbody>"+r.escenarios.map(function(e){{return "<tr><td>"+fmt(e[0])+"</td><td>"+fmt(e[1])+"</td><td>"+fmt(e[2])+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

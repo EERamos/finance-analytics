@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondo de emergencia: cuánto y para cuándo | Finance Analytics</title><meta name="description" content="Calculadora de fondo de emergencia: gasto mensual esencial, meses según tu situación, lo que ya tienes y cuánto apartar al mes. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/fondo-emergencia.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="Fondo de emergencia: cuánto y para cuándo">
+<meta property="og:description" content="Calculadora de fondo de emergencia: gasto mensual esencial, meses según tu situación, lo que ya tienes y cuánto apartar al mes. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/fondo-emergencia.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Finanzas personales</p>
+<h1>El colchón que te deja <em>dormir tranquilo.</em></h1><p class="lede">Un fondo de emergencia es dinero apartado, aburrido y disponible, para cuando la vida se descompone: pierdes el empleo, se descompone el coche, llega un gasto médico. No es inversión; es tiempo comprado para no endeudarte en el peor momento.</p>
+<p class="lede" style="margin-top:14px">Ejemplo: tus gastos esenciales son $25,000 al mes y quieres cubrir 6 meses. Tu meta es <strong>$150,000</strong>. Si ya tienes $40,000 y apartas $5,000 al mes, llegas en <strong>22 meses</strong>.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>tu meta</dt></div><div><dd id="bn1">—</dd><dt>te falta</dt></div><div><dd id="bn2">—</dd><dt>avance</dt></div><div><dd id="bn3">—</dd><dt>meses para llegar</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Elige los meses según tu situación: empleo estable y dos ingresos en casa, 3 meses puede bastar; ingreso variable, independiente o único sostén, apunta a 6–9. Es una guía, no una ley: el número final lo mueves tú.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="gasto">Gasto mensual esencial (pesos)</label><input type="number" id="gasto" min="0" step="1000" value="25000"><p class="help">Solo lo indispensable: renta, comida, servicios, transporte, seguros, pagos mínimos. No tu gasto total.</p><label for="situacion">Tu situación</label><select id="situacion"><option value="3">Empleo estable, dos ingresos en casa (3 meses)</option><option value="6" selected>Empleo estable, un ingreso (6 meses)</option><option value="9">Independiente o ingreso variable (9 meses)</option><option value="12">Independiente y único sostén (12 meses)</option></select><p class="help">Al elegir, se ajustan los meses de abajo; puedes afinarlos a mano.</p><label for="meses">Meses de gasto a cubrir <output id="o-meses"></output></label><input type="range" id="meses" min="1" max="18" step="1" value="6"><label for="ahorrado">Ya tienes apartado (pesos)</label><input type="number" id="ahorrado" min="0" step="1000" value="40000"><label for="aport">Apartas al mes (pesos)</label><input type="number" id="aport" min="0" step="500" value="5000">
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Meta vs lo que ya tienes <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Meta vs lo que ya tienes"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Meta = gasto mensual esencial × meses de cobertura. Meses para llegar = lo que falta ÷ lo que apartas al mes.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>No sabe de tus seguros, tu red familiar ni qué tan rápido conseguirías otro ingreso: eso mueve los meses razonables. Y el fondo va en algo líquido y seguro (cuenta a la vista, CETES a 28 días), no en acciones: su trabajo es estar, no crecer.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin datos externos: los meses por situación son una guía editable, no una norma oficial. Corte: no aplica.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcFondo(gastoMensual,meses,ahorrado,aportMensual){
+  var meta=gastoMensual*meses, faltante=Math.max(0,meta-ahorrado);
+  var mesesParaLlegar=faltante===0?0:(aportMensual>0?Math.ceil(faltante/aportMensual):Infinity);
+  return {meta:meta,faltante:faltante,progreso:meta>0?Math.min(100,ahorrado/meta*100):100,
+    mesesParaLlegar:mesesParaLlegar,mesesCubiertosHoy:gastoMensual>0?ahorrado/gastoMensual:0,
+    barras:[["Meta",meta,"#14532d"],["Ya tienes",ahorrado,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["gasto", "situacion", "meses", "ahorrado", "aport"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var gasto=+$("gasto").value||0,meses=+$("meses").value,ahorrado=+$("ahorrado").value||0,aport=+$("aport").value||0;
+  var r=calcFondo(gasto,meses,ahorrado,aport);
+  $("o-meses").textContent=meses+" meses";
+  $("bn0").textContent=fmt(r.meta);$("bn1").textContent=fmt(r.faltante);$("bn2").textContent=r.progreso.toFixed(0)+"%";
+  $("bn3").textContent=isFinite(r.mesesParaLlegar)?r.mesesParaLlegar:"—";
+  $("lectura").textContent="Hoy tu apartado cubre "+r.mesesCubiertosHoy.toFixed(1)+" meses de gasto esencial."+(r.faltante<=0?" Meta cumplida: lo siguiente es no tocarlo salvo emergencia real.":(isFinite(r.mesesParaLlegar)?" Apartando "+fmt(aport)+" al mes llegas en "+r.mesesParaLlegar+" meses.":" Sin aportación mensual no llegas: aparta algo, aunque sea poco."));
+  $("tabla").innerHTML="<caption>Metas según meses de cobertura</caption><thead><tr><th>Cobertura</th><th>Meta</th></tr></thead><tbody>"+[3,6,9,12].map(function(m){{return "<tr><td>"+m+" meses</td><td>"+fmt(gasto*m)+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+$("situacion").addEventListener("change",function(){$("meses").value=$("situacion").value;pintar();});
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto capital necesitas para retirarte? | Finance Analytics</title><meta name="description" content="Del gasto mensual que quieres en el retiro al capital que necesitas: regla de retiro editable, lo que ya tienes y la aportación mensual para llegar. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/capital-retiro.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="¿Cuánto capital necesitas para retirarte?">
+<meta property="og:description" content="Del gasto mensual que quieres en el retiro al capital que necesitas: regla de retiro editable, lo que ya tienes y la aportación mensual para llegar. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/capital-retiro.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Retiro</p>
+<h1>Primero el gasto. <em>Después el capital.</em></h1><p class="lede">Retirarte no es juntar “mucho dinero”: es juntar suficiente para pagar tu vida sin trabajar. La cuenta simple: si cada año retiras un porcentaje chico de tu capital (la regla de retiro), el capital que necesitas es tu gasto anual dividido entre ese porcentaje.</p>
+<p class="lede" style="margin-top:14px">Ejemplo: quieres gastar $40,000 al mes ya retirado, o sea $480,000 al año. Con una regla de retiro supuesta de 4% anual necesitas <strong>$12,000,000</strong> — 25 veces tu gasto anual. Si ya tienes $500,000 y te quedan 25 años con rendimiento supuesto de 6%, te faltan unos $14,571 al mes.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>capital necesario</dt></div><div><dd id="bn1">—</dd><dt>veces tu gasto anual</dt></div><div><dd id="bn2">—</dd><dt>tu ahorro proyectado</dt></div><div><dd id="bn3">—</dd><dt>aportación mensual para llegar</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">La palanca más fuerte no es el rendimiento: es el gasto. Bajar tu gasto mensual deseado $5,000 baja el capital necesario en más de un millón con la regla de 4%.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="gasto">Gasto mensual deseado en el retiro (pesos de hoy)</label><input type="number" id="gasto" min="0" step="1000" value="40000"><label for="regla">Regla de retiro anual supuesta <output id="o-regla"></output></label><input type="range" id="regla" min="2" max="7" step="0.25" value="4"><p class="help">Supuesto editable, no una ley: retirar 4% al año es la regla famosa de EE. UU.; con 3% eres más conservador y necesitas más capital.</p><label for="ahorrado">Ya tienes ahorrado para el retiro (pesos)</label><input type="number" id="ahorrado" min="0" step="10000" value="500000"><label for="anios">Años que te faltan para retirarte <output id="o-anios"></output></label><input type="range" id="anios" min="0" max="40" step="1" value="25"><label for="rend">Rendimiento anual supuesto mientras ahorras <output id="o-rend"></output></label><input type="range" id="rend" min="0" max="12" step="0.5" value="6"><p class="help">Supuesto editable. Aquí se trata como rendimiento real (ya descontada la inflación), por eso el gasto va en pesos de hoy.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Capital necesario vs tu ahorro proyectado <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Capital necesario vs tu ahorro proyectado"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Capital necesario = gasto anual ÷ regla de retiro. Con 4%: gasto anual ÷ 0.04 = 25 × tu gasto anual.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>La regla de retiro nació con datos de EE. UU. y no garantiza nada: ignora tu pensión/Afore, impuestos al retirar, gastos de salud y cuánto vivas. Úsala como brújula de orden de magnitud, no como fecha exacta. Para la parte mexicana (Afore, PPR, ISR) ve el <a href="retiro-mexico.html">simulador de retiro en México</a>.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin datos externos: la regla de retiro y el rendimiento son supuestos editables etiquetados como tales. Corte: no aplica (no hay tasas vigentes que afirmar).</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcCapital(gastoMensual,regla,ahorrado,anios,rendimiento){
+  var gastoAnual=gastoMensual*12, capital=regla>0?gastoAnual/(regla/100):0;
+  var i=Math.pow(1+rendimiento/100,1/12)-1, n=Math.round(anios*12);
+  var futuroAhorrado=ahorrado*Math.pow(1+i,n);
+  var faltante=Math.max(0,capital-futuroAhorrado);
+  var aportNecesaria=n===0?faltante:(i===0?faltante/n:faltante*i/(Math.pow(1+i,n)-1));
+  return {gastoAnual:gastoAnual,capital:capital,multiplo:regla>0?100/regla:0,futuroAhorrado:futuroAhorrado,
+    faltante:faltante,aportNecesaria:aportNecesaria,
+    escenarios:[3,4,5].map(function(r){return [r,gastoAnual/(r/100)]}),
+    barras:[["Capital necesario",capital,"#14532d"],["Tu ahorro proyectado",futuroAhorrado,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["gasto", "regla", "ahorrado", "anios", "rend"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var gasto=+$("gasto").value||0,regla=+$("regla").value,ahorrado=+$("ahorrado").value||0,anios=+$("anios").value,rend=+$("rend").value;
+  var r=calcCapital(gasto,regla,ahorrado,anios,rend);
+  $("o-regla").textContent=regla+"%";$("o-anios").textContent=anios+" años";$("o-rend").textContent=rend+"%";
+  $("bn0").textContent=fmt(r.capital);$("bn1").textContent=r.multiplo.toFixed(0)+"×";$("bn2").textContent=fmt(r.futuroAhorrado);$("bn3").textContent=fmt(r.aportNecesaria);
+  $("lectura").textContent=r.faltante<=0?"Con estos supuestos tu ahorro proyectado ya cubre el capital necesario.":"Te faltan "+fmt(r.faltante)+" en pesos de hoy; aportando "+fmt(r.aportNecesaria)+" al mes durante "+anios+" años llegas, si el rendimiento supuesto se cumple.";
+  $("tabla").innerHTML="<caption>Capital necesario según la regla de retiro que elijas</caption><thead><tr><th>Regla de retiro</th><th>Capital necesario</th></tr></thead><tbody>"+r.escenarios.map(function(e){{return "<tr><td>"+e[0]+"% al año ("+(100/e[0]).toFixed(0)+"× tu gasto)</td><td>"+fmt(e[1])+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

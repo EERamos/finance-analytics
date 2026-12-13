@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPR simple: cuánto juntas y cuánto te devuelve el ISR | Finance Analytics</title><meta name="description" content="Calculadora simple de PPR en español: aportación, años, rendimiento supuesto y deducción ISR estimada con el tope del artículo 151 (10% del ingreso, 5 UMA 2026). Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/ppr-simple.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="PPR simple: cuánto juntas y cuánto te devuelve el ISR">
+<meta property="og:description" content="Calculadora simple de PPR en español: aportación, años, rendimiento supuesto y deducción ISR estimada con el tope del artículo 151 (10% del ingreso, 5 UMA 2026). Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/ppr-simple.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Retiro en México</p>
+<h1>El PPR, <em>en una servilleta.</em></h1><p class="lede">Un plan personal de retiro (PPR) es una cuenta para tu yo de 65 años: aportas hoy, el dinero se invierte, y el gobierno te da un empujón — puedes deducir tus aportaciones en tu declaración anual, dentro de un tope. A cambio, el dinero se queda guardado hasta los 65.</p>
+<p class="lede" style="margin-top:14px">Ejemplo con los números de abajo: aportas $5,000 al mes durante 25 años con un rendimiento supuesto de 8% anual. Juntas unos <strong>$4,544,955</strong>, de los cuales $1,500,000 salieron de tu bolsa. Y cada año deduces $60,000, que a una tasa marginal supuesta de 30% te devuelve unos <strong>$18,000 de ISR al año</strong>.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>saldo al final (supuesto)</dt></div><div><dd id="bn1">—</dd><dt>lo que aportaste</dt></div><div><dd id="bn2">—</dd><dt>deducción anual</dt></div><div><dd id="bn3">—</dd><dt>devolución ISR estimada / año</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Mueve la aportación y los años. Fíjate en cuándo la deducción deja de crecer: ahí pegaste con el tope, y aportar más ya no devuelve más ISR por esta vía.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="aport">Aportación mensual (pesos)</label><input type="number" id="aport" min="0" step="500" value="5000"><label for="anios">Años aportando <output id="o-anios"></output></label><input type="range" id="anios" min="1" max="40" step="1" value="25"><label for="rend">Rendimiento anual supuesto <output id="o-rend"></output></label><input type="range" id="rend" min="0" max="14" step="0.5" value="8"><p class="help">Supuesto editable, no una promesa: tu PPR puede rendir más o menos, y cobra comisiones que aquí no se restan.</p><label for="ingreso">Ingreso anual acumulable (pesos)</label><input type="number" id="ingreso" min="0" step="10000" value="720000"><p class="help">Sirve para el tope: deduces el menor entre 10% de tu ingreso y 5 UMA.</p><label for="marginal">Tu tasa marginal de ISR supuesta <output id="o-marginal"></output></label><input type="range" id="marginal" min="0" max="35" step="1" value="30"><p class="help">Supuesto editable: es el ISR que pagas por tu último peso de ingreso. Tu devolución real depende de tu tarifa y tus demás deducciones.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>De dónde sale el saldo final <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="De dónde sale el saldo final"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Deducible = mínimo(aportación anual, 10% de tu ingreso, 5 UMA) · Devolución ≈ deducible × tu tasa marginal · Saldo = aportación mensual compuesta al rendimiento supuesto.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>No modela comisiones del PPR, ni el impuesto al retirar, ni retiros anticipados (que pierden el beneficio y pueden traer recargos), ni la vía del artículo 185. Para eso está el <a href="retiro-mexico.html">simulador completo de retiro en México</a>, que compara Afore voluntaria, PPR y cuenta libre.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Reglas citadas ya en este sitio: SAT, deducciones personales — aportaciones complementarias y voluntarias para el retiro (art. 151 fr. V LISR: permanencia a los 65, menor entre 10% del ingreso y 5 UMA, CFDI D06), <a href="https://www.sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html">sat.gob.mx</a>; INEGI, UMA 2026: $42,794.64 anual (5 UMA = $213,973.20), <a href="https://www.inegi.org.mx/temas/uma/">inegi.org.mx/temas/uma</a>; CONSAR, rendimientos Siefore, <a href="https://www.gob.mx/consar/articulos/rendimientos-siefore-basica-y-adicional">gob.mx/consar</a>. Corte de reglas: 2026. Rendimiento y tasa marginal son supuestos tuyos, etiquetados como tales.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcPPR(aportMensual,anios,rendimiento,ingresoAnual,tasaMarginal){
+  var aportAnual=aportMensual*12, tope=Math.min(0.10*ingresoAnual,213973.20);
+  var deducible=Math.min(aportAnual,tope);
+  var devolucionAnual=deducible*tasaMarginal/100;
+  var i=Math.pow(1+rendimiento/100,1/12)-1, saldo=0, n=Math.round(anios*12);
+  for(var m=0;m<n;m++) saldo=saldo*(1+i)+aportMensual;
+  var aportado=aportMensual*n;
+  return {aportAnual:aportAnual,tope:tope,deducible:deducible,noDeducible:Math.max(0,aportAnual-deducible),
+    devolucionAnual:devolucionAnual,devolucionTotal:devolucionAnual*anios,saldo:saldo,aportado:aportado,
+    ganancia:saldo-aportado,barras:[["Lo que aportas",aportado,"#3d4238"],["Ganancia supuesta",Math.max(0,saldo-aportado),"#14532d"],["Devoluciones ISR (suma nominal)",devolucionAnual*anios,"#b45f2f"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["aport", "anios", "rend", "ingreso", "marginal"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var aport=+$("aport").value||0,anios=+$("anios").value,rend=+$("rend").value,ingreso=+$("ingreso").value||0,marg=+$("marginal").value;
+  var r=calcPPR(aport,anios,rend,ingreso,marg);
+  $("o-anios").textContent=anios+" años";$("o-rend").textContent=rend+"%";$("o-marginal").textContent=marg+"%";
+  $("bn0").textContent=fmt(r.saldo);$("bn1").textContent=fmt(r.aportado);$("bn2").textContent=fmt(r.deducible);$("bn3").textContent=fmt(r.devolucionAnual);
+  $("lectura").textContent="Tu tope de deducción es "+fmt(r.tope)+" al año (el menor entre 10% de tu ingreso y 5 UMA 2026 = $213,973)."+(r.noDeducible>0?" Aportas "+fmt(r.noDeducible)+" al año por encima del tope: esa parte no devuelve ISR por el artículo 151.":" Toda tu aportación cabe en el tope.")+" En "+anios+" años las devoluciones suman "+fmt(r.devolucionTotal)+" nominales, si tu ingreso y tasa se mantienen.";
+  $("tabla").innerHTML="<caption>Resumen del ejemplo (rendimiento supuesto, sin comisiones)</caption><thead><tr><th>Concepto</th><th>Monto</th></tr></thead><tbody>"+[["Aportación anual",r.aportAnual],["Tope deducible (10% ingreso o 5 UMA)",r.tope],["Deducible al año",r.deducible],["Devolución ISR estimada al año",r.devolucionAnual],["Saldo al final",r.saldo]].map(function(f){{return "<tr><td>"+f[0]+"</td><td>"+fmt(f[1])+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>

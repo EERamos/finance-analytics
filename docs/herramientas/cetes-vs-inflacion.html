@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CETES vs inflación: ¿tu dinero crece o solo se mueve? | Finance Analytics</title><meta name="description" content="CETES contra inflación con tasas editables etiquetadas como supuesto: valor nominal, valor real en pesos de hoy y el costo de guardar efectivo. Educación, no asesoría.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/cetes-vs-inflacion.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:title" content="CETES vs inflación: ¿tu dinero crece o solo se mueve?">
+<meta property="og:description" content="CETES contra inflación con tasas editables etiquetadas como supuesto: valor nominal, valor real en pesos de hoy y el costo de guardar efectivo. Educación, no asesoría."><meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/cetes-vs-inflacion.html">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"><style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number],.calc-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style></head><body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Herramientas</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a><a href="hipoteca.html">Hipoteca</a></nav></header>
+<main id="contenido"><section class="hero"><p class="folio">Herramientas · Ahorro en México</p>
+<h1>Ganar intereses no basta. <em>Hay que ganarle a la inflación.</em></h1><p class="lede">Si tus CETES pagan 9% y los precios suben 4%, no ganaste 9%: tu dinero compra 5% más, más o menos. Ese “más o menos” es el rendimiento real, y es el único que importa para saber si avanzas o solo corres para quedarte en el mismo lugar.</p>
+<p class="lede" style="margin-top:14px">Ejemplo con supuestos editables: $100,000 a una tasa supuesta de 9% anual con inflación supuesta de 4% durante 5 años. Terminas con $153,862 nominales, que en pesos de hoy valen <strong>$126,464</strong>. Bajo el colchón, esos mismos $100,000 valdrían $82,193 en pesos de hoy.</p>
+<dl class="big-numbers" aria-live="polite"><div><dd id="bn0">—</dd><dt>valor nominal al final</dt></div><div><dd id="bn1">—</dd><dt>en pesos de hoy (real)</dt></div><div><dd id="bn2">—</dd><dt>rendimiento real anual</dt></div><div><dd id="bn3">—</dd><dt>bajo el colchón, en pesos de hoy</dt></div></dl></section>
+<section class="section" id="calculadora"><h2><span class="h2-num">I.</span> La calculadora</h2>
+<p class="section-intro">Ojo: las tasas de abajo son supuestos para jugar, no la tasa vigente de CETES ni la inflación actual. Pon las cifras que quieras probar — por ejemplo las de tu último estado de cuenta — y mira el rendimiento real.</p><div class="calc-grid">
+<form class="calc-controls" id="controles" aria-label="Supuestos de la calculadora"><label for="monto">Monto inicial (pesos)</label><input type="number" id="monto" min="0" step="5000" value="100000"><label for="tasa">Tasa CETES anual supuesta <output id="o-tasa"></output></label><input type="range" id="tasa" min="0" max="20" step="0.25" value="9"><p class="help">Supuesto editable, NO la tasa vigente. Consulta la tasa real en cetesdirecto.com antes de decidir.</p><label for="inflacion">Inflación anual supuesta <output id="o-inflacion"></output></label><input type="range" id="inflacion" min="0" max="15" step="0.25" value="4"><p class="help">Supuesto editable, no la inflación observada.</p><label for="anios">Años <output id="o-anios"></output></label><input type="range" id="anios" min="1" max="30" step="1" value="5"><label for="impuesto">Impuesto supuesto sobre el interés <output id="o-impuesto"></output></label><input type="range" id="impuesto" min="0" max="40" step="1" value="0"><p class="help">Simplificación editable: la retención real depende de la tasa vigente que fije la ley; déjalo en 0 para ver el efecto puro o pon tu supuesto.</p>
+<button type="button" class="share-btn" id="compartir">Copiar enlace con estos números</button>
+<p class="help" id="compartir-msg" aria-live="polite"></p></form>
+<div><figure class="chart-block"><figcaption>Nominal vs real: la inflación se queda una parte <span class="fig-note">(supuestos editables; el enlace guarda tus números)</span></figcaption>
+<div class="chart-wrap short"><canvas id="grafica" role="img" aria-label="Nominal vs real: la inflación se queda una parte"></canvas></div></figure>
+<p class="readout-line" id="lectura" aria-live="polite"></p>
+<div class="table-scroll"><table id="tabla"></table></div></div></div></section>
+<section class="section" id="formula"><h2><span class="h2-num">II.</span> La fórmula, en simple</h2>
+<p class="mono" style="font-size:16px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Rendimiento real = (1 + tasa neta) ÷ (1 + inflación) − 1. Valor real = valor nominal ÷ (1 + inflación)<sup>años</sup>.</p>
+<div class="cols two"><div><h3>Lo que este modelo no sabe</h3><p>Supone tasas constantes, lo cual nunca pasa: CETES se reinvierte a la tasa de cada subasta y la inflación se mueve. Tampoco incluye el ISR exacto ni comisiones de tu plataforma. Es una foto de “qué pasaría si”, no un pronóstico.</p></div>
+<div><h3>Supuestos y fuentes</h3><p>Sin tasas vigentes afirmadas: tasa CETES, inflación e impuesto son supuestos editables etiquetados como tales. Para cifras reales consulta <a href="https://www.cetesdirecto.com">cetesdirecto.com</a> (tasas de subasta) y el INEGI (inflación). Corte: no aplica, porque no se afirma ninguna tasa actual.</p></div></div>
+<p class="disclaimer"><strong>Esto es educación, no asesoría</strong> financiera, fiscal ni de seguros. Los resultados son aritmética sobre tus supuestos, no promesas. Verifica tu caso concreto antes de decidir.</p>
+</section></main>
+<footer><p class="foot-name">Finance Analytics</p><nav><a href="../index.html">Inicio</a><a href="index.html">Herramientas</a><a href="retiro-mexico.html">Retiro en México</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+<script>
+/*CALC-BEGIN*/
+
+function calcCetes(monto,tasaCetes,inflacion,anios,impuestoPct){
+  var tasaNeta=tasaCetes*(1-impuestoPct/100);
+  var nominal=monto*Math.pow(1+tasaNeta/100,anios);
+  var real=nominal/Math.pow(1+inflacion/100,anios);
+  var colchonReal=monto/Math.pow(1+inflacion/100,anios);
+  var rendimientoReal=(1+tasaNeta/100)/(1+inflacion/100)-1;
+  return {tasaNeta:tasaNeta,nominal:nominal,real:real,colchonReal:colchonReal,
+    rendimientoRealPct:rendimientoReal*100,gananciaReal:real-monto,
+    barras:[["Valor nominal al final",nominal,"#3d4238"],["En pesos de hoy (real)",real,"#14532d"],["Bajo el colchón, en pesos de hoy",colchonReal,"#8c2f1b"]]};
+}
+/*CALC-END*/
+(function(){"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.round(Math.abs(n)).toLocaleString("es-MX")};
+var ids=["monto", "tasa", "inflacion", "anios", "impuesto"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){if(q.has(id))$(id).value=q.get(id);});
+function dibujar(barras){
+  var cv=$("grafica"),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;var x=cv.getContext("2d");x.scale(dpr,dpr);
+  var max=Math.max.apply(null,barras.map(function(b){return Math.abs(b[1])}).concat([1]));
+  var bh=Math.min(38,(H-30)/barras.length-14),y=14;
+  x.font="12.5px IBM Plex Mono";
+  barras.forEach(function(b){var w=Math.max(2,Math.abs(b[1])/max*(W-230));
+    x.fillStyle=b[2];x.fillRect(0,y,w,bh);
+    x.fillStyle="#191d17";x.fillText(b[0]+" · "+fmt(b[1]),w+10,y+bh/2+4);y+=bh+16;});
+}
+function pintar(){
+
+  var monto=+$("monto").value||0,tasa=+$("tasa").value,inf=+$("inflacion").value,anios=+$("anios").value,imp=+$("impuesto").value;
+  var r=calcCetes(monto,tasa,inf,anios,imp);
+  $("o-tasa").textContent=tasa+"% (supuesto)";$("o-inflacion").textContent=inf+"% (supuesto)";$("o-anios").textContent=anios+" años";$("o-impuesto").textContent=imp+"%";
+  $("bn0").textContent=fmt(r.nominal);$("bn1").textContent=fmt(r.real);
+  $("bn2").textContent=r.rendimientoRealPct.toFixed(2)+"%";$("bn2").className=r.rendimientoRealPct>=0?"pos":"neg";
+  $("bn3").textContent=fmt(r.colchonReal);
+  $("lectura").textContent="Rendimiento real: "+r.rendimientoRealPct.toFixed(2)+"% al año. En "+anios+" años tu dinero "+(r.gananciaReal>=0?"gana "+fmt(r.gananciaReal):"pierde "+fmt(-r.gananciaReal))+" de poder de compra, mientras el efectivo bajo el colchón pierde "+fmt(monto-r.colchonReal)+".";
+  $("tabla").innerHTML="<caption>El mismo dinero, tres lecturas</caption><thead><tr><th>Lectura</th><th>Monto</th></tr></thead><tbody>"+[["Valor nominal al final",r.nominal],["En pesos de hoy (real)",r.real],["Efectivo bajo el colchón, en pesos de hoy",r.colchonReal]].map(function(f){{return "<tr><td>"+f[0]+"</td><td>"+fmt(f[1])+"</td></tr>"}}).join("")+"</tbody>";
+ 
+  dibujar(r.barras);
+  var p=new URLSearchParams();ids.forEach(function(id){p.set(id,$(id).value)});
+  history.replaceState(null,"","?"+p.toString());
+}
+
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar);});
+window.addEventListener("resize",pintar);
+$("compartir").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(location.href).then(function(){$("compartir-msg").textContent="Enlace copiado: quien lo abra verá estos mismos números.";},
+      function(){$("compartir-msg").textContent=location.href;});
+  }else{$("compartir-msg").textContent=location.href;}
+});
+pintar();
+})();
+</script></body></html>
