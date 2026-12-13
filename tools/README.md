@@ -5,3 +5,4 @@
 Análisis, no recomendación de inversión.
 - Alerta SOXL: `.venv/bin/python tools/soxl_alert.py [--siempre]` corre el checker, compara estado anterior y emite mensaje listo para WhatsApp. Sin cron hasta aprobación de Eduardo. Horario propuesto: viernes 15:30 America/Mexico_City (tras cierre semanal EE.UU.).
 - Tablero/earnings/correlaciones: `.venv/bin/python tools/build_herramientas.py` → docs/herramientas/tablero.html, earnings-semis.html, correlaciones.html.
+- Termómetro de riesgo: `.venv/bin/python tools/build_termometro.py` → docs/herramientas/termometro-riesgo.html (+ data.js, outputs/termometro_riesgo.json). Promedio de percentiles VIX/spread HY (FRED BAMLH0A0HYM2)/USD-MXN/caída SPY; correr tras el cierre, sin cron.

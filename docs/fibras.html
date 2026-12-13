@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBRAs contra el IPC · Finance Analytics</title>
+<meta name="description" content="Fibra Prologis, Uno, Monterrey y Danhos contra NAFTRAC desde 2014: retorno total, volatilidad, drawdown y correlación con datos reales.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="index.html">Inicio</a> <a href="index.html#backtest">Backtest SOXL</a>
+<a href="index.html#drawdowns">Drawdowns</a> <a href="fibras.html" aria-current="page">FIBRAs</a> <a href="fibras-valor-justo.html">FIBRAs: valor justo</a></nav></header>
+
+<main id="contenido">
+<p class="hero-kicker">México · bienes raíces cotizados</p>
+<h1>FIBRAs contra el IPC: la canasta ganó, el nombre importa</h1>
+<p class="lede">Desde diciembre de 2014, una canasta en partes iguales de cuatro FIBRAs multiplicó el dinero por <strong>3.90×</strong> contra <strong>2.07×</strong> del NAFTRAC, con volatilidad parecida. Pero el promedio esconde al protagonista: Fibra Prologis hizo 7.23× y Danhos apenas 1.92×. Comprar "FIBRAs" no es una decisión, es cuatro decisiones distintas.</p>
+
+<div class="big-numbers">
+<div><strong>3.90×</strong><span>canasta 4 FIBRAs, CAGR 12.0%</span></div>
+<div><strong>2.07×</strong><span>NAFTRAC, CAGR 6.3%</span></div>
+<div><strong>7.23×</strong><span>Fibra Prologis, CAGR 17.9%</span></div>
+<div><strong>0.48</strong><span>correlación canasta vs IPC</span></div>
+</div>
+
+<h2>El camino, rebased a 100</h2>
+<canvas id="chart" width="960" height="460" style="width:100%;height:auto" role="img" aria-label="Gráfica de crecimiento de 100 pesos en FIBRAs y NAFTRAC"></canvas>
+<p class="fig-note">Precios ajustados por distribuciones (retorno total), mensuales, escala lineal. Fuente: Yahoo Finance vía yfinance, corte 2026-12-11.</p>
+
+<h2>La tabla completa</h2>
+<div id="tabla"></div>
+<p>El golpe de marzo de 2020 aparece en todas: drawdowns de −27% a −51%. Fibra Uno cayó la mitad. Quien compró FIBRAs por "renta tranquila" descubrió que cotizan como acciones, porque son acciones.</p>
+<p>La correlación con el IPC es baja (0.12 a 0.44 por nombre, 0.48 la canasta). Esa es la parte útil para un portafolio mexicano: se mueven con las tasas y el nearshoring industrial, no al ritmo del índice. Diversifican de verdad, al menos en esta ventana.</p>
+
+<details><summary>Metodología y límites</summary>
+<p>Ventana común 2014-12-15 a 2026-12-11, desde que cotizan las cinco series (3,014 sesiones). Precios ajustados por distribuciones y splits de Yahoo Finance; una sola fuente gratuita, sin cruce contra BMV. La canasta es el promedio diario de las cuatro FIBRAs con rebalanceo diario, sin costes ni impuestos: un inversionista real rebalancea menos y paga spread. Sharpe con tasa libre de riesgo en cero, solo para comparar entre series. La volatilidad diaria incluye saltos por baja liquidez en algunos nombres. Retorno pasado no garantiza retorno futuro. Código en <span class="mono">mexico-fibras/build_fibras.py</span>.</p>
+</details>
+<p class="disclaimer">Análisis y educación, no asesoramiento de inversión. Eduardo Ramos, CFA. Datos: Yahoo Finance, corte 2026-12-11.</p>
+</main>
+<script src="fibras-data.js"></script>
+<script>
+const D=window.FIBRAS_DATA;
+const names={...D.labels,EW_FIBRAS:'Canasta 4 FIBRAs (EW)'};
+const order=['EW_FIBRAS','FIBRAPL14.MX','FUNO11.MX','FMTY14.MX','DANHOS13.MX','NAFTRACISHRS.MX'];
+document.getElementById('tabla').innerHTML='<table><thead><tr><th>Serie</th><th>Múltiplo</th><th>CAGR</th><th>Volatilidad</th><th>Peor caída</th><th>Sharpe (rf=0)</th><th>Corr. vs IPC</th></tr></thead><tbody>'+
+ order.map(k=>{const s=D.stats[k];const c=k==='EW_FIBRAS'?D.corr_ew_naf:(D.corr_with_naf[k]??'—');
+ return `<tr><td>${names[k]}</td><td>${s.multiple}×</td><td>${s.cagr_pct}%</td><td>${s.vol_pct}%</td><td>${s.max_dd_pct}%</td><td>${s.sharpe0}</td><td>${c}</td></tr>`}).join('')+'</tbody></table>';
+const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height,p=56;
+const all=order.flatMap(k=>D.series[k]),ymax=Math.max(...all)*1.05;
+const X=i=>p+i/(D.dates.length-1)*(W-2*p),Y=v=>H-p-v/ymax*(H-2*p);
+x.strokeStyle='#8a7f63';x.fillStyle='#3a3428';x.font='15px IBM Plex Mono';
+x.beginPath();x.moveTo(p,p/2);x.lineTo(p,H-p);x.lineTo(W-p,H-p);x.stroke();
+[100,300,500,700].filter(v=>v<ymax).forEach(v=>{x.fillText(v,14,Y(v)+5);x.beginPath();x.moveTo(p,Y(v));x.lineTo(W-p,Y(v));x.strokeStyle='#ddd3ba';x.stroke();});
+const colors={EW_FIBRAS:'#b3402a','FIBRAPL14.MX':'#14635d','FUNO11.MX':'#c98a2b','FMTY14.MX':'#5b6abf','DANHOS13.MX':'#8a5ba6','NAFTRACISHRS.MX':'#3a3428'};
+order.forEach(k=>{x.beginPath();D.series[k].forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+ x.strokeStyle=colors[k];x.lineWidth=k==='EW_FIBRAS'||k==='NAFTRACISHRS.MX'?3:1.5;x.stroke();
+ x.fillStyle=colors[k];x.fillText(names[k].split(' (')[0],W-p-190,Y(D.series[k].at(-1))+5);});
+x.fillStyle='#3a3428';x.fillText(D.dates[0].slice(0,4),p,H-p+24);x.fillText(D.dates.at(-1).slice(0,4),W-p-40,H-p+24);
+</script>
+</body></html>

@@ -1,0 +1,4064 @@
+{
+ "corte": "2026-12-11",
+ "generado_utc": "2026-12-13T20:25:15+00:00",
+ "indice": 83.3,
+ "zona": "miedo",
+ "formula": "promedio simple de 4 percentiles (0-100); VIX, USD/MXN y caída SPY vs. últimos 10 años; spread high yield vs. historia FRED disponible (~3 años)",
+ "zonas": {
+  "calma": "0-33",
+  "tensión": "34-66",
+  "miedo": "67-100"
+ },
+ "componentes": {
+  "vix": {
+   "valor": 23.25,
+   "percentil": 80.8,
+   "n_obs": 2514,
+   "ventana_inicio": "2016-12-12",
+   "fecha_dato": "2026-12-11"
+  },
+  "spread": {
+   "valor": 3.76,
+   "percentil": 97.6,
+   "n_obs": 753,
+   "ventana_inicio": "2023-12-12",
+   "fecha_dato": "2026-12-10"
+  },
+  "mxn": {
+   "valor": 19.9995,
+   "percentil": 71.2,
+   "n_obs": 2514,
+   "ventana_inicio": "2016-12-12",
+   "fecha_dato": "2026-12-11"
+  },
+  "caida": {
+   "valor": 9.4726,
+   "percentil": 83.5,
+   "n_obs": 2514,
+   "ventana_inicio": "2016-12-12",
+   "fecha_dato": "2026-12-11"
+  }
+ },
+ "fuentes": {
+  "vix_spy_mxn": "Yahoo Finance vía yfinance (^VIX, SPY ajustado, MXN=X)",
+  "spread": "FRED BAMLH0A0HYM2 (ICE BofA US High Yield Index OAS)"
+ },
+ "historia": [
+  {
+   "fecha": "2024-12-11",
+   "indice": 31.6,
+   "vix": 27.8,
+   "spread": 3.6,
+   "mxn": 78.4,
+   "caida": 16.5
+  },
+  {
+   "fecha": "2024-12-12",
+   "indice": 36.4,
+   "vix": 31.2,
+   "spread": 5.1,
+   "mxn": 77.1,
+   "caida": 32.3
+  },
+  {
+   "fecha": "2024-12-13",
+   "indice": 37.5,
+   "vix": 30.1,
+   "spread": 7.9,
+   "mxn": 79.2,
+   "caida": 32.9
+  },
+  {
+   "fecha": "2024-12-16",
+   "indice": 36.0,
+   "vix": 37.7,
+   "spread": 9.0,
+   "mxn": 76.9,
+   "caida": 20.4
+  },
+  {
+   "fecha": "2024-12-17",
+   "indice": 42.0,
+   "vix": 46.3,
+   "spread": 11.3,
+   "mxn": 77.7,
+   "caida": 32.6
+  },
+  {
+   "fecha": "2024-12-18",
+   "indice": 60.7,
+   "vix": 91.0,
+   "spread": 10.9,
+   "mxn": 78.8,
+   "caida": 62.2
+  },
+  {
+   "fecha": "2024-12-19",
+   "indice": 61.7,
+   "vix": 83.7,
+   "spread": 17.1,
+   "mxn": 83.5,
+   "caida": 62.4
+  },
+  {
+   "fecha": "2024-12-20",
+   "indice": 53.3,
+   "vix": 61.3,
+   "spread": 13.9,
+   "mxn": 82.4,
+   "caida": 55.5
+  },
+  {
+   "fecha": "2024-12-23",
+   "indice": 47.9,
+   "vix": 52.6,
+   "spread": 13.5,
+   "mxn": 75.4,
+   "caida": 50.1
+  },
+  {
+   "fecha": "2024-12-24",
+   "indice": 40.7,
+   "vix": 34.4,
+   "spread": 14.6,
+   "mxn": 78.6,
+   "caida": 35.2
+  },
+  {
+   "fecha": "2024-12-26",
+   "indice": 41.5,
+   "vix": 38.0,
+   "spread": 14.9,
+   "mxn": 78.1,
+   "caida": 35.0
+  },
+  {
+   "fecha": "2024-12-27",
+   "indice": 47.3,
+   "vix": 47.0,
+   "spread": 12.9,
+   "mxn": 79.4,
+   "caida": 49.8
+  },
+  {
+   "fecha": "2024-12-30",
+   "indice": 54.5,
+   "vix": 56.7,
+   "spread": 20.5,
+   "mxn": 81.7,
+   "caida": 58.9
+  },
+  {
+   "fecha": "2024-12-31",
+   "indice": 56.3,
+   "vix": 56.6,
+   "spread": 19.2,
+   "mxn": 88.8,
+   "caida": 60.7
+  },
+  {
+   "fecha": "2025-01-02",
+   "indice": 57.3,
+   "vix": 59.4,
+   "spread": 16.9,
+   "mxn": 91.1,
+   "caida": 61.9
+  },
+  {
+   "fecha": "2025-01-03",
+   "indice": 50.6,
+   "vix": 48.6,
+   "spread": 12.0,
+   "mxn": 87.8,
+   "caida": 54.1
+  },
+  {
+   "fecha": "2025-01-06",
+   "indice": 49.2,
+   "vix": 47.8,
+   "spread": 11.6,
+   "mxn": 88.6,
+   "caida": 48.8
+  },
+  {
+   "fecha": "2025-01-07",
+   "indice": 52.7,
+   "vix": 58.7,
+   "spread": 11.9,
+   "mxn": 81.7,
+   "caida": 58.4
+  },
+  {
+   "fecha": "2025-01-08",
+   "indice": 52.9,
+   "vix": 58.3,
+   "spread": 14.1,
+   "mxn": 82.0,
+   "caida": 57.4
+  },
+  {
+   "fecha": "2025-01-10",
+   "indice": 58.1,
+   "vix": 67.7,
+   "spread": 12.9,
+   "mxn": 86.0,
+   "caida": 65.8
+  },
+  {
+   "fecha": "2025-01-13",
+   "indice": 59.0,
+   "vix": 65.9,
+   "spread": 15.4,
+   "mxn": 89.7,
+   "caida": 64.9
+  },
+  {
+   "fecha": "2025-01-14",
+   "indice": 57.0,
+   "vix": 63.3,
+   "spread": 12.5,
+   "mxn": 88.3,
+   "caida": 64.1
+  },
+  {
+   "fecha": "2025-01-15",
+   "indice": 49.3,
+   "vix": 48.6,
+   "spread": 9.9,
+   "mxn": 85.8,
+   "caida": 52.8
+  },
+  {
+   "fecha": "2025-01-16",
+   "indice": 50.7,
+   "vix": 52.0,
+   "spread": 10.9,
+   "mxn": 85.0,
+   "caida": 54.7
+  },
+  {
+   "fecha": "2025-01-17",
+   "indice": 46.6,
+   "vix": 47.4,
+   "spread": 3.6,
+   "mxn": 91.1,
+   "caida": 44.4
+  },
+  {
+   "fecha": "2025-01-21",
+   "indice": 39.3,
+   "vix": 40.6,
+   "spread": 1.8,
+   "mxn": 85.6,
+   "caida": 29.1
+  },
+  {
+   "fecha": "2025-01-22",
+   "indice": 36.2,
+   "vix": 41.0,
+   "spread": 0.4,
+   "mxn": 89.3,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-01-23",
+   "indice": 35.6,
+   "vix": 40.4,
+   "spread": 2.5,
+   "mxn": 85.3,
+   "caida": 14.3
+  },
+  {
+   "fecha": "2025-01-24",
+   "indice": 37.0,
+   "vix": 39.3,
+   "spread": 1.1,
+   "mxn": 83.1,
+   "caida": 24.6
+  },
+  {
+   "fecha": "2025-01-27",
+   "indice": 49.8,
+   "vix": 59.4,
+   "spread": 6.8,
+   "mxn": 84.4,
+   "caida": 48.7
+  },
+  {
+   "fecha": "2025-01-28",
+   "indice": 46.5,
+   "vix": 51.1,
+   "spread": 7.1,
+   "mxn": 90.0,
+   "caida": 37.9
+  },
+  {
+   "fecha": "2025-01-29",
+   "indice": 47.9,
+   "vix": 51.8,
+   "spread": 9.9,
+   "mxn": 86.5,
+   "caida": 43.6
+  },
+  {
+   "fecha": "2025-01-30",
+   "indice": 44.1,
+   "vix": 46.2,
+   "spread": 8.8,
+   "mxn": 85.6,
+   "caida": 35.9
+  },
+  {
+   "fecha": "2025-01-31",
+   "indice": 48.7,
+   "vix": 51.2,
+   "spread": 10.5,
+   "mxn": 89.4,
+   "caida": 43.6
+  },
+  {
+   "fecha": "2025-02-03",
+   "indice": 55.4,
+   "vix": 63.0,
+   "spread": 14.3,
+   "mxn": 92.8,
+   "caida": 51.5
+  },
+  {
+   "fecha": "2025-02-04",
+   "indice": 48.7,
+   "vix": 56.0,
+   "spread": 11.8,
+   "mxn": 83.2,
+   "caida": 43.8
+  },
+  {
+   "fecha": "2025-02-05",
+   "indice": 45.5,
+   "vix": 45.6,
+   "spread": 11.8,
+   "mxn": 85.9,
+   "caida": 38.7
+  },
+  {
+   "fecha": "2025-02-06",
+   "indice": 42.6,
+   "vix": 44.0,
+   "spread": 7.3,
+   "mxn": 87.2,
+   "caida": 32.0
+  },
+  {
+   "fecha": "2025-02-07",
+   "indice": 48.0,
+   "vix": 51.9,
+   "spread": 9.3,
+   "mxn": 84.3,
+   "caida": 46.4
+  },
+  {
+   "fecha": "2025-02-10",
+   "indice": 44.5,
+   "vix": 46.0,
+   "spread": 7.6,
+   "mxn": 87.7,
+   "caida": 36.7
+  },
+  {
+   "fecha": "2025-02-11",
+   "indice": 44.8,
+   "vix": 48.0,
+   "spread": 7.9,
+   "mxn": 88.4,
+   "caida": 35.0
+  },
+  {
+   "fecha": "2025-02-12",
+   "indice": 44.8,
+   "vix": 46.6,
+   "spread": 5.1,
+   "mxn": 86.5,
+   "caida": 41.1
+  },
+  {
+   "fecha": "2025-02-13",
+   "indice": 36.8,
+   "vix": 41.0,
+   "spread": 5.4,
+   "mxn": 86.3,
+   "caida": 14.3
+  },
+  {
+   "fecha": "2025-02-14",
+   "indice": 34.9,
+   "vix": 38.5,
+   "spread": 3.1,
+   "mxn": 83.7,
+   "caida": 14.4
+  },
+  {
+   "fecha": "2025-02-18",
+   "indice": 34.9,
+   "vix": 42.7,
+   "spread": 3.4,
+   "mxn": 79.3,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-02-19",
+   "indice": 37.1,
+   "vix": 42.2,
+   "spread": 13.1,
+   "mxn": 78.8,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-02-20",
+   "indice": 41.8,
+   "vix": 45.1,
+   "spread": 9.4,
+   "mxn": 84.3,
+   "caida": 28.4
+  },
+  {
+   "fecha": "2025-02-21",
+   "indice": 53.3,
+   "vix": 61.2,
+   "spread": 19.1,
+   "mxn": 79.9,
+   "caida": 53.0
+  },
+  {
+   "fecha": "2025-02-24",
+   "indice": 56.0,
+   "vix": 65.1,
+   "spread": 19.3,
+   "mxn": 82.7,
+   "caida": 57.0
+  },
+  {
+   "fecha": "2025-02-25",
+   "indice": 58.6,
+   "vix": 67.5,
+   "spread": 22.6,
+   "mxn": 84.7,
+   "caida": 59.7
+  },
+  {
+   "fecha": "2025-02-26",
+   "indice": 57.6,
+   "vix": 65.6,
+   "spread": 21.2,
+   "mxn": 84.4,
+   "caida": 59.4
+  },
+  {
+   "fecha": "2025-02-27",
+   "indice": 61.6,
+   "vix": 74.1,
+   "spread": 21.5,
+   "mxn": 83.0,
+   "caida": 67.9
+  },
+  {
+   "fecha": "2025-02-28",
+   "indice": 59.7,
+   "vix": 68.4,
+   "spread": 26.0,
+   "mxn": 84.4,
+   "caida": 59.8
+  },
+  {
+   "fecha": "2025-03-03",
+   "indice": 66.6,
+   "vix": 80.4,
+   "spread": 31.1,
+   "mxn": 85.8,
+   "caida": 69.0
+  },
+  {
+   "fecha": "2025-03-04",
+   "indice": 69.7,
+   "vix": 82.5,
+   "spread": 33.3,
+   "mxn": 89.9,
+   "caida": 72.9
+  },
+  {
+   "fecha": "2025-03-05",
+   "indice": 65.0,
+   "vix": 77.3,
+   "spread": 27.4,
+   "mxn": 86.0,
+   "caida": 69.3
+  },
+  {
+   "fecha": "2025-03-06",
+   "indice": 69.4,
+   "vix": 85.6,
+   "spread": 33.8,
+   "mxn": 83.0,
+   "caida": 75.3
+  },
+  {
+   "fecha": "2025-03-07",
+   "indice": 66.8,
+   "vix": 82.3,
+   "spread": 32.4,
+   "mxn": 79.1,
+   "caida": 73.4
+  },
+  {
+   "fecha": "2025-03-10",
+   "indice": 76.5,
+   "vix": 91.5,
+   "spread": 54.8,
+   "mxn": 78.6,
+   "caida": 81.3
+  },
+  {
+   "fecha": "2025-03-11",
+   "indice": 80.1,
+   "vix": 89.7,
+   "spread": 66.6,
+   "mxn": 81.2,
+   "caida": 83.0
+  },
+  {
+   "fecha": "2025-03-12",
+   "indice": 76.9,
+   "vix": 84.0,
+   "spread": 62.8,
+   "mxn": 78.7,
+   "caida": 82.1
+  },
+  {
+   "fecha": "2025-03-13",
+   "indice": 83.0,
+   "vix": 85.0,
+   "spread": 85.6,
+   "mxn": 76.7,
+   "caida": 84.5
+  },
+  {
+   "fecha": "2025-03-14",
+   "indice": 75.4,
+   "vix": 76.6,
+   "spread": 71.0,
+   "mxn": 73.8,
+   "caida": 80.1
+  },
+  {
+   "fecha": "2025-03-17",
+   "indice": 68.6,
+   "vix": 71.2,
+   "spread": 56.8,
+   "mxn": 68.3,
+   "caida": 78.1
+  },
+  {
+   "fecha": "2025-03-18",
+   "indice": 73.9,
+   "vix": 76.3,
+   "spread": 68.4,
+   "mxn": 69.9,
+   "caida": 81.0
+  },
+  {
+   "fecha": "2025-03-19",
+   "indice": 68.5,
+   "vix": 68.9,
+   "spread": 59.6,
+   "mxn": 67.6,
+   "caida": 78.1
+  },
+  {
+   "fecha": "2025-03-20",
+   "indice": 68.4,
+   "vix": 68.4,
+   "spread": 54.7,
+   "mxn": 71.8,
+   "caida": 78.8
+  },
+  {
+   "fecha": "2025-03-21",
+   "indice": 71.3,
+   "vix": 65.9,
+   "spread": 65.5,
+   "mxn": 75.2,
+   "caida": 78.7
+  },
+  {
+   "fecha": "2025-03-24",
+   "indice": 60.5,
+   "vix": 56.5,
+   "spread": 35.0,
+   "mxn": 77.5,
+   "caida": 73.1
+  },
+  {
+   "fecha": "2025-03-25",
+   "indice": 59.9,
+   "vix": 54.8,
+   "spread": 40.2,
+   "mxn": 72.3,
+   "caida": 72.2
+  },
+  {
+   "fecha": "2025-03-26",
+   "indice": 67.3,
+   "vix": 60.8,
+   "spread": 59.9,
+   "mxn": 72.2,
+   "caida": 76.3
+  },
+  {
+   "fecha": "2025-03-27",
+   "indice": 73.2,
+   "vix": 62.6,
+   "spread": 74.6,
+   "mxn": 78.5,
+   "caida": 77.1
+  },
+  {
+   "fecha": "2025-03-28",
+   "indice": 82.0,
+   "vix": 76.1,
+   "spread": 90.4,
+   "mxn": 79.2,
+   "caida": 82.4
+  },
+  {
+   "fecha": "2025-03-31",
+   "indice": 84.0,
+   "vix": 78.2,
+   "spread": 94.8,
+   "mxn": 82.1,
+   "caida": 80.9
+  },
+  {
+   "fecha": "2025-04-01",
+   "indice": 83.2,
+   "vix": 76.5,
+   "spread": 91.7,
+   "mxn": 84.5,
+   "caida": 80.1
+  },
+  {
+   "fecha": "2025-04-02",
+   "indice": 80.1,
+   "vix": 75.3,
+   "spread": 86.5,
+   "mxn": 80.4,
+   "caida": 78.3
+  },
+  {
+   "fecha": "2025-04-03",
+   "indice": 90.1,
+   "vix": 94.3,
+   "spread": 100.0,
+   "mxn": 78.3,
+   "caida": 87.8
+  },
+  {
+   "fecha": "2025-04-04",
+   "indice": 90.7,
+   "vix": 99.1,
+   "spread": 100.0,
+   "mxn": 68.1,
+   "caida": 95.4
+  },
+  {
+   "fecha": "2025-04-07",
+   "indice": 95.7,
+   "vix": 99.2,
+   "spread": 100.0,
+   "mxn": 88.2,
+   "caida": 95.5
+  },
+  {
+   "fecha": "2025-04-08",
+   "indice": 96.3,
+   "vix": 99.3,
+   "spread": 99.7,
+   "mxn": 89.5,
+   "caida": 96.7
+  },
+  {
+   "fecha": "2025-04-09",
+   "indice": 93.0,
+   "vix": 97.2,
+   "spread": 99.1,
+   "mxn": 91.1,
+   "caida": 84.7
+  },
+  {
+   "fecha": "2025-04-10",
+   "indice": 92.3,
+   "vix": 98.6,
+   "spread": 99.1,
+   "mxn": 80.5,
+   "caida": 90.9
+  },
+  {
+   "fecha": "2025-04-11",
+   "indice": 93.1,
+   "vix": 98.1,
+   "spread": 98.5,
+   "mxn": 87.3,
+   "caida": 88.6
+  },
+  {
+   "fecha": "2025-04-14",
+   "indice": 89.7,
+   "vix": 95.0,
+   "spread": 98.2,
+   "mxn": 78.7,
+   "caida": 86.8
+  },
+  {
+   "fecha": "2025-04-15",
+   "indice": 88.1,
+   "vix": 94.1,
+   "spread": 97.9,
+   "mxn": 73.1,
+   "caida": 87.3
+  },
+  {
+   "fecha": "2025-04-16",
+   "indice": 90.0,
+   "vix": 96.4,
+   "spread": 98.2,
+   "mxn": 74.5,
+   "caida": 90.7
+  },
+  {
+   "fecha": "2025-04-17",
+   "indice": 87.1,
+   "vix": 93.5,
+   "spread": 97.3,
+   "mxn": 67.1,
+   "caida": 90.5
+  },
+  {
+   "fecha": "2025-04-21",
+   "indice": 89.0,
+   "vix": 97.2,
+   "spread": 98.2,
+   "mxn": 67.1,
+   "caida": 93.3
+  },
+  {
+   "fecha": "2025-04-22",
+   "indice": 85.7,
+   "vix": 94.6,
+   "spread": 96.5,
+   "mxn": 61.4,
+   "caida": 90.3
+  },
+  {
+   "fecha": "2025-04-23",
+   "indice": 83.7,
+   "vix": 92.0,
+   "spread": 95.3,
+   "mxn": 59.6,
+   "caida": 87.9
+  },
+  {
+   "fecha": "2025-04-24",
+   "indice": 82.0,
+   "vix": 88.5,
+   "spread": 95.0,
+   "mxn": 59.8,
+   "caida": 84.7
+  },
+  {
+   "fecha": "2025-04-25",
+   "indice": 80.3,
+   "vix": 84.9,
+   "spread": 93.6,
+   "mxn": 59.3,
+   "caida": 83.6
+  },
+  {
+   "fecha": "2025-04-28",
+   "indice": 80.5,
+   "vix": 85.4,
+   "spread": 95.1,
+   "mxn": 57.9,
+   "caida": 83.5
+  },
+  {
+   "fecha": "2025-04-29",
+   "indice": 79.8,
+   "vix": 83.1,
+   "spread": 95.1,
+   "mxn": 58.7,
+   "caida": 82.2
+  },
+  {
+   "fecha": "2025-04-30",
+   "indice": 80.2,
+   "vix": 84.4,
+   "spread": 96.2,
+   "mxn": 58.0,
+   "caida": 82.1
+  },
+  {
+   "fecha": "2025-05-01",
+   "indice": 79.8,
+   "vix": 84.1,
+   "spread": 95.4,
+   "mxn": 59.1,
+   "caida": 80.5
+  },
+  {
+   "fecha": "2025-05-02",
+   "indice": 76.5,
+   "vix": 79.1,
+   "spread": 91.4,
+   "mxn": 59.3,
+   "caida": 76.3
+  },
+  {
+   "fecha": "2025-05-05",
+   "indice": 77.6,
+   "vix": 81.8,
+   "spread": 91.4,
+   "mxn": 59.4,
+   "caida": 77.9
+  },
+  {
+   "fecha": "2025-05-06",
+   "indice": 79.4,
+   "vix": 84.6,
+   "spread": 92.0,
+   "mxn": 60.8,
+   "caida": 80.4
+  },
+  {
+   "fecha": "2025-05-07",
+   "indice": 78.3,
+   "vix": 81.6,
+   "spread": 92.6,
+   "mxn": 60.1,
+   "caida": 79.1
+  },
+  {
+   "fecha": "2025-05-08",
+   "indice": 75.2,
+   "vix": 77.9,
+   "spread": 86.4,
+   "mxn": 59.2,
+   "caida": 77.1
+  },
+  {
+   "fecha": "2025-05-09",
+   "indice": 74.4,
+   "vix": 75.9,
+   "spread": 87.0,
+   "mxn": 57.3,
+   "caida": 77.5
+  },
+  {
+   "fecha": "2025-05-12",
+   "indice": 57.4,
+   "vix": 59.9,
+   "spread": 47.5,
+   "mxn": 56.3,
+   "caida": 66.1
+  },
+  {
+   "fecha": "2025-05-13",
+   "indice": 54.4,
+   "vix": 59.1,
+   "spread": 36.6,
+   "mxn": 59.2,
+   "caida": 62.7
+  },
+  {
+   "fecha": "2025-05-14",
+   "indice": 54.2,
+   "vix": 61.0,
+   "spread": 38.8,
+   "mxn": 55.3,
+   "caida": 61.8
+  },
+  {
+   "fecha": "2025-05-15",
+   "indice": 57.2,
+   "vix": 56.8,
+   "spread": 57.7,
+   "mxn": 55.1,
+   "caida": 59.3
+  },
+  {
+   "fecha": "2025-05-16",
+   "indice": 54.0,
+   "vix": 54.0,
+   "spread": 49.2,
+   "mxn": 56.7,
+   "caida": 56.0
+  },
+  {
+   "fecha": "2025-05-19",
+   "indice": 57.8,
+   "vix": 58.6,
+   "spread": 60.7,
+   "mxn": 56.4,
+   "caida": 55.4
+  },
+  {
+   "fecha": "2025-05-20",
+   "indice": 56.5,
+   "vix": 58.3,
+   "spread": 57.8,
+   "mxn": 52.6,
+   "caida": 57.3
+  },
+  {
+   "fecha": "2025-05-21",
+   "indice": 64.1,
+   "vix": 71.7,
+   "spread": 66.2,
+   "mxn": 52.3,
+   "caida": 66.2
+  },
+  {
+   "fecha": "2025-05-22",
+   "indice": 65.6,
+   "vix": 69.1,
+   "spread": 72.7,
+   "mxn": 54.6,
+   "caida": 66.0
+  },
+  {
+   "fecha": "2025-05-23",
+   "indice": 69.7,
+   "vix": 77.3,
+   "spread": 79.3,
+   "mxn": 53.5,
+   "caida": 68.8
+  },
+  {
+   "fecha": "2025-05-27",
+   "indice": 59.3,
+   "vix": 62.9,
+   "spread": 64.0,
+   "mxn": 51.8,
+   "caida": 58.7
+  },
+  {
+   "fecha": "2025-05-28",
+   "indice": 60.2,
+   "vix": 64.6,
+   "spread": 63.0,
+   "mxn": 51.8,
+   "caida": 61.5
+  },
+  {
+   "fecha": "2025-05-29",
+   "indice": 59.9,
+   "vix": 64.1,
+   "spread": 60.9,
+   "mxn": 55.0,
+   "caida": 59.4
+  },
+  {
+   "fecha": "2025-05-30",
+   "indice": 61.3,
+   "vix": 60.4,
+   "spread": 71.7,
+   "mxn": 53.1,
+   "caida": 60.0
+  },
+  {
+   "fecha": "2025-06-02",
+   "indice": 60.2,
+   "vix": 59.4,
+   "spread": 68.8,
+   "mxn": 55.7,
+   "caida": 57.0
+  },
+  {
+   "fecha": "2025-06-03",
+   "indice": 53.3,
+   "vix": 55.8,
+   "spread": 53.7,
+   "mxn": 50.1,
+   "caida": 53.5
+  },
+  {
+   "fecha": "2025-06-04",
+   "indice": 55.8,
+   "vix": 55.4,
+   "spread": 63.0,
+   "mxn": 50.9,
+   "caida": 53.8
+  },
+  {
+   "fecha": "2025-06-05",
+   "indice": 54.4,
+   "vix": 59.9,
+   "spread": 50.4,
+   "mxn": 50.2,
+   "caida": 56.9
+  },
+  {
+   "fecha": "2025-06-06",
+   "indice": 45.8,
+   "vix": 50.3,
+   "spread": 35.2,
+   "mxn": 48.8,
+   "caida": 49.0
+  },
+  {
+   "fecha": "2025-06-09",
+   "indice": 46.8,
+   "vix": 52.9,
+   "spread": 39.4,
+   "mxn": 46.5,
+   "caida": 48.3
+  },
+  {
+   "fecha": "2025-06-10",
+   "indice": 44.4,
+   "vix": 51.5,
+   "spread": 39.6,
+   "mxn": 44.5,
+   "caida": 42.0
+  },
+  {
+   "fecha": "2025-06-11",
+   "indice": 46.0,
+   "vix": 53.5,
+   "spread": 39.7,
+   "mxn": 45.4,
+   "caida": 45.6
+  },
+  {
+   "fecha": "2025-06-12",
+   "indice": 46.9,
+   "vix": 57.6,
+   "spread": 49.2,
+   "mxn": 40.1,
+   "caida": 40.7
+  },
+  {
+   "fecha": "2025-06-13",
+   "indice": 53.7,
+   "vix": 71.5,
+   "spread": 51.2,
+   "mxn": 39.9,
+   "caida": 52.3
+  },
+  {
+   "fecha": "2025-06-16",
+   "indice": 46.4,
+   "vix": 63.7,
+   "spread": 37.0,
+   "mxn": 41.7,
+   "caida": 43.1
+  },
+  {
+   "fecha": "2025-06-17",
+   "indice": 54.1,
+   "vix": 74.6,
+   "spread": 49.3,
+   "mxn": 40.9,
+   "caida": 51.6
+  },
+  {
+   "fecha": "2025-06-18",
+   "indice": 53.0,
+   "vix": 68.6,
+   "spread": 47.9,
+   "mxn": 43.8,
+   "caida": 51.7
+  },
+  {
+   "fecha": "2025-06-20",
+   "indice": 52.2,
+   "vix": 70.4,
+   "spread": 40.9,
+   "mxn": 43.8,
+   "caida": 53.6
+  },
+  {
+   "fecha": "2025-06-23",
+   "indice": 50.4,
+   "vix": 67.1,
+   "spread": 39.5,
+   "mxn": 50.5,
+   "caida": 44.4
+  },
+  {
+   "fecha": "2025-06-24",
+   "indice": 39.4,
+   "vix": 54.3,
+   "spread": 30.0,
+   "mxn": 45.8,
+   "caida": 27.4
+  },
+  {
+   "fecha": "2025-06-25",
+   "indice": 36.6,
+   "vix": 49.7,
+   "spread": 28.6,
+   "mxn": 42.6,
+   "caida": 25.7
+  },
+  {
+   "fecha": "2025-06-26",
+   "indice": 32.9,
+   "vix": 48.9,
+   "spread": 28.8,
+   "mxn": 39.9,
+   "caida": 13.9
+  },
+  {
+   "fecha": "2025-06-27",
+   "indice": 32.0,
+   "vix": 47.1,
+   "spread": 27.7,
+   "mxn": 39.2,
+   "caida": 13.9
+  },
+  {
+   "fecha": "2025-06-30",
+   "indice": 31.4,
+   "vix": 49.7,
+   "spread": 25.6,
+   "mxn": 36.2,
+   "caida": 14.0
+  },
+  {
+   "fecha": "2025-07-01",
+   "indice": 30.7,
+   "vix": 50.2,
+   "spread": 23.2,
+   "mxn": 34.0,
+   "caida": 15.2
+  },
+  {
+   "fecha": "2025-07-02",
+   "indice": 29.8,
+   "vix": 49.2,
+   "spread": 21.9,
+   "mxn": 34.0,
+   "caida": 14.0
+  },
+  {
+   "fecha": "2025-07-03",
+   "indice": 28.1,
+   "vix": 47.6,
+   "spread": 15.9,
+   "mxn": 34.9,
+   "caida": 14.0
+  },
+  {
+   "fecha": "2025-07-07",
+   "indice": 35.3,
+   "vix": 56.0,
+   "spread": 20.2,
+   "mxn": 30.8,
+   "caida": 34.3
+  },
+  {
+   "fecha": "2025-07-08",
+   "indice": 35.5,
+   "vix": 50.1,
+   "spread": 24.5,
+   "mxn": 31.9,
+   "caida": 35.3
+  },
+  {
+   "fecha": "2025-07-09",
+   "indice": 30.5,
+   "vix": 43.8,
+   "spread": 26.0,
+   "mxn": 30.9,
+   "caida": 21.2
+  },
+  {
+   "fecha": "2025-07-10",
+   "indice": 28.0,
+   "vix": 42.5,
+   "spread": 24.6,
+   "mxn": 31.0,
+   "caida": 14.1
+  },
+  {
+   "fecha": "2025-07-11",
+   "indice": 33.0,
+   "vix": 47.8,
+   "spread": 27.6,
+   "mxn": 30.6,
+   "caida": 25.9
+  },
+  {
+   "fecha": "2025-07-14",
+   "indice": 32.9,
+   "vix": 52.9,
+   "spread": 26.8,
+   "mxn": 32.2,
+   "caida": 19.6
+  },
+  {
+   "fecha": "2025-07-15",
+   "indice": 36.7,
+   "vix": 54.0,
+   "spread": 27.0,
+   "mxn": 34.2,
+   "caida": 31.7
+  },
+  {
+   "fecha": "2025-07-16",
+   "indice": 35.3,
+   "vix": 52.6,
+   "spread": 29.4,
+   "mxn": 36.3,
+   "caida": 23.0
+  },
+  {
+   "fecha": "2025-07-17",
+   "indice": 29.9,
+   "vix": 48.4,
+   "spread": 23.6,
+   "mxn": 33.6,
+   "caida": 14.1
+  },
+  {
+   "fecha": "2025-07-18",
+   "indice": 31.0,
+   "vix": 47.8,
+   "spread": 25.2,
+   "mxn": 34.4,
+   "caida": 16.7
+  },
+  {
+   "fecha": "2025-07-21",
+   "indice": 29.8,
+   "vix": 49.2,
+   "spread": 22.7,
+   "mxn": 33.3,
+   "caida": 14.1
+  },
+  {
+   "fecha": "2025-07-22",
+   "indice": 29.4,
+   "vix": 48.3,
+   "spread": 23.1,
+   "mxn": 31.9,
+   "caida": 14.1
+  },
+  {
+   "fecha": "2025-07-23",
+   "indice": 25.6,
+   "vix": 39.4,
+   "spread": 17.1,
+   "mxn": 31.6,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-07-24",
+   "indice": 24.8,
+   "vix": 39.5,
+   "spread": 16.8,
+   "mxn": 28.5,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-07-25",
+   "indice": 24.4,
+   "vix": 36.5,
+   "spread": 18.3,
+   "mxn": 28.5,
+   "caida": 14.2
+  },
+  {
+   "fecha": "2025-07-28",
+   "indice": 24.3,
+   "vix": 37.2,
+   "spread": 17.0,
+   "mxn": 27.8,
+   "caida": 15.1
+  },
+  {
+   "fecha": "2025-07-29",
+   "indice": 30.8,
+   "vix": 44.2,
+   "spread": 20.6,
+   "mxn": 34.0,
+   "caida": 24.2
+  },
+  {
+   "fecha": "2025-07-30",
+   "indice": 31.5,
+   "vix": 40.2,
+   "spread": 23.8,
+   "mxn": 34.0,
+   "caida": 28.1
+  },
+  {
+   "fecha": "2025-07-31",
+   "indice": 36.0,
+   "vix": 49.6,
+   "spread": 20.8,
+   "mxn": 37.9,
+   "caida": 35.7
+  },
+  {
+   "fecha": "2025-08-01",
+   "indice": 51.6,
+   "vix": 69.4,
+   "spread": 45.1,
+   "mxn": 38.7,
+   "caida": 53.4
+  },
+  {
+   "fecha": "2025-08-04",
+   "indice": 40.9,
+   "vix": 54.6,
+   "spread": 31.9,
+   "mxn": 38.9,
+   "caida": 38.1
+  },
+  {
+   "fecha": "2025-08-05",
+   "indice": 42.4,
+   "vix": 56.2,
+   "spread": 30.1,
+   "mxn": 38.9,
+   "caida": 44.2
+  },
+  {
+   "fecha": "2025-08-06",
+   "indice": 36.8,
+   "vix": 49.7,
+   "spread": 30.3,
+   "mxn": 33.5,
+   "caida": 33.5
+  },
+  {
+   "fecha": "2025-08-07",
+   "indice": 35.6,
+   "vix": 48.5,
+   "spread": 28.7,
+   "mxn": 30.0,
+   "caida": 35.1
+  },
+  {
+   "fecha": "2025-08-08",
+   "indice": 27.4,
+   "vix": 37.7,
+   "spread": 27.7,
+   "mxn": 30.1,
+   "caida": 14.3
+  },
+  {
+   "fecha": "2025-08-11",
+   "indice": 31.0,
+   "vix": 45.9,
+   "spread": 27.9,
+   "mxn": 29.0,
+   "caida": 21.4
+  },
+  {
+   "fecha": "2025-08-12",
+   "indice": 26.8,
+   "vix": 34.4,
+   "spread": 26.6,
+   "mxn": 31.7,
+   "caida": 14.3
+  },
+  {
+   "fecha": "2025-08-13",
+   "indice": 25.0,
+   "vix": 32.7,
+   "spread": 24.2,
+   "mxn": 28.8,
+   "caida": 14.4
+  },
+  {
+   "fecha": "2025-08-14",
+   "indice": 25.9,
+   "vix": 35.4,
+   "spread": 23.6,
+   "mxn": 30.3,
+   "caida": 14.4
+  },
+  {
+   "fecha": "2025-08-15",
+   "indice": 29.6,
+   "vix": 37.3,
+   "spread": 22.4,
+   "mxn": 36.1,
+   "caida": 22.7
+  },
+  {
+   "fecha": "2025-08-18",
+   "indice": 29.0,
+   "vix": 36.5,
+   "spread": 22.6,
+   "mxn": 33.3,
+   "caida": 23.5
+  },
+  {
+   "fecha": "2025-08-19",
+   "indice": 34.0,
+   "vix": 40.4,
+   "spread": 24.9,
+   "mxn": 34.6,
+   "caida": 36.1
+  },
+  {
+   "fecha": "2025-08-20",
+   "indice": 36.9,
+   "vix": 41.3,
+   "spread": 29.1,
+   "mxn": 36.9,
+   "caida": 40.2
+  },
+  {
+   "fecha": "2025-08-21",
+   "indice": 39.7,
+   "vix": 48.9,
+   "spread": 30.4,
+   "mxn": 34.8,
+   "caida": 44.8
+  },
+  {
+   "fecha": "2025-08-22",
+   "indice": 25.3,
+   "vix": 30.7,
+   "spread": 22.6,
+   "mxn": 33.4,
+   "caida": 14.4
+  },
+  {
+   "fecha": "2025-08-25",
+   "indice": 27.0,
+   "vix": 35.0,
+   "spread": 14.8,
+   "mxn": 29.2,
+   "caida": 28.9
+  },
+  {
+   "fecha": "2025-08-26",
+   "indice": 23.6,
+   "vix": 33.3,
+   "spread": 13.8,
+   "mxn": 32.1,
+   "caida": 15.2
+  },
+  {
+   "fecha": "2025-08-27",
+   "indice": 23.9,
+   "vix": 35.7,
+   "spread": 14.0,
+   "mxn": 31.4,
+   "caida": 14.5
+  },
+  {
+   "fecha": "2025-08-28",
+   "indice": 22.7,
+   "vix": 32.0,
+   "spread": 13.1,
+   "mxn": 31.1,
+   "caida": 14.5
+  },
+  {
+   "fecha": "2025-08-29",
+   "indice": 30.0,
+   "vix": 39.1,
+   "spread": 17.2,
+   "mxn": 31.1,
+   "caida": 32.6
+  },
+  {
+   "fecha": "2025-09-02",
+   "indice": 38.7,
+   "vix": 52.9,
+   "spread": 27.6,
+   "mxn": 30.9,
+   "caida": 43.3
+  },
+  {
+   "fecha": "2025-09-03",
+   "indice": 35.1,
+   "vix": 47.2,
+   "spread": 23.6,
+   "mxn": 33.3,
+   "caida": 36.4
+  },
+  {
+   "fecha": "2025-09-04",
+   "indice": 26.2,
+   "vix": 38.8,
+   "spread": 18.7,
+   "mxn": 32.7,
+   "caida": 14.6
+  },
+  {
+   "fecha": "2025-09-05",
+   "indice": 28.4,
+   "vix": 38.0,
+   "spread": 17.7,
+   "mxn": 33.2,
+   "caida": 24.8
+  },
+  {
+   "fecha": "2025-09-08",
+   "indice": 26.5,
+   "vix": 37.6,
+   "spread": 19.1,
+   "mxn": 33.2,
+   "caida": 16.1
+  },
+  {
+   "fecha": "2025-09-09",
+   "indice": 26.2,
+   "vix": 37.1,
+   "spread": 22.0,
+   "mxn": 31.0,
+   "caida": 14.6
+  },
+  {
+   "fecha": "2025-09-10",
+   "indice": 25.6,
+   "vix": 39.1,
+   "spread": 19.2,
+   "mxn": 29.7,
+   "caida": 14.6
+  },
+  {
+   "fecha": "2025-09-11",
+   "indice": 22.8,
+   "vix": 34.2,
+   "spread": 14.2,
+   "mxn": 28.2,
+   "caida": 14.7
+  },
+  {
+   "fecha": "2025-09-12",
+   "indice": 22.8,
+   "vix": 34.8,
+   "spread": 14.6,
+   "mxn": 25.8,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2025-09-15",
+   "indice": 23.8,
+   "vix": 41.9,
+   "spread": 13.0,
+   "mxn": 25.6,
+   "caida": 14.7
+  },
+  {
+   "fecha": "2025-09-16",
+   "indice": 26.7,
+   "vix": 47.6,
+   "spread": 15.0,
+   "mxn": 24.3,
+   "caida": 19.8
+  },
+  {
+   "fecha": "2025-09-17",
+   "indice": 26.1,
+   "vix": 42.0,
+   "spread": 15.2,
+   "mxn": 23.0,
+   "caida": 24.1
+  },
+  {
+   "fecha": "2025-09-18",
+   "indice": 22.6,
+   "vix": 42.0,
+   "spread": 10.4,
+   "mxn": 23.3,
+   "caida": 14.8
+  },
+  {
+   "fecha": "2025-09-19",
+   "indice": 22.7,
+   "vix": 40.3,
+   "spread": 11.5,
+   "mxn": 24.3,
+   "caida": 14.8
+  },
+  {
+   "fecha": "2025-09-22",
+   "indice": 23.8,
+   "vix": 45.5,
+   "spread": 10.1,
+   "mxn": 24.9,
+   "caida": 14.8
+  },
+  {
+   "fecha": "2025-09-23",
+   "indice": 29.2,
+   "vix": 49.8,
+   "spread": 10.8,
+   "mxn": 24.1,
+   "caida": 32.0
+  },
+  {
+   "fecha": "2025-09-24",
+   "indice": 29.7,
+   "vix": 46.3,
+   "spread": 10.3,
+   "mxn": 24.0,
+   "caida": 38.2
+  },
+  {
+   "fecha": "2025-09-25",
+   "indice": 33.3,
+   "vix": 50.5,
+   "spread": 14.3,
+   "mxn": 24.9,
+   "caida": 43.7
+  },
+  {
+   "fecha": "2025-09-26",
+   "indice": 28.8,
+   "vix": 39.0,
+   "spread": 14.0,
+   "mxn": 26.2,
+   "caida": 36.1
+  },
+  {
+   "fecha": "2025-09-29",
+   "indice": 28.3,
+   "vix": 45.8,
+   "spread": 13.3,
+   "mxn": 24.0,
+   "caida": 30.3
+  },
+  {
+   "fecha": "2025-09-30",
+   "indice": 26.9,
+   "vix": 47.1,
+   "spread": 17.7,
+   "mxn": 24.0,
+   "caida": 18.8
+  },
+  {
+   "fecha": "2025-10-01",
+   "indice": 26.0,
+   "vix": 47.2,
+   "spread": 18.8,
+   "mxn": 23.2,
+   "caida": 14.9
+  },
+  {
+   "fecha": "2025-10-02",
+   "indice": 27.1,
+   "vix": 49.9,
+   "spread": 19.0,
+   "mxn": 24.5,
+   "caida": 14.9
+  },
+  {
+   "fecha": "2025-10-03",
+   "indice": 26.9,
+   "vix": 50.1,
+   "spread": 17.8,
+   "mxn": 24.7,
+   "caida": 15.0
+  },
+  {
+   "fecha": "2025-10-06",
+   "indice": 25.7,
+   "vix": 48.1,
+   "spread": 14.7,
+   "mxn": 25.1,
+   "caida": 15.0
+  },
+  {
+   "fecha": "2025-10-07",
+   "indice": 31.6,
+   "vix": 54.4,
+   "spread": 20.4,
+   "mxn": 23.6,
+   "caida": 28.0
+  },
+  {
+   "fecha": "2025-10-08",
+   "indice": 27.4,
+   "vix": 47.4,
+   "spread": 22.8,
+   "mxn": 24.5,
+   "caida": 15.0
+  },
+  {
+   "fecha": "2025-10-09",
+   "indice": 33.3,
+   "vix": 48.7,
+   "spread": 35.6,
+   "mxn": 23.5,
+   "caida": 25.5
+  },
+  {
+   "fecha": "2025-10-10",
+   "indice": 54.7,
+   "vix": 75.9,
+   "spread": 59.9,
+   "mxn": 24.4,
+   "caida": 58.5
+  },
+  {
+   "fecha": "2025-10-13",
+   "indice": 49.4,
+   "vix": 64.2,
+   "spread": 60.0,
+   "mxn": 26.9,
+   "caida": 46.5
+  },
+  {
+   "fecha": "2025-10-14",
+   "indice": 48.4,
+   "vix": 72.5,
+   "spread": 47.5,
+   "mxn": 25.7,
+   "caida": 47.8
+  },
+  {
+   "fecha": "2025-10-15",
+   "indice": 44.0,
+   "vix": 71.5,
+   "spread": 35.5,
+   "mxn": 26.5,
+   "caida": 42.6
+  },
+  {
+   "fecha": "2025-10-16",
+   "indice": 50.5,
+   "vix": 86.1,
+   "spread": 40.0,
+   "mxn": 25.6,
+   "caida": 50.2
+  },
+  {
+   "fecha": "2025-10-17",
+   "indice": 45.2,
+   "vix": 72.2,
+   "spread": 40.1,
+   "mxn": 24.9,
+   "caida": 43.6
+  },
+  {
+   "fecha": "2025-10-20",
+   "indice": 36.5,
+   "vix": 59.8,
+   "spread": 37.8,
+   "mxn": 23.8,
+   "caida": 24.8
+  },
+  {
+   "fecha": "2025-10-21",
+   "indice": 35.8,
+   "vix": 57.6,
+   "spread": 36.3,
+   "mxn": 24.3,
+   "caida": 24.9
+  },
+  {
+   "fecha": "2025-10-22",
+   "indice": 40.5,
+   "vix": 61.5,
+   "spread": 38.3,
+   "mxn": 25.0,
+   "caida": 37.4
+  },
+  {
+   "fecha": "2025-10-23",
+   "indice": 34.4,
+   "vix": 54.5,
+   "spread": 35.5,
+   "mxn": 25.1,
+   "caida": 22.4
+  },
+  {
+   "fecha": "2025-10-24",
+   "indice": 28.6,
+   "vix": 47.9,
+   "spread": 27.3,
+   "mxn": 24.3,
+   "caida": 15.0
+  },
+  {
+   "fecha": "2025-10-27",
+   "indice": 24.9,
+   "vix": 42.4,
+   "spread": 17.7,
+   "mxn": 24.5,
+   "caida": 15.1
+  },
+  {
+   "fecha": "2025-10-28",
+   "indice": 26.9,
+   "vix": 48.4,
+   "spread": 20.2,
+   "mxn": 24.1,
+   "caida": 15.1
+  },
+  {
+   "fecha": "2025-10-29",
+   "indice": 26.5,
+   "vix": 51.8,
+   "spread": 14.4,
+   "mxn": 24.5,
+   "caida": 15.2
+  },
+  {
+   "fecha": "2025-10-30",
+   "indice": 35.8,
+   "vix": 51.7,
+   "spread": 23.5,
+   "mxn": 25.8,
+   "caida": 42.2
+  },
+  {
+   "fecha": "2025-10-31",
+   "indice": 38.4,
+   "vix": 55.2,
+   "spread": 34.2,
+   "mxn": 26.9,
+   "caida": 37.1
+  },
+  {
+   "fecha": "2025-11-03",
+   "indice": 39.1,
+   "vix": 53.5,
+   "spread": 41.5,
+   "mxn": 27.6,
+   "caida": 33.7
+  },
+  {
+   "fecha": "2025-11-04",
+   "indice": 48.0,
+   "vix": 63.9,
+   "spread": 52.3,
+   "mxn": 26.1,
+   "caida": 49.8
+  },
+  {
+   "fecha": "2025-11-05",
+   "indice": 44.6,
+   "vix": 58.4,
+   "spread": 42.1,
+   "mxn": 31.8,
+   "caida": 46.1
+  },
+  {
+   "fecha": "2025-11-06",
+   "indice": 50.9,
+   "vix": 66.7,
+   "spread": 52.5,
+   "mxn": 28.7,
+   "caida": 55.7
+  },
+  {
+   "fecha": "2025-11-07",
+   "indice": 50.9,
+   "vix": 64.3,
+   "spread": 56.8,
+   "mxn": 27.6,
+   "caida": 54.8
+  },
+  {
+   "fecha": "2025-11-10",
+   "indice": 39.8,
+   "vix": 55.8,
+   "spread": 39.6,
+   "mxn": 25.0,
+   "caida": 38.9
+  },
+  {
+   "fecha": "2025-11-11",
+   "indice": 37.9,
+   "vix": 54.1,
+   "spread": 39.7,
+   "mxn": 23.4,
+   "caida": 34.4
+  },
+  {
+   "fecha": "2025-11-12",
+   "indice": 37.7,
+   "vix": 55.4,
+   "spread": 39.8,
+   "mxn": 22.0,
+   "caida": 33.5
+  },
+  {
+   "fecha": "2025-11-13",
+   "indice": 47.7,
+   "vix": 69.0,
+   "spread": 46.6,
+   "mxn": 21.4,
+   "caida": 53.7
+  },
+  {
+   "fecha": "2025-11-14",
+   "indice": 46.9,
+   "vix": 68.1,
+   "spread": 43.6,
+   "mxn": 22.0,
+   "caida": 53.9
+  },
+  {
+   "fecha": "2025-11-17",
+   "indice": 53.3,
+   "vix": 78.5,
+   "spread": 53.0,
+   "mxn": 21.7,
+   "caida": 60.0
+  },
+  {
+   "fecha": "2025-11-18",
+   "indice": 60.1,
+   "vix": 84.8,
+   "spread": 66.9,
+   "mxn": 24.5,
+   "caida": 64.3
+  },
+  {
+   "fecha": "2025-11-19",
+   "indice": 56.8,
+   "vix": 82.4,
+   "spread": 60.0,
+   "mxn": 22.6,
+   "caida": 62.1
+  },
+  {
+   "fecha": "2025-11-20",
+   "indice": 60.0,
+   "vix": 88.7,
+   "spread": 60.0,
+   "mxn": 21.9,
+   "caida": 69.5
+  },
+  {
+   "fecha": "2025-11-21",
+   "indice": 58.7,
+   "vix": 81.9,
+   "spread": 64.6,
+   "mxn": 23.1,
+   "caida": 65.1
+  },
+  {
+   "fecha": "2025-11-24",
+   "indice": 52.6,
+   "vix": 70.5,
+   "spread": 56.9,
+   "mxn": 25.6,
+   "caida": 57.3
+  },
+  {
+   "fecha": "2025-11-25",
+   "indice": 46.2,
+   "vix": 60.8,
+   "spread": 48.1,
+   "mxn": 26.1,
+   "caida": 49.9
+  },
+  {
+   "fecha": "2025-11-26",
+   "indice": 39.2,
+   "vix": 53.1,
+   "spread": 37.8,
+   "mxn": 23.5,
+   "caida": 42.2
+  },
+  {
+   "fecha": "2025-11-28",
+   "indice": 34.3,
+   "vix": 47.0,
+   "spread": 34.7,
+   "mxn": 22.1,
+   "caida": 33.4
+  },
+  {
+   "fecha": "2025-12-01",
+   "indice": 37.2,
+   "vix": 53.6,
+   "spread": 33.0,
+   "mxn": 21.0,
+   "caida": 41.4
+  },
+  {
+   "fecha": "2025-12-02",
+   "indice": 34.9,
+   "vix": 48.9,
+   "spread": 30.5,
+   "mxn": 21.3,
+   "caida": 38.8
+  },
+  {
+   "fecha": "2025-12-03",
+   "indice": 31.2,
+   "vix": 44.4,
+   "spread": 28.0,
+   "mxn": 20.8,
+   "caida": 31.6
+  },
+  {
+   "fecha": "2025-12-04",
+   "indice": 29.8,
+   "vix": 41.8,
+   "spread": 26.8,
+   "mxn": 20.8,
+   "caida": 30.0
+  },
+  {
+   "fecha": "2025-12-05",
+   "indice": 26.4,
+   "vix": 39.2,
+   "spread": 22.5,
+   "mxn": 19.8,
+   "caida": 24.1
+  },
+  {
+   "fecha": "2025-12-08",
+   "indice": 32.5,
+   "vix": 49.5,
+   "spread": 28.5,
+   "mxn": 19.1,
+   "caida": 32.7
+  },
+  {
+   "fecha": "2025-12-09",
+   "indice": 33.8,
+   "vix": 51.4,
+   "spread": 28.6,
+   "mxn": 20.6,
+   "caida": 34.5
+  },
+  {
+   "fecha": "2025-12-10",
+   "indice": 26.6,
+   "vix": 41.7,
+   "spread": 30.1,
+   "mxn": 19.2,
+   "caida": 15.2
+  },
+  {
+   "fecha": "2025-12-11",
+   "indice": 24.1,
+   "vix": 35.5,
+   "spread": 26.9,
+   "mxn": 18.7,
+   "caida": 15.2
+  },
+  {
+   "fecha": "2025-12-12",
+   "indice": 32.8,
+   "vix": 41.6,
+   "spread": 30.4,
+   "mxn": 17.0,
+   "caida": 42.1
+  },
+  {
+   "fecha": "2025-12-15",
+   "indice": 34.9,
+   "vix": 48.5,
+   "spread": 30.6,
+   "mxn": 16.7,
+   "caida": 43.6
+  },
+  {
+   "fecha": "2025-12-16",
+   "indice": 37.4,
+   "vix": 48.3,
+   "spread": 38.0,
+   "mxn": 16.2,
+   "caida": 46.9
+  },
+  {
+   "fecha": "2025-12-17",
+   "indice": 41.9,
+   "vix": 56.2,
+   "spread": 39.1,
+   "mxn": 15.6,
+   "caida": 56.7
+  },
+  {
+   "fecha": "2025-12-18",
+   "indice": 38.5,
+   "vix": 51.0,
+   "spread": 36.1,
+   "mxn": 16.7,
+   "caida": 50.4
+  },
+  {
+   "fecha": "2025-12-19",
+   "indice": 30.6,
+   "vix": 35.9,
+   "spread": 29.3,
+   "mxn": 16.5,
+   "caida": 40.5
+  },
+  {
+   "fecha": "2025-12-22",
+   "indice": 25.1,
+   "vix": 29.7,
+   "spread": 26.7,
+   "mxn": 16.7,
+   "caida": 27.4
+  },
+  {
+   "fecha": "2025-12-23",
+   "indice": 19.9,
+   "vix": 29.0,
+   "spread": 19.6,
+   "mxn": 15.7,
+   "caida": 15.3
+  },
+  {
+   "fecha": "2025-12-24",
+   "indice": 18.9,
+   "vix": 24.5,
+   "spread": 21.3,
+   "mxn": 14.7,
+   "caida": 15.3
+  },
+  {
+   "fecha": "2025-12-26",
+   "indice": 20.1,
+   "vix": 25.9,
+   "spread": 23.8,
+   "mxn": 15.1,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2025-12-29",
+   "indice": 24.6,
+   "vix": 30.7,
+   "spread": 24.6,
+   "mxn": 14.4,
+   "caida": 28.6
+  },
+  {
+   "fecha": "2025-12-30",
+   "indice": 25.1,
+   "vix": 31.5,
+   "spread": 21.4,
+   "mxn": 15.8,
+   "caida": 31.5
+  },
+  {
+   "fecha": "2025-12-31",
+   "indice": 28.5,
+   "vix": 36.4,
+   "spread": 17.7,
+   "mxn": 16.1,
+   "caida": 43.9
+  },
+  {
+   "fecha": "2026-01-02",
+   "indice": 27.7,
+   "vix": 32.8,
+   "spread": 19.8,
+   "mxn": 16.2,
+   "caida": 42.1
+  },
+  {
+   "fecha": "2026-01-05",
+   "indice": 24.4,
+   "vix": 36.0,
+   "spread": 17.8,
+   "mxn": 14.6,
+   "caida": 29.2
+  },
+  {
+   "fecha": "2026-01-06",
+   "indice": 20.0,
+   "vix": 34.7,
+   "spread": 15.1,
+   "mxn": 14.6,
+   "caida": 15.4
+  },
+  {
+   "fecha": "2026-01-07",
+   "indice": 24.5,
+   "vix": 39.5,
+   "spread": 15.2,
+   "mxn": 16.1,
+   "caida": 27.0
+  },
+  {
+   "fecha": "2026-01-08",
+   "indice": 24.2,
+   "vix": 40.2,
+   "spread": 13.3,
+   "mxn": 16.0,
+   "caida": 27.5
+  },
+  {
+   "fecha": "2026-01-09",
+   "indice": 18.8,
+   "vix": 32.7,
+   "spread": 11.7,
+   "mxn": 15.5,
+   "caida": 15.4
+  },
+  {
+   "fecha": "2026-01-12",
+   "indice": 20.2,
+   "vix": 37.8,
+   "spread": 11.9,
+   "mxn": 15.7,
+   "caida": 15.4
+  },
+  {
+   "fecha": "2026-01-13",
+   "indice": 23.6,
+   "vix": 44.4,
+   "spread": 12.8,
+   "mxn": 14.5,
+   "caida": 22.9
+  },
+  {
+   "fecha": "2026-01-14",
+   "indice": 28.5,
+   "vix": 50.7,
+   "spread": 13.9,
+   "mxn": 13.2,
+   "caida": 36.2
+  },
+  {
+   "fecha": "2026-01-15",
+   "indice": 23.9,
+   "vix": 42.9,
+   "spread": 9.5,
+   "mxn": 12.8,
+   "caida": 30.4
+  },
+  {
+   "fecha": "2026-01-16",
+   "indice": 22.5,
+   "vix": 43.1,
+   "spread": 3.6,
+   "mxn": 11.0,
+   "caida": 32.2
+  },
+  {
+   "fecha": "2026-01-20",
+   "indice": 37.1,
+   "vix": 69.7,
+   "spread": 11.6,
+   "mxn": 10.3,
+   "caida": 57.0
+  },
+  {
+   "fecha": "2026-01-21",
+   "indice": 29.5,
+   "vix": 51.8,
+   "spread": 8.9,
+   "mxn": 10.5,
+   "caida": 46.7
+  },
+  {
+   "fecha": "2026-01-22",
+   "indice": 23.6,
+   "vix": 41.3,
+   "spread": 3.2,
+   "mxn": 9.5,
+   "caida": 40.3
+  },
+  {
+   "fecha": "2026-01-23",
+   "indice": 25.6,
+   "vix": 45.4,
+   "spread": 8.1,
+   "mxn": 9.3,
+   "caida": 39.8
+  },
+  {
+   "fecha": "2026-01-26",
+   "indice": 23.1,
+   "vix": 46.0,
+   "spread": 9.4,
+   "mxn": 8.7,
+   "caida": 28.2
+  },
+  {
+   "fecha": "2026-01-27",
+   "indice": 20.6,
+   "vix": 47.8,
+   "spread": 10.5,
+   "mxn": 8.6,
+   "caida": 15.5
+  },
+  {
+   "fecha": "2026-01-28",
+   "indice": 20.4,
+   "vix": 47.9,
+   "spread": 11.6,
+   "mxn": 6.4,
+   "caida": 15.8
+  },
+  {
+   "fecha": "2026-01-29",
+   "indice": 24.3,
+   "vix": 51.9,
+   "spread": 15.5,
+   "mxn": 6.3,
+   "caida": 23.4
+  },
+  {
+   "fecha": "2026-01-30",
+   "indice": 28.8,
+   "vix": 55.9,
+   "spread": 19.1,
+   "mxn": 7.6,
+   "caida": 32.5
+  },
+  {
+   "fecha": "2026-02-02",
+   "indice": 23.4,
+   "vix": 47.6,
+   "spread": 20.7,
+   "mxn": 9.5,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-02-03",
+   "indice": 33.5,
+   "vix": 59.3,
+   "spread": 25.7,
+   "mxn": 8.9,
+   "caida": 40.1
+  },
+  {
+   "fecha": "2026-02-04",
+   "indice": 36.0,
+   "vix": 62.6,
+   "spread": 27.3,
+   "mxn": 7.8,
+   "caida": 46.1
+  },
+  {
+   "fecha": "2026-02-05",
+   "indice": 46.0,
+   "vix": 77.0,
+   "spread": 41.0,
+   "mxn": 8.4,
+   "caida": 57.7
+  },
+  {
+   "fecha": "2026-02-06",
+   "indice": 36.5,
+   "vix": 71.0,
+   "spread": 28.1,
+   "mxn": 10.1,
+   "caida": 36.7
+  },
+  {
+   "fecha": "2026-02-09",
+   "indice": 28.0,
+   "vix": 55.7,
+   "spread": 24.6,
+   "mxn": 7.8,
+   "caida": 23.9
+  },
+  {
+   "fecha": "2026-02-10",
+   "indice": 31.2,
+   "vix": 58.0,
+   "spread": 27.5,
+   "mxn": 7.3,
+   "caida": 32.0
+  },
+  {
+   "fecha": "2026-02-11",
+   "indice": 30.4,
+   "vix": 57.2,
+   "spread": 24.7,
+   "mxn": 6.9,
+   "caida": 32.7
+  },
+  {
+   "fecha": "2026-02-12",
+   "indice": 42.5,
+   "vix": 73.3,
+   "spread": 36.0,
+   "mxn": 7.2,
+   "caida": 53.3
+  },
+  {
+   "fecha": "2026-02-13",
+   "indice": 43.2,
+   "vix": 72.2,
+   "spread": 40.4,
+   "mxn": 7.4,
+   "caida": 53.0
+  },
+  {
+   "fecha": "2026-02-17",
+   "indice": 41.9,
+   "vix": 70.7,
+   "spread": 38.5,
+   "mxn": 6.6,
+   "caida": 51.6
+  },
+  {
+   "fecha": "2026-02-18",
+   "indice": 36.9,
+   "vix": 68.1,
+   "spread": 27.6,
+   "mxn": 5.8,
+   "caida": 46.0
+  },
+  {
+   "fecha": "2026-02-19",
+   "indice": 39.6,
+   "vix": 70.6,
+   "spread": 31.2,
+   "mxn": 7.5,
+   "caida": 49.3
+  },
+  {
+   "fecha": "2026-02-20",
+   "indice": 35.4,
+   "vix": 65.3,
+   "spread": 27.7,
+   "mxn": 8.2,
+   "caida": 40.5
+  },
+  {
+   "fecha": "2026-02-23",
+   "indice": 43.2,
+   "vix": 74.0,
+   "spread": 40.9,
+   "mxn": 5.4,
+   "caida": 52.5
+  },
+  {
+   "fecha": "2026-02-24",
+   "indice": 40.7,
+   "vix": 67.8,
+   "spread": 42.3,
+   "mxn": 8.3,
+   "caida": 44.4
+  },
+  {
+   "fecha": "2026-02-25",
+   "indice": 33.2,
+   "vix": 59.1,
+   "spread": 38.8,
+   "mxn": 7.0,
+   "caida": 28.0
+  },
+  {
+   "fecha": "2026-02-26",
+   "indice": 38.3,
+   "vix": 62.7,
+   "spread": 43.2,
+   "mxn": 6.5,
+   "caida": 40.9
+  },
+  {
+   "fecha": "2026-02-27",
+   "indice": 44.4,
+   "vix": 69.2,
+   "spread": 54.0,
+   "mxn": 7.5,
+   "caida": 46.9
+  },
+  {
+   "fecha": "2026-03-02",
+   "indice": 44.2,
+   "vix": 75.8,
+   "spread": 46.3,
+   "mxn": 8.9,
+   "caida": 45.9
+  },
+  {
+   "fecha": "2026-03-03",
+   "indice": 49.2,
+   "vix": 82.8,
+   "spread": 50.4,
+   "mxn": 8.8,
+   "caida": 55.0
+  },
+  {
+   "fecha": "2026-03-04",
+   "indice": 44.4,
+   "vix": 74.3,
+   "spread": 42.2,
+   "mxn": 12.6,
+   "caida": 48.5
+  },
+  {
+   "fecha": "2026-03-05",
+   "indice": 48.3,
+   "vix": 83.1,
+   "spread": 44.6,
+   "mxn": 11.7,
+   "caida": 53.7
+  },
+  {
+   "fecha": "2026-03-06",
+   "indice": 56.8,
+   "vix": 93.4,
+   "spread": 58.3,
+   "mxn": 13.0,
+   "caida": 62.5
+  },
+  {
+   "fecha": "2026-03-09",
+   "indice": 57.7,
+   "vix": 86.7,
+   "spread": 69.1,
+   "mxn": 17.4,
+   "caida": 57.6
+  },
+  {
+   "fecha": "2026-03-10",
+   "indice": 51.5,
+   "vix": 85.8,
+   "spread": 48.7,
+   "mxn": 12.7,
+   "caida": 58.9
+  },
+  {
+   "fecha": "2026-03-11",
+   "indice": 51.9,
+   "vix": 84.2,
+   "spread": 52.3,
+   "mxn": 11.7,
+   "caida": 59.6
+  },
+  {
+   "fecha": "2026-03-12",
+   "indice": 59.0,
+   "vix": 90.0,
+   "spread": 65.0,
+   "mxn": 13.6,
+   "caida": 67.6
+  },
+  {
+   "fecha": "2026-03-13",
+   "indice": 63.6,
+   "vix": 89.8,
+   "spread": 79.8,
+   "mxn": 14.7,
+   "caida": 70.3
+  },
+  {
+   "fecha": "2026-03-16",
+   "indice": 60.5,
+   "vix": 82.4,
+   "spread": 79.5,
+   "mxn": 15.3,
+   "caida": 64.9
+  },
+  {
+   "fecha": "2026-03-17",
+   "indice": 57.3,
+   "vix": 78.8,
+   "spread": 73.9,
+   "mxn": 12.8,
+   "caida": 63.7
+  },
+  {
+   "fecha": "2026-03-18",
+   "indice": 59.9,
+   "vix": 86.1,
+   "spread": 71.1,
+   "mxn": 12.1,
+   "caida": 70.5
+  },
+  {
+   "fecha": "2026-03-19",
+   "indice": 62.3,
+   "vix": 83.5,
+   "spread": 79.6,
+   "mxn": 14.7,
+   "caida": 71.4
+  },
+  {
+   "fecha": "2026-03-20",
+   "indice": 63.7,
+   "vix": 89.2,
+   "spread": 76.1,
+   "mxn": 13.4,
+   "caida": 75.9
+  },
+  {
+   "fecha": "2026-03-23",
+   "indice": 61.4,
+   "vix": 88.2,
+   "spread": 68.6,
+   "mxn": 16.1,
+   "caida": 72.5
+  },
+  {
+   "fecha": "2026-03-24",
+   "indice": 61.4,
+   "vix": 89.5,
+   "spread": 68.7,
+   "mxn": 13.9,
+   "caida": 73.6
+  },
+  {
+   "fecha": "2026-03-25",
+   "indice": 58.8,
+   "vix": 86.2,
+   "spread": 64.2,
+   "mxn": 13.2,
+   "caida": 71.8
+  },
+  {
+   "fecha": "2026-03-26",
+   "indice": 63.7,
+   "vix": 90.2,
+   "spread": 72.9,
+   "mxn": 14.0,
+   "caida": 77.6
+  },
+  {
+   "fecha": "2026-03-27",
+   "indice": 70.1,
+   "vix": 95.1,
+   "spread": 87.8,
+   "mxn": 15.8,
+   "caida": 81.8
+  },
+  {
+   "fecha": "2026-03-30",
+   "indice": 71.5,
+   "vix": 94.7,
+   "spread": 89.2,
+   "mxn": 19.6,
+   "caida": 82.4
+  },
+  {
+   "fecha": "2026-03-31",
+   "indice": 65.0,
+   "vix": 85.9,
+   "spread": 79.9,
+   "mxn": 19.6,
+   "caida": 74.8
+  },
+  {
+   "fecha": "2026-04-01",
+   "indice": 58.4,
+   "vix": 84.4,
+   "spread": 62.0,
+   "mxn": 15.0,
+   "caida": 72.3
+  },
+  {
+   "fecha": "2026-04-02",
+   "indice": 58.2,
+   "vix": 82.8,
+   "spread": 63.8,
+   "mxn": 14.3,
+   "caida": 72.1
+  },
+  {
+   "fecha": "2026-04-06",
+   "indice": 53.8,
+   "vix": 83.5,
+   "spread": 46.6,
+   "mxn": 14.9,
+   "caida": 70.3
+  },
+  {
+   "fecha": "2026-04-07",
+   "indice": 56.5,
+   "vix": 87.3,
+   "spread": 55.0,
+   "mxn": 13.5,
+   "caida": 70.2
+  },
+  {
+   "fecha": "2026-04-08",
+   "indice": 44.5,
+   "vix": 73.0,
+   "spread": 37.0,
+   "mxn": 10.4,
+   "caida": 57.8
+  },
+  {
+   "fecha": "2026-04-09",
+   "indice": 40.4,
+   "vix": 66.4,
+   "spread": 32.1,
+   "mxn": 9.8,
+   "caida": 53.1
+  },
+  {
+   "fecha": "2026-04-10",
+   "indice": 41.3,
+   "vix": 65.1,
+   "spread": 37.2,
+   "mxn": 9.3,
+   "caida": 53.5
+  },
+  {
+   "fecha": "2026-04-13",
+   "indice": 39.3,
+   "vix": 64.5,
+   "spread": 39.4,
+   "mxn": 9.7,
+   "caida": 43.5
+  },
+  {
+   "fecha": "2026-04-14",
+   "indice": 26.8,
+   "vix": 60.0,
+   "spread": 23.1,
+   "mxn": 8.5,
+   "caida": 15.5
+  },
+  {
+   "fecha": "2026-04-15",
+   "indice": 26.8,
+   "vix": 59.1,
+   "spread": 24.2,
+   "mxn": 8.3,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-16",
+   "indice": 27.1,
+   "vix": 58.0,
+   "spread": 26.4,
+   "mxn": 8.2,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-17",
+   "indice": 25.0,
+   "vix": 55.1,
+   "spread": 20.9,
+   "mxn": 8.3,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-20",
+   "indice": 30.8,
+   "vix": 63.0,
+   "spread": 27.5,
+   "mxn": 9.5,
+   "caida": 23.1
+  },
+  {
+   "fecha": "2026-04-21",
+   "indice": 35.0,
+   "vix": 66.5,
+   "spread": 24.4,
+   "mxn": 9.0,
+   "caida": 40.2
+  },
+  {
+   "fecha": "2026-04-22",
+   "indice": 27.8,
+   "vix": 63.2,
+   "spread": 23.2,
+   "mxn": 9.1,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-23",
+   "indice": 32.8,
+   "vix": 65.3,
+   "spread": 26.9,
+   "mxn": 9.2,
+   "caida": 29.9
+  },
+  {
+   "fecha": "2026-04-24",
+   "indice": 28.6,
+   "vix": 62.0,
+   "spread": 27.0,
+   "mxn": 9.9,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-27",
+   "indice": 26.7,
+   "vix": 58.2,
+   "spread": 23.2,
+   "mxn": 9.8,
+   "caida": 15.6
+  },
+  {
+   "fecha": "2026-04-28",
+   "indice": 30.9,
+   "vix": 56.7,
+   "spread": 24.7,
+   "mxn": 9.7,
+   "caida": 32.3
+  },
+  {
+   "fecha": "2026-04-29",
+   "indice": 31.2,
+   "vix": 62.5,
+   "spread": 19.8,
+   "mxn": 9.7,
+   "caida": 32.8
+  },
+  {
+   "fecha": "2026-04-30",
+   "indice": 24.4,
+   "vix": 50.6,
+   "spread": 20.9,
+   "mxn": 10.6,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-05-01",
+   "indice": 22.8,
+   "vix": 51.5,
+   "spread": 14.0,
+   "mxn": 10.1,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-05-04",
+   "indice": 28.4,
+   "vix": 59.4,
+   "spread": 15.0,
+   "mxn": 10.0,
+   "caida": 29.3
+  },
+  {
+   "fecha": "2026-05-05",
+   "indice": 23.7,
+   "vix": 54.2,
+   "spread": 14.2,
+   "mxn": 10.6,
+   "caida": 15.8
+  },
+  {
+   "fecha": "2026-05-06",
+   "indice": 23.0,
+   "vix": 54.2,
+   "spread": 12.8,
+   "mxn": 9.1,
+   "caida": 15.8
+  },
+  {
+   "fecha": "2026-05-07",
+   "indice": 25.9,
+   "vix": 51.9,
+   "spread": 16.4,
+   "mxn": 8.3,
+   "caida": 27.2
+  },
+  {
+   "fecha": "2026-05-08",
+   "indice": 24.1,
+   "vix": 52.7,
+   "spread": 19.4,
+   "mxn": 8.5,
+   "caida": 15.8
+  },
+  {
+   "fecha": "2026-05-11",
+   "indice": 25.0,
+   "vix": 59.8,
+   "spread": 16.6,
+   "mxn": 7.8,
+   "caida": 15.9
+  },
+  {
+   "fecha": "2026-05-12",
+   "indice": 26.9,
+   "vix": 57.9,
+   "spread": 20.8,
+   "mxn": 7.3,
+   "caida": 21.5
+  },
+  {
+   "fecha": "2026-05-13",
+   "indice": 25.5,
+   "vix": 56.9,
+   "spread": 21.0,
+   "mxn": 8.1,
+   "caida": 15.9
+  },
+  {
+   "fecha": "2026-05-14",
+   "indice": 22.4,
+   "vix": 53.2,
+   "spread": 13.8,
+   "mxn": 6.8,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-05-15",
+   "indice": 32.9,
+   "vix": 60.1,
+   "spread": 18.1,
+   "mxn": 8.2,
+   "caida": 45.1
+  },
+  {
+   "fecha": "2026-05-18",
+   "indice": 33.5,
+   "vix": 56.4,
+   "spread": 22.5,
+   "mxn": 9.4,
+   "caida": 45.8
+  },
+  {
+   "fecha": "2026-05-19",
+   "indice": 37.2,
+   "vix": 58.3,
+   "spread": 29.0,
+   "mxn": 8.7,
+   "caida": 53.0
+  },
+  {
+   "fecha": "2026-05-20",
+   "indice": 31.1,
+   "vix": 54.2,
+   "spread": 18.2,
+   "mxn": 10.2,
+   "caida": 41.9
+  },
+  {
+   "fecha": "2026-05-21",
+   "indice": 27.9,
+   "vix": 49.2,
+   "spread": 15.4,
+   "mxn": 9.1,
+   "caida": 37.7
+  },
+  {
+   "fecha": "2026-05-22",
+   "indice": 24.6,
+   "vix": 48.8,
+   "spread": 11.7,
+   "mxn": 9.0,
+   "caida": 28.7
+  },
+  {
+   "fecha": "2026-05-26",
+   "indice": 21.6,
+   "vix": 51.0,
+   "spread": 10.3,
+   "mxn": 9.0,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-05-27",
+   "indice": 20.0,
+   "vix": 45.1,
+   "spread": 9.3,
+   "mxn": 9.0,
+   "caida": 16.7
+  },
+  {
+   "fecha": "2026-05-28",
+   "indice": 19.3,
+   "vix": 40.4,
+   "spread": 10.6,
+   "mxn": 10.2,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-05-29",
+   "indice": 18.3,
+   "vix": 37.4,
+   "spread": 10.7,
+   "mxn": 9.3,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-06-01",
+   "indice": 19.9,
+   "vix": 43.2,
+   "spread": 10.8,
+   "mxn": 9.7,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-06-02",
+   "indice": 18.9,
+   "vix": 40.5,
+   "spread": 9.4,
+   "mxn": 9.8,
+   "caida": 16.0
+  },
+  {
+   "fecha": "2026-06-03",
+   "indice": 25.9,
+   "vix": 43.2,
+   "spread": 13.7,
+   "mxn": 9.2,
+   "caida": 37.4
+  },
+  {
+   "fecha": "2026-06-04",
+   "indice": 22.1,
+   "vix": 38.0,
+   "spread": 12.7,
+   "mxn": 9.6,
+   "caida": 28.0
+  },
+  {
+   "fecha": "2026-06-05",
+   "indice": 39.8,
+   "vix": 75.1,
+   "spread": 15.1,
+   "mxn": 8.8,
+   "caida": 60.0
+  },
+  {
+   "fecha": "2026-06-08",
+   "indice": 36.7,
+   "vix": 63.1,
+   "spread": 14.0,
+   "mxn": 11.0,
+   "caida": 58.8
+  },
+  {
+   "fecha": "2026-06-09",
+   "indice": 39.1,
+   "vix": 68.1,
+   "spread": 17.0,
+   "mxn": 11.1,
+   "caida": 60.2
+  },
+  {
+   "fecha": "2026-06-10",
+   "indice": 44.2,
+   "vix": 77.8,
+   "spread": 20.0,
+   "mxn": 10.9,
+   "caida": 68.2
+  },
+  {
+   "fecha": "2026-06-11",
+   "indice": 38.4,
+   "vix": 66.0,
+   "spread": 17.1,
+   "mxn": 10.7,
+   "caida": 59.8
+  },
+  {
+   "fecha": "2026-06-12",
+   "indice": 32.3,
+   "vix": 55.4,
+   "spread": 9.4,
+   "mxn": 8.4,
+   "caida": 56.1
+  },
+  {
+   "fecha": "2026-06-15",
+   "indice": 23.0,
+   "vix": 44.4,
+   "spread": 4.9,
+   "mxn": 6.8,
+   "caida": 35.8
+  },
+  {
+   "fecha": "2026-06-16",
+   "indice": 27.3,
+   "vix": 46.6,
+   "spread": 9.7,
+   "mxn": 7.8,
+   "caida": 45.2
+  },
+  {
+   "fecha": "2026-06-17",
+   "indice": 31.7,
+   "vix": 60.1,
+   "spread": 2.1,
+   "mxn": 7.7,
+   "caida": 56.8
+  },
+  {
+   "fecha": "2026-06-18",
+   "indice": 27.3,
+   "vix": 46.4,
+   "spread": 5.2,
+   "mxn": 9.3,
+   "caida": 48.3
+  },
+  {
+   "fecha": "2026-06-22",
+   "indice": 29.6,
+   "vix": 53.2,
+   "spread": 3.5,
+   "mxn": 10.1,
+   "caida": 51.5
+  },
+  {
+   "fecha": "2026-06-23",
+   "indice": 37.1,
+   "vix": 66.4,
+   "spread": 10.3,
+   "mxn": 10.3,
+   "caida": 61.4
+  },
+  {
+   "fecha": "2026-06-24",
+   "indice": 37.9,
+   "vix": 61.3,
+   "spread": 16.2,
+   "mxn": 12.4,
+   "caida": 61.6
+  },
+  {
+   "fecha": "2026-06-25",
+   "indice": 38.8,
+   "vix": 63.0,
+   "spread": 18.3,
+   "mxn": 13.1,
+   "caida": 60.8
+  },
+  {
+   "fecha": "2026-06-26",
+   "indice": 40.4,
+   "vix": 60.0,
+   "spread": 25.6,
+   "mxn": 11.9,
+   "caida": 64.2
+  },
+  {
+   "fecha": "2026-06-29",
+   "indice": 35.9,
+   "vix": 55.5,
+   "spread": 21.4,
+   "mxn": 11.9,
+   "caida": 54.9
+  },
+  {
+   "fecha": "2026-06-30",
+   "indice": 30.4,
+   "vix": 47.0,
+   "spread": 14.9,
+   "mxn": 11.6,
+   "caida": 48.2
+  },
+  {
+   "fecha": "2026-07-01",
+   "indice": 30.8,
+   "vix": 48.0,
+   "spread": 13.6,
+   "mxn": 11.9,
+   "caida": 49.5
+  },
+  {
+   "fecha": "2026-07-02",
+   "indice": 30.6,
+   "vix": 44.0,
+   "spread": 15.2,
+   "mxn": 12.6,
+   "caida": 50.7
+  },
+  {
+   "fecha": "2026-07-06",
+   "indice": 25.6,
+   "vix": 38.9,
+   "spread": 11.9,
+   "mxn": 11.7,
+   "caida": 40.1
+  },
+  {
+   "fecha": "2026-07-07",
+   "indice": 26.7,
+   "vix": 43.6,
+   "spread": 6.4,
+   "mxn": 10.7,
+   "caida": 46.1
+  },
+  {
+   "fecha": "2026-07-08",
+   "indice": 30.3,
+   "vix": 50.1,
+   "spread": 8.9,
+   "mxn": 12.2,
+   "caida": 50.0
+  },
+  {
+   "fecha": "2026-07-09",
+   "indice": 25.4,
+   "vix": 40.8,
+   "spread": 9.0,
+   "mxn": 12.8,
+   "caida": 39.0
+  },
+  {
+   "fecha": "2026-07-10",
+   "indice": 21.4,
+   "vix": 35.3,
+   "spread": 8.7,
+   "mxn": 12.5,
+   "caida": 29.0
+  },
+  {
+   "fecha": "2026-07-13",
+   "indice": 29.2,
+   "vix": 52.0,
+   "spread": 8.8,
+   "mxn": 12.0,
+   "caida": 44.1
+  },
+  {
+   "fecha": "2026-07-14",
+   "indice": 27.6,
+   "vix": 47.3,
+   "spread": 12.7,
+   "mxn": 12.2,
+   "caida": 38.4
+  },
+  {
+   "fecha": "2026-07-15",
+   "indice": 22.7,
+   "vix": 39.3,
+   "spread": 11.0,
+   "mxn": 11.1,
+   "caida": 29.5
+  },
+  {
+   "fecha": "2026-07-16",
+   "indice": 27.9,
+   "vix": 48.8,
+   "spread": 11.1,
+   "mxn": 10.4,
+   "caida": 41.4
+  },
+  {
+   "fecha": "2026-07-17",
+   "indice": 35.0,
+   "vix": 62.4,
+   "spread": 13.8,
+   "mxn": 11.0,
+   "caida": 52.7
+  },
+  {
+   "fecha": "2026-07-20",
+   "indice": 34.3,
+   "vix": 61.5,
+   "spread": 8.9,
+   "mxn": 12.8,
+   "caida": 53.9
+  },
+  {
+   "fecha": "2026-07-21",
+   "indice": 29.1,
+   "vix": 51.2,
+   "spread": 9.0,
+   "mxn": 11.1,
+   "caida": 45.2
+  },
+  {
+   "fecha": "2026-07-22",
+   "indice": 28.3,
+   "vix": 48.0,
+   "spread": 7.5,
+   "mxn": 11.0,
+   "caida": 46.8
+  },
+  {
+   "fecha": "2026-07-23",
+   "indice": 37.3,
+   "vix": 61.7,
+   "spread": 18.8,
+   "mxn": 11.0,
+   "caida": 57.8
+  },
+  {
+   "fecha": "2026-07-24",
+   "indice": 38.0,
+   "vix": 60.8,
+   "spread": 21.7,
+   "mxn": 12.4,
+   "caida": 57.0
+  },
+  {
+   "fecha": "2026-07-27",
+   "indice": 38.7,
+   "vix": 61.5,
+   "spread": 25.2,
+   "mxn": 11.4,
+   "caida": 56.6
+  },
+  {
+   "fecha": "2026-07-28",
+   "indice": 38.9,
+   "vix": 58.8,
+   "spread": 30.3,
+   "mxn": 11.5,
+   "caida": 54.9
+  },
+  {
+   "fecha": "2026-07-29",
+   "indice": 45.5,
+   "vix": 71.5,
+   "spread": 35.1,
+   "mxn": 11.4,
+   "caida": 63.8
+  },
+  {
+   "fecha": "2026-07-30",
+   "indice": 36.8,
+   "vix": 51.2,
+   "spread": 30.3,
+   "mxn": 11.5,
+   "caida": 54.1
+  },
+  {
+   "fecha": "2026-07-31",
+   "indice": 32.8,
+   "vix": 41.9,
+   "spread": 31.8,
+   "mxn": 10.1,
+   "caida": 47.3
+  },
+  {
+   "fecha": "2026-08-03",
+   "indice": 21.5,
+   "vix": 40.5,
+   "spread": 20.3,
+   "mxn": 9.4,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-08-04",
+   "indice": 21.7,
+   "vix": 46.8,
+   "spread": 14.2,
+   "mxn": 9.9,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-08-05",
+   "indice": 22.1,
+   "vix": 39.9,
+   "spread": 16.9,
+   "mxn": 8.7,
+   "caida": 23.0
+  },
+  {
+   "fecha": "2026-08-06",
+   "indice": 21.0,
+   "vix": 35.3,
+   "spread": 11.4,
+   "mxn": 8.4,
+   "caida": 28.8
+  },
+  {
+   "fecha": "2026-08-07",
+   "indice": 16.6,
+   "vix": 33.5,
+   "spread": 9.6,
+   "mxn": 7.7,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-08-10",
+   "indice": 17.6,
+   "vix": 37.5,
+   "spread": 9.8,
+   "mxn": 6.2,
+   "caida": 17.1
+  },
+  {
+   "fecha": "2026-08-11",
+   "indice": 21.0,
+   "vix": 35.9,
+   "spread": 13.6,
+   "mxn": 6.2,
+   "caida": 28.3
+  },
+  {
+   "fecha": "2026-08-12",
+   "indice": 16.8,
+   "vix": 30.7,
+   "spread": 11.8,
+   "mxn": 4.9,
+   "caida": 19.7
+  },
+  {
+   "fecha": "2026-08-13",
+   "indice": 15.8,
+   "vix": 31.1,
+   "spread": 12.0,
+   "mxn": 4.5,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-08-14",
+   "indice": 15.5,
+   "vix": 28.8,
+   "spread": 6.3,
+   "mxn": 4.0,
+   "caida": 23.0
+  },
+  {
+   "fecha": "2026-08-17",
+   "indice": 21.3,
+   "vix": 35.4,
+   "spread": 10.0,
+   "mxn": 3.9,
+   "caida": 36.0
+  },
+  {
+   "fecha": "2026-08-18",
+   "indice": 27.2,
+   "vix": 40.2,
+   "spread": 18.0,
+   "mxn": 4.1,
+   "caida": 46.4
+  },
+  {
+   "fecha": "2026-08-19",
+   "indice": 24.2,
+   "vix": 33.2,
+   "spread": 15.3,
+   "mxn": 4.7,
+   "caida": 43.7
+  },
+  {
+   "fecha": "2026-08-20",
+   "indice": 28.9,
+   "vix": 41.9,
+   "spread": 18.2,
+   "mxn": 2.9,
+   "caida": 52.8
+  },
+  {
+   "fecha": "2026-08-21",
+   "indice": 24.2,
+   "vix": 34.9,
+   "spread": 10.1,
+   "mxn": 2.9,
+   "caida": 49.0
+  },
+  {
+   "fecha": "2026-08-24",
+   "indice": 26.0,
+   "vix": 40.2,
+   "spread": 9.2,
+   "mxn": 2.7,
+   "caida": 51.9
+  },
+  {
+   "fecha": "2026-08-25",
+   "indice": 24.8,
+   "vix": 37.3,
+   "spread": 10.3,
+   "mxn": 2.9,
+   "caida": 48.8
+  },
+  {
+   "fecha": "2026-08-26",
+   "indice": 23.3,
+   "vix": 35.4,
+   "spread": 6.3,
+   "mxn": 2.9,
+   "caida": 48.5
+  },
+  {
+   "fecha": "2026-08-27",
+   "indice": 18.8,
+   "vix": 30.2,
+   "spread": 2.1,
+   "mxn": 2.9,
+   "caida": 40.1
+  },
+  {
+   "fecha": "2026-08-28",
+   "indice": 19.2,
+   "vix": 29.5,
+   "spread": 0.6,
+   "mxn": 3.4,
+   "caida": 43.2
+  },
+  {
+   "fecha": "2026-08-31",
+   "indice": 21.8,
+   "vix": 33.4,
+   "spread": 2.3,
+   "mxn": 4.4,
+   "caida": 46.9
+  },
+  {
+   "fecha": "2026-09-01",
+   "indice": 26.5,
+   "vix": 44.9,
+   "spread": 3.8,
+   "mxn": 3.8,
+   "caida": 53.7
+  },
+  {
+   "fecha": "2026-09-02",
+   "indice": 23.6,
+   "vix": 35.3,
+   "spread": 5.7,
+   "mxn": 3.7,
+   "caida": 49.7
+  },
+  {
+   "fecha": "2026-09-03",
+   "indice": 17.7,
+   "vix": 28.6,
+   "spread": 3.9,
+   "mxn": 3.7,
+   "caida": 34.6
+  },
+  {
+   "fecha": "2026-09-04",
+   "indice": 20.7,
+   "vix": 30.2,
+   "spread": 8.5,
+   "mxn": 2.7,
+   "caida": 41.5
+  },
+  {
+   "fecha": "2026-09-08",
+   "indice": 24.5,
+   "vix": 38.9,
+   "spread": 7.3,
+   "mxn": 3.1,
+   "caida": 48.7
+  },
+  {
+   "fecha": "2026-09-09",
+   "indice": 29.0,
+   "vix": 46.5,
+   "spread": 13.8,
+   "mxn": 2.7,
+   "caida": 53.1
+  },
+  {
+   "fecha": "2026-09-10",
+   "indice": 32.0,
+   "vix": 56.2,
+   "spread": 11.6,
+   "mxn": 2.5,
+   "caida": 57.9
+  },
+  {
+   "fecha": "2026-09-11",
+   "indice": 24.8,
+   "vix": 40.1,
+   "spread": 4.1,
+   "mxn": 3.9,
+   "caida": 51.0
+  },
+  {
+   "fecha": "2026-09-14",
+   "indice": 31.0,
+   "vix": 51.3,
+   "spread": 14.2,
+   "mxn": 3.8,
+   "caida": 54.7
+  },
+  {
+   "fecha": "2026-09-15",
+   "indice": 34.7,
+   "vix": 52.2,
+   "spread": 21.6,
+   "mxn": 6.8,
+   "caida": 58.3
+  },
+  {
+   "fecha": "2026-09-16",
+   "indice": 33.9,
+   "vix": 55.7,
+   "spread": 11.8,
+   "mxn": 7.3,
+   "caida": 60.6
+  },
+  {
+   "fecha": "2026-09-17",
+   "indice": 27.9,
+   "vix": 37.0,
+   "spread": 12.0,
+   "mxn": 9.6,
+   "caida": 52.8
+  },
+  {
+   "fecha": "2026-09-18",
+   "indice": 25.1,
+   "vix": 32.2,
+   "spread": 8.8,
+   "mxn": 7.8,
+   "caida": 51.6
+  },
+  {
+   "fecha": "2026-09-21",
+   "indice": 18.7,
+   "vix": 32.7,
+   "spread": 6.0,
+   "mxn": 9.4,
+   "caida": 26.8
+  },
+  {
+   "fecha": "2026-09-22",
+   "indice": 18.4,
+   "vix": 27.7,
+   "spread": 9.1,
+   "mxn": 9.2,
+   "caida": 27.4
+  },
+  {
+   "fecha": "2026-09-23",
+   "indice": 26.5,
+   "vix": 35.0,
+   "spread": 17.9,
+   "mxn": 10.5,
+   "caida": 42.6
+  },
+  {
+   "fecha": "2026-09-24",
+   "indice": 31.0,
+   "vix": 38.5,
+   "spread": 27.5,
+   "mxn": 14.6,
+   "caida": 43.3
+  },
+  {
+   "fecha": "2026-09-25",
+   "indice": 32.5,
+   "vix": 32.7,
+   "spread": 45.6,
+   "mxn": 17.1,
+   "caida": 34.4
+  },
+  {
+   "fecha": "2026-09-28",
+   "indice": 39.8,
+   "vix": 42.3,
+   "spread": 53.7,
+   "mxn": 17.3,
+   "caida": 45.8
+  },
+  {
+   "fecha": "2026-09-29",
+   "indice": 42.2,
+   "vix": 42.0,
+   "spread": 57.8,
+   "mxn": 20.6,
+   "caida": 48.4
+  },
+  {
+   "fecha": "2026-09-30",
+   "indice": 45.0,
+   "vix": 44.8,
+   "spread": 62.8,
+   "mxn": 22.1,
+   "caida": 50.5
+  },
+  {
+   "fecha": "2026-10-01",
+   "indice": 49.2,
+   "vix": 45.6,
+   "spread": 80.2,
+   "mxn": 22.5,
+   "caida": 48.7
+  },
+  {
+   "fecha": "2026-10-02",
+   "indice": 40.1,
+   "vix": 35.7,
+   "spread": 60.8,
+   "mxn": 25.6,
+   "caida": 38.5
+  },
+  {
+   "fecha": "2026-10-05",
+   "indice": 36.1,
+   "vix": 37.4,
+   "spread": 62.8,
+   "mxn": 23.6,
+   "caida": 20.8
+  },
+  {
+   "fecha": "2026-10-06",
+   "indice": 31.4,
+   "vix": 33.6,
+   "spread": 53.8,
+   "mxn": 22.4,
+   "caida": 15.7
+  },
+  {
+   "fecha": "2026-10-07",
+   "indice": 34.5,
+   "vix": 34.1,
+   "spread": 59.1,
+   "mxn": 20.5,
+   "caida": 24.4
+  },
+  {
+   "fecha": "2026-10-08",
+   "indice": 40.2,
+   "vix": 36.5,
+   "spread": 67.7,
+   "mxn": 20.9,
+   "caida": 35.6
+  },
+  {
+   "fecha": "2026-10-09",
+   "indice": 34.0,
+   "vix": 32.1,
+   "spread": 61.4,
+   "mxn": 24.0,
+   "caida": 18.3
+  },
+  {
+   "fecha": "2026-10-12",
+   "indice": 36.1,
+   "vix": 35.0,
+   "spread": 61.4,
+   "mxn": 27.6,
+   "caida": 20.6
+  },
+  {
+   "fecha": "2026-10-13",
+   "indice": 37.5,
+   "vix": 35.4,
+   "spread": 68.9,
+   "mxn": 25.0,
+   "caida": 20.8
+  },
+  {
+   "fecha": "2026-10-14",
+   "indice": 50.6,
+   "vix": 49.3,
+   "spread": 81.5,
+   "mxn": 27.1,
+   "caida": 44.4
+  },
+  {
+   "fecha": "2026-10-15",
+   "indice": 49.0,
+   "vix": 46.4,
+   "spread": 79.5,
+   "mxn": 28.7,
+   "caida": 41.2
+  },
+  {
+   "fecha": "2026-10-16",
+   "indice": 59.0,
+   "vix": 68.9,
+   "spread": 85.2,
+   "mxn": 28.3,
+   "caida": 53.5
+  },
+  {
+   "fecha": "2026-10-19",
+   "indice": 55.5,
+   "vix": 59.9,
+   "spread": 84.3,
+   "mxn": 28.3,
+   "caida": 49.7
+  },
+  {
+   "fecha": "2026-10-20",
+   "indice": 52.9,
+   "vix": 53.0,
+   "spread": 85.9,
+   "mxn": 27.6,
+   "caida": 45.2
+  },
+  {
+   "fecha": "2026-10-21",
+   "indice": 49.2,
+   "vix": 47.9,
+   "spread": 83.0,
+   "mxn": 27.9,
+   "caida": 37.9
+  },
+  {
+   "fecha": "2026-10-22",
+   "indice": 60.0,
+   "vix": 63.7,
+   "spread": 89.3,
+   "mxn": 34.1,
+   "caida": 52.7
+  },
+  {
+   "fecha": "2026-10-23",
+   "indice": 61.5,
+   "vix": 66.1,
+   "spread": 88.2,
+   "mxn": 35.2,
+   "caida": 56.7
+  },
+  {
+   "fecha": "2026-10-26",
+   "indice": 57.5,
+   "vix": 59.5,
+   "spread": 84.0,
+   "mxn": 35.1,
+   "caida": 51.4
+  },
+  {
+   "fecha": "2026-10-27",
+   "indice": 50.0,
+   "vix": 54.2,
+   "spread": 71.0,
+   "mxn": 30.3,
+   "caida": 44.4
+  },
+  {
+   "fecha": "2026-10-28",
+   "indice": 47.1,
+   "vix": 49.5,
+   "spread": 64.5,
+   "mxn": 34.3,
+   "caida": 40.0
+  },
+  {
+   "fecha": "2026-10-29",
+   "indice": 52.7,
+   "vix": 51.9,
+   "spread": 81.5,
+   "mxn": 32.4,
+   "caida": 44.9
+  },
+  {
+   "fecha": "2026-10-30",
+   "indice": 64.2,
+   "vix": 66.0,
+   "spread": 90.7,
+   "mxn": 39.9,
+   "caida": 60.1
+  },
+  {
+   "fecha": "2026-11-02",
+   "indice": 65.9,
+   "vix": 73.4,
+   "spread": 90.3,
+   "mxn": 37.6,
+   "caida": 62.5
+  },
+  {
+   "fecha": "2026-11-03",
+   "indice": 63.4,
+   "vix": 72.4,
+   "spread": 89.1,
+   "mxn": 30.7,
+   "caida": 61.5
+  },
+  {
+   "fecha": "2026-11-04",
+   "indice": 55.2,
+   "vix": 47.3,
+   "spread": 85.1,
+   "mxn": 38.9,
+   "caida": 49.4
+  },
+  {
+   "fecha": "2026-11-05",
+   "indice": 72.3,
+   "vix": 91.7,
+   "spread": 92.0,
+   "mxn": 31.9,
+   "caida": 73.6
+  },
+  {
+   "fecha": "2026-11-06",
+   "indice": 71.6,
+   "vix": 86.8,
+   "spread": 89.8,
+   "mxn": 37.3,
+   "caida": 72.6
+  },
+  {
+   "fecha": "2026-11-09",
+   "indice": 62.3,
+   "vix": 68.4,
+   "spread": 85.8,
+   "mxn": 32.7,
+   "caida": 62.2
+  },
+  {
+   "fecha": "2026-11-10",
+   "indice": 60.8,
+   "vix": 66.1,
+   "spread": 83.3,
+   "mxn": 29.9,
+   "caida": 64.1
+  },
+  {
+   "fecha": "2026-11-11",
+   "indice": 56.4,
+   "vix": 53.9,
+   "spread": 83.3,
+   "mxn": 31.6,
+   "caida": 56.9
+  },
+  {
+   "fecha": "2026-11-12",
+   "indice": 56.8,
+   "vix": 61.5,
+   "spread": 74.1,
+   "mxn": 32.2,
+   "caida": 59.2
+  },
+  {
+   "fecha": "2026-11-13",
+   "indice": 58.9,
+   "vix": 65.1,
+   "spread": 77.8,
+   "mxn": 31.4,
+   "caida": 61.3
+  },
+  {
+   "fecha": "2026-11-16",
+   "indice": 66.6,
+   "vix": 80.2,
+   "spread": 85.9,
+   "mxn": 29.8,
+   "caida": 70.5
+  },
+  {
+   "fecha": "2026-11-17",
+   "indice": 70.0,
+   "vix": 86.2,
+   "spread": 90.4,
+   "mxn": 29.6,
+   "caida": 73.8
+  },
+  {
+   "fecha": "2026-11-18",
+   "indice": 69.7,
+   "vix": 84.3,
+   "spread": 91.9,
+   "mxn": 27.6,
+   "caida": 74.9
+  },
+  {
+   "fecha": "2026-11-19",
+   "indice": 76.6,
+   "vix": 92.0,
+   "spread": 93.6,
+   "mxn": 40.3,
+   "caida": 80.5
+  },
+  {
+   "fecha": "2026-11-20",
+   "indice": 82.2,
+   "vix": 97.7,
+   "spread": 97.7,
+   "mxn": 47.3,
+   "caida": 86.2
+  },
+  {
+   "fecha": "2026-11-23",
+   "indice": 77.5,
+   "vix": 88.7,
+   "spread": 95.8,
+   "mxn": 47.2,
+   "caida": 78.2
+  },
+  {
+   "fecha": "2026-11-24",
+   "indice": 78.8,
+   "vix": 88.3,
+   "spread": 96.9,
+   "mxn": 50.6,
+   "caida": 79.6
+  },
+  {
+   "fecha": "2026-11-25",
+   "indice": 81.7,
+   "vix": 91.7,
+   "spread": 97.7,
+   "mxn": 57.1,
+   "caida": 80.2
+  },
+  {
+   "fecha": "2026-11-27",
+   "indice": 79.0,
+   "vix": 82.2,
+   "spread": 96.2,
+   "mxn": 61.9,
+   "caida": 75.7
+  },
+  {
+   "fecha": "2026-11-30",
+   "indice": 76.4,
+   "vix": 76.6,
+   "spread": 95.0,
+   "mxn": 60.7,
+   "caida": 73.3
+  },
+  {
+   "fecha": "2026-12-01",
+   "indice": 72.3,
+   "vix": 64.5,
+   "spread": 92.5,
+   "mxn": 61.7,
+   "caida": 70.5
+  },
+  {
+   "fecha": "2026-12-02",
+   "indice": 70.4,
+   "vix": 58.8,
+   "spread": 91.2,
+   "mxn": 61.1,
+   "caida": 70.6
+  },
+  {
+   "fecha": "2026-12-03",
+   "indice": 70.0,
+   "vix": 59.3,
+   "spread": 91.2,
+   "mxn": 58.9,
+   "caida": 70.4
+  },
+  {
+   "fecha": "2026-12-04",
+   "indice": 76.8,
+   "vix": 75.6,
+   "spread": 93.7,
+   "mxn": 62.2,
+   "caida": 75.7
+  },
+  {
+   "fecha": "2026-12-07",
+   "indice": 79.4,
+   "vix": 80.9,
+   "spread": 95.5,
+   "mxn": 62.7,
+   "caida": 78.5
+  },
+  {
+   "fecha": "2026-12-08",
+   "indice": 78.2,
+   "vix": 76.0,
+   "spread": 94.9,
+   "mxn": 64.7,
+   "caida": 77.3
+  },
+  {
+   "fecha": "2026-12-09",
+   "indice": 77.5,
+   "vix": 71.3,
+   "spread": 95.5,
+   "mxn": 66.0,
+   "caida": 77.1
+  },
+  {
+   "fecha": "2026-12-10",
+   "indice": 83.2,
+   "vix": 88.0,
+   "spread": 97.6,
+   "mxn": 63.2,
+   "caida": 83.9
+  },
+  {
+   "fecha": "2026-12-11",
+   "indice": 83.3,
+   "vix": 80.8,
+   "spread": 97.6,
+   "mxn": 71.2,
+   "caida": 83.5
+  }
+ ]
+}

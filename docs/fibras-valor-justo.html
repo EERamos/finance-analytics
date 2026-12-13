@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIBRAs: ¿cuánto vale la renta? · Finance Analytics</title>
+<meta name="description" content="Qué es una FIBRA, qué es el cap rate, la ocupación y el NAV, con datos reales de Fibra Prologis, Uno, Monterrey y Danhos y una calculadora de valor implícito.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta <span id="cutoff">—</span></p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="index.html">Inicio</a> <a href="index.html#backtest">Backtest SOXL</a>
+<a href="index.html#drawdowns">Drawdowns</a> <a href="fibras.html">FIBRAs</a> <a href="fibras-valor-justo.html" aria-current="page">FIBRAs: valor justo</a></nav></header>
+
+<main id="contenido">
+<p class="hero-kicker">México · bienes raíces cotizados</p>
+<h1>¿Cuánto vale la renta de una FIBRA?</h1>
+<p class="lede">Una FIBRA es, en simple, <strong>rentar edificios entre muchos</strong>: compras un certificado (CBFI) y recibes tu parte de las rentas. El precio justo, en teoría, sale de una división: la renta anual entre el rendimiento que exiges. Hoy las cuatro FIBRAs grandes pagan un yield de distribución de <strong id="lede-yield">—</strong>, y en las cuatro está <strong>por debajo de su mediana de 5 años</strong>: el mercado paga más por cada peso de distribución que lo usual. Eso no dice "vende"; dice dónde está el precio contra su propia historia.</p>
+
+<dl class="big-numbers" id="big-numbers"></dl>
+
+<h2>Primero lo simple: cuatro ideas</h2>
+<div class="cols two">
+<div><h3>1. FIBRA = rentar edificios entre muchos</h3>
+<p>Un fideicomiso es dueño de naves industriales, centros comerciales u oficinas. Los inquilinos pagan renta, el fideicomiso paga gastos y deuda, y reparte gran parte de lo que sobra a los tenedores de CBFIs como <em>distribución</em>. No eres dueño de un edificio: eres dueño de una rebanada del flujo.</p></div>
+<div><h3>2. Cap rate = renta anual ÷ precio</h3>
+<p>Es el rendimiento de la renta, como el interés de un bono. Si un edificio deja $7 de renta neta al año y vale $100, su cap rate es 7%. Al revés: si exiges 7% y la renta es $7, el valor implícito es $7 ÷ 0.07 = $100. Cap rate alto = precio barato para esa renta; cap rate bajo = precio caro (o renta que se espera que crezca).</p></div>
+<div><h3>3. Ocupación = qué tanto está rentado</h3>
+<p>Si la ocupación es 95%, el 5% del área está vacía y no paga renta. Ocupación alta y estable hace la renta más predecible; ocupación cayendo es la primera señal de que la renta futura puede bajar. Ojo: cada FIBRA la define un poco distinto (al cierre, promedio, por área), así que no es un ranking perfecto.</p></div>
+<div><h3>4. NAV = lo que valen los edificios menos la deuda</h3>
+<p>El valor neto de los activos (NAV, por sus siglas en inglés) es: valor de las propiedades − deuda, dividido entre los CBFIs. Si el precio cotiza abajo del NAV, hay "descuento"; arriba, "prima". En esta página <strong>no publicamos NAV por CBFI</strong>: no lo verificamos de forma homogénea para las cuatro en una fuente pública, y preferimos decirlo que inventarlo.</p></div>
+</div>
+<p><em>Ejemplo inventado, solo para la mecánica:</em> renta potencial de $3.00 por CBFI si todo estuviera ocupado, ocupación de 95% y cap rate exigido de 7%. Renta efectiva ≈ $2.85; valor implícito = $2.85 ÷ 0.07 ≈ <strong>$40.71</strong>. Cambia cualquier supuesto y el "valor justo" se mueve: por eso abajo hay una calculadora, no un número mágico.</p>
+
+<h2>Lo que sí podemos medir hoy</h2>
+<p>Con precios y distribuciones reales podemos calcular el <strong>yield de distribución de los últimos 12 meses</strong> (distribuciones ÷ precio). Lo usamos como <strong>proxy del cap rate implícito</strong>, con una advertencia grande: <strong>no es el cap rate de los inmuebles</strong>. El cap rate verdadero usa la renta neta de las propiedades (NOI) entre su valor; la distribución ya viene después de deuda, gastos, mantenimiento e impuestos, y a veces incluye cosas que no son renta. Es una aproximación útil para comparar contra la propia historia, no una valuación.</p>
+<div class="table-scroll"><div id="tabla"></div></div>
+<p class="fig-note">* Yield 12m = distribuciones de los últimos 12 meses ÷ precio; es también el proxy de cap rate implícito (misma división). "Precio si yield = mediana" es una referencia mecánica: cuánto costaría si el yield volviera a su mediana de 5 años con la misma distribución. No es precio objetivo. Ocupación 3T26 según el reporte de cada FIBRA (definiciones distintas; fuentes abajo).</p>
+
+<h2>El yield contra su historia (5 años)</h2>
+<canvas id="chart" width="960" height="420" style="width:100%;height:auto" role="img" aria-label="Gráfica del yield de distribución de 12 meses de cuatro FIBRAs, últimos 5 años"></canvas>
+<p class="fig-note">Yield de distribución 12 meses, mensual. Cuando la línea baja, el precio subió más rápido que la distribución (o la distribución cayó). Fuente: Yahoo Finance vía yfinance.</p>
+<p id="lectura"></p>
+
+<h2>Calculadora: pon tus supuestos</h2>
+<p>Esto es un modelo del lector, no una recomendación. Mueve la renta potencial por CBFI, la ocupación y el cap rate que exiges; la calculadora divide. La simplificación es deliberada: renta efectiva = renta potencial × ocupación, sin gastos, deuda ni crecimiento. Sirve para sentir la sensibilidad, no para valuar en serio.</p>
+<div class="controls">
+<fieldset class="control"><legend>FIBRA para comparar precio</legend>
+<div class="segmented" id="selector" role="group" aria-label="Elegir FIBRA"></div>
+<p class="help" id="comp-info"></p>
+<button type="button" id="use-occ">Usar su ocupación reportada 3T26</button>
+<button type="button" id="use-dist">Usar su distribución 12m como renta (ojo: distribución ≠ renta)</button>
+</fieldset>
+<div class="control"><label for="rent">Renta potencial anual por CBFI (MXN, si ocupación = 100%): <output id="rent-out"></output></label>
+<input type="range" id="rent" min="0.25" max="6" step="0.05" value="3">
+<p class="help">Supuesto tuyo. El valor inicial es el ejemplo de arriba, no un dato de ninguna FIBRA.</p></div>
+<div class="control"><label for="occ">Ocupación: <output id="occ-out"></output></label>
+<input type="range" id="occ" min="50" max="100" step="0.5" value="95">
+<label for="cap">Cap rate exigido: <output id="cap-out"></output></label>
+<input type="range" id="cap" min="4" max="12" step="0.1" value="7"></div>
+</div>
+<dl class="big-numbers" id="calc-out"></dl>
+<div class="table-scroll"><div id="sens"></div></div>
+<p class="fig-note">Sensibilidad del valor implícito al cap rate, con la renta y ocupación que elegiste. Fíjate en lo violento del movimiento: pasar de exigir 6% a 8% recorta el valor en un cuarto, sin que cambie ni un ladrillo.</p>
+
+<h2>Cómo leerlo sin engañarte</h2>
+<ul class="risks">
+<li><strong>Yield bajo no es automáticamente "caro".</strong> Puede reflejar rentas que crecen rápido (renovaciones muy por arriba de la renta anterior) o activos de mejor calidad. Yield alto tampoco es "barato": puede ser una distribución a punto de caer.</li>
+<li><strong>La distribución no es la renta.</strong> Entre la renta del inquilino y tu distribución hay deuda, gastos, mantenimiento y retenciones. Por eso el proxy de arriba no sustituye al cap rate de las propiedades ni al NAV.</li>
+<li><strong>La ocupación tiene letra chica.</strong> Al cierre vs promedio, portafolio en operación vs mismas propiedades, por área vs por renta: cada FIBRA elige. Compara tendencias de cada una consigo misma antes que entre ellas.</li>
+<li><strong>Distribuciones pasadas no garantizan futuras.</strong> En 2020 varias FIBRAs recortaron; el yield "barato" de marzo de 2020 era en parte una distribución que ya no iba a llegar.</li>
+</ul>
+
+<details class="years-details"><summary>Metodología, fuentes y límites</summary>
+<p id="meta-note"></p>
+<ul id="fuentes"></ul>
+<p>Precio: último cierre sin ajustar por distribuciones. Distribuciones: suma de pagos con fecha ex-distribución en los 365 días previos al corte, según Yahoo Finance (una sola fuente gratuita, sin cruce contra BMV; su historial de FMTY tiene huecos antes de 2020, por eso la ventana de yield es de 5 años). Percentil de yield/precio: posición del valor actual dentro de su distribución de 5 años (mensual para yield, diaria para precio). Código en <span class="mono">mexico-fibras/build_valor_justo.py</span>; la ocupación 3T26 está verificada a mano en ese archivo con fuente y fecha, y hay que re-verificarla cada trimestre.</p>
+</details>
+<p class="disclaimer">Análisis y educación, no asesoramiento de inversión. Ningún número de esta página es un precio objetivo ni una recomendación de compra o venta. Eduardo Ramos, CFA. Datos: Yahoo Finance y reportes 3T26 de cada FIBRA, corte <span id="cutoff2">—</span>.</p>
+</main>
+<script src="fibras-valor-justo-data.js"></script>
+<script>
+const D=window.FIBRAS_VALOR_JUSTO_DATA, R=D.rows;
+const order=['FIBRAPL14.MX','FUNO11.MX','FMTY14.MX','DANHOS13.MX'];
+const short=k=>R[k].label.split(' (')[0];
+document.getElementById('cutoff').textContent=D.meta.cutoff;
+document.getElementById('cutoff2').textContent=D.meta.cutoff;
+document.getElementById('meta-note').textContent=D.meta.source;
+const yields=order.map(k=>R[k].yield_ttm_pct), occs=order.map(k=>R[k].occupancy.pct);
+document.getElementById('lede-yield').textContent=Math.min(...yields).toFixed(2)+'% a '+Math.max(...yields).toFixed(2)+'%';
+document.getElementById('big-numbers').innerHTML=
+ `<div><dt>Yield distribución 12m (rango 4 FIBRAs)</dt><dd>${Math.min(...yields).toFixed(2)}–${Math.max(...yields).toFixed(2)}%</dd></div>
+  <div><dt>Ocupación 3T26 (rango, definiciones distintas)</dt><dd>${Math.min(...occs).toFixed(1)}–${Math.max(...occs).toFixed(1)}%</dd></div>
+  <div><dt>Yield vs su mediana 5 años</dt><dd>4 de 4 abajo</dd></div>
+  <div><dt>Corte de precios</dt><dd>${D.meta.cutoff}</dd></div>`;
+
+document.getElementById('tabla').innerHTML='<table><thead><tr><th>FIBRA</th><th>Precio (MXN)</th><th>Dist. 12m (MXN)</th><th>Yield 12m = proxy cap rate*</th><th>Yield mediano 5a</th><th>Percentil yield 5a</th><th>Percentil precio 5a</th><th>vs máx. 52 sem.</th><th>Precio si yield = mediana</th><th>Ocupación 3T26</th></tr></thead><tbody>'+
+ order.map(k=>{const r=R[k];return `<tr><td>${r.label}</td><td>${r.price.toFixed(2)}</td><td>${r.dist_ttm.toFixed(2)} (${r.dist_ttm_n} pagos)</td><td>${r.yield_ttm_pct.toFixed(2)}%</td><td>${r.yield_median_5y_pct.toFixed(2)}%</td><td>${r.yield_pctl_5y.toFixed(0)}</td><td>${r.price_pctl_5y.toFixed(0)}</td><td>${r.vs_high_52w_pct.toFixed(1)}%</td><td>${r.price_at_median_yield.toFixed(2)}</td><td>${r.occupancy.pct.toFixed(1)}%</td></tr>`}).join('')+'</tbody></table>';
+
+const lowest=order.reduce((a,k)=>R[k].yield_pctl_5y<R[a].yield_pctl_5y?k:a);
+document.getElementById('lectura').textContent=`La lectura corta: los precios están en la parte alta de su rango de 5 años (percentiles ${order.map(k=>R[k].price_pctl_5y.toFixed(0)).join(', ')}) y los yields en la parte baja. El caso extremo es ${short(lowest)}: su yield actual está en el percentil ${R[lowest].yield_pctl_5y.toFixed(0)} de 5 años. Para que el yield volviera a su mediana sin que caiga el precio, la distribución tendría que crecer; para que volviera sin que crezca la distribución, el precio tendría que bajar a la referencia mecánica de la tabla. Cuál de las dos pasa —o ninguna— depende de rentas, ocupación y tasas, no de esta gráfica.`;
+
+document.getElementById('fuentes').innerHTML=
+ `<li>Precios y distribuciones: Yahoo Finance vía yfinance, corte ${D.meta.cutoff}.</li>`+
+ order.map(k=>{const o=R[k].occupancy;return `<li>${short(k)}: ocupación ${o.pct.toFixed(1)}%, ${o.period}, ${o.definition}.${o.rent_note?' Renta: '+o.rent_note+'.':''} Fuente: <a href="${o.url}">${o.source}</a>.</li>`}).join('')+
+ `<li>NAV por CBFI: no incluido (no verificado de forma homogénea para las cuatro).</li>`;
+
+// Yield history chart (same style as fibras.html)
+const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height,p=56;
+const all=order.flatMap(k=>D.yield_series[k]),ymax=Math.max(...all)*1.1;
+const X=i=>p+i/(D.yield_dates.length-1)*(W-2*p),Y=v=>H-p-v/ymax*(H-2*p);
+x.strokeStyle='#8a7f63';x.fillStyle='#3a3428';x.font='15px IBM Plex Mono';
+x.beginPath();x.moveTo(p,p/2);x.lineTo(p,H-p);x.lineTo(W-p,H-p);x.stroke();
+[2,4,6,8,10].filter(v=>v<ymax).forEach(v=>{x.fillText(v+'%',14,Y(v)+5);x.beginPath();x.moveTo(p,Y(v));x.lineTo(W-p,Y(v));x.strokeStyle='#ddd3ba';x.stroke();});
+const colors={'FIBRAPL14.MX':'#14635d','FUNO11.MX':'#c98a2b','FMTY14.MX':'#5b6abf','DANHOS13.MX':'#8a5ba6'};
+order.forEach(k=>{x.beginPath();D.yield_series[k].forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));
+ x.strokeStyle=colors[k];x.lineWidth=2.5;x.stroke();
+ x.fillStyle=colors[k];x.fillText(short(k).replace('Fibra ',''),W-p-150,Y(D.yield_series[k].at(-1))+5);});
+x.fillStyle='#3a3428';x.fillText(D.yield_dates[0].slice(0,4),p,H-p+24);x.fillText(D.yield_dates.at(-1).slice(0,4),W-p-40,H-p+24);
+
+// Calculator (reader-input model)
+let sel='FIBRAPL14.MX';
+const selEl=document.getElementById('selector');
+selEl.innerHTML=order.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sel}">${short(k).replace('Fibra ','')}</button>`).join('');
+const $=id=>document.getElementById(id);
+function calc(){
+ const rent=+$('rent').value, occ=+$('occ').value, cap=+$('cap').value;
+ $('rent-out').textContent='$'+rent.toFixed(2);
+ $('occ-out').textContent=occ.toFixed(1)+'%';
+ $('cap-out').textContent=cap.toFixed(1)+'%';
+ const noi=rent*occ/100, val=noi/(cap/100), price=R[sel].price;
+ $('comp-info').textContent=`${R[sel].label}: precio ${price.toFixed(2)} MXN (${D.meta.cutoff}), distribución 12m ${R[sel].dist_ttm.toFixed(2)} MXN, ocupación 3T26 ${R[sel].occupancy.pct.toFixed(1)}%.`;
+ $('calc-out').innerHTML=
+  `<div><dt>Renta efectiva (renta × ocupación)</dt><dd>$${noi.toFixed(2)}</dd></div>
+   <div><dt>Valor implícito (renta efectiva ÷ cap rate)</dt><dd>$${val.toFixed(2)}</dd></div>
+   <div><dt>Precio real de ${short(sel)}</dt><dd>$${price.toFixed(2)}</dd></div>
+   <div><dt>Implícito vs precio real</dt><dd>${(val/price-1>=0?'+':'')+((val/price-1)*100).toFixed(1)}%</dd></div>`;
+ $('sens').innerHTML='<table><thead><tr><th>Cap rate exigido</th>'+[5,6,7,8,9,10].map(v=>`<th>${v}%</th>`).join('')+'</tr></thead><tbody><tr><td>Valor implícito (MXN)</td>'+
+  [5,6,7,8,9,10].map(v=>`<td>${(noi/(v/100)).toFixed(2)}</td>`).join('')+'</tr></tbody></table>';
+}
+selEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.k;
+ selEl.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));calc();});
+['rent','occ','cap'].forEach(id=>$(id).addEventListener('input',calc));
+$('use-occ').addEventListener('click',()=>{$('occ').value=R[sel].occupancy.pct;calc();});
+$('use-dist').addEventListener('click',()=>{$('rent').value=R[sel].dist_ttm;calc();});
+calc();
+</script>
+</body></html>
