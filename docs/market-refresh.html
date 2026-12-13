@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market refresh · Sector rotation, VIX term, MXN carry | Finance Analytics</title>
+<meta name="description" content="Refreshed 13 December 2026, market cut-off 11 December: defensive sectors lead over 3 months, the VIX curve stays in shallow contango, and MXN carry no longer covers peso depreciation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 48px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6vw,68px);line-height:1.02;margin:28px 0 14px;max-width:17ch}
+h2{font-family:var(--display);font-weight:900;font-size:clamp(28px,4vw,40px);margin:44px 0 8px}
+.lede-p{font-size:21px;max-width:62ch}.note{font-size:16px;color:var(--ink-soft);max-width:72ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:2px solid var(--rule);margin:26px 0}
+.kpis div{padding:14px 16px 14px 0;border-right:1px solid var(--hair)}
+.kpis b{font-family:var(--display);font-size:34px;display:block;line-height:1}
+.kpis span{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:8px 6px;border-bottom:2px solid var(--rule)}
+td{padding:7px 6px;border-bottom:1px solid var(--hair)}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pos{color:var(--green)}.neg{color:var(--neg)}
+.table-scroll{overflow-x:auto}
+button{font-family:var(--mono);font-size:13px;padding:6px 12px;background:transparent;border:1px solid var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+input[type=range]{width:min(420px,90%)}
+.bar-row{display:grid;grid-template-columns:64px 1fr 76px;gap:10px;align-items:center;margin:5px 0;font-family:var(--mono);font-size:14px}
+.bar-track{height:16px;background:var(--paper-2);position:relative}
+.bar-fill{position:absolute;top:0;bottom:0;background:var(--green)}
+.bar-fill.neg-bar{background:var(--neg)}
+</style></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA · Reproducible data</p></div>
+<p class="mast-meta" id="dateline">Market refresh · <a href="index.html">Home</a></p>
+</header>
+<main class="wrap">
+<h1>Defence is leading. The carry is not paying.</h1>
+<p class="lede-p">Three checks, refreshed from free sources. Health care and
+staples lead the last three months while technology lags. The VIX sits high
+but its curve still slopes up. And the peso has weakened far more than the
+rate gap pays you to hold it.</p>
+<div class="kpis" id="kpis"></div>
+
+<section aria-labelledby="sec-h">
+<h2 id="sec-h">Sector rotation: a defensive tape</h2>
+<p>Returns are total return (dividends reinvested) for the eleven SPDR sector
+ETFs. Rank change compares the 3-month rank with the 12-month rank, so a
+positive number means the sector is climbing the table.</p>
+<p><button data-h="r1m" aria-pressed="false">1 month</button>
+<button data-h="r3m" aria-pressed="true">3 months</button>
+<button data-h="r6m" aria-pressed="false">6 months</button>
+<button data-h="r12m" aria-pressed="false">12 months</button></p>
+<div id="sector-bars" role="img" aria-label="Bar chart of sector returns for the selected horizon"></div>
+<div class="table-scroll" tabindex="0"><table id="sector-table">
+<caption>Sector returns to the cut-off, percent</caption>
+<thead><tr><th scope="col">Sector</th><th scope="col" class="num">1m</th>
+<th scope="col" class="num">3m</th><th scope="col" class="num">6m</th>
+<th scope="col" class="num">12m</th><th scope="col" class="num">YTD</th>
+<th scope="col" class="num">vs SPY 3m (pp)</th><th scope="col" class="num">Rank change</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="note" id="sector-note"></p>
+</section>
+
+<section aria-labelledby="vix-h">
+<h2 id="vix-h">VIX term structure: nervous, not panicking</h2>
+<p>The VIX is the options market's guess of S&amp;P 500 volatility over the next
+30 days. The curve adds 9-day, 3-month and 6-month versions. When longer
+horizons price higher than shorter ones, traders call it contango: the normal,
+calm shape. A flip into backwardation is the stress signal.</p>
+<div class="table-scroll" tabindex="0"><table id="vix-table">
+<caption>VIX curve at the cut-off</caption>
+<thead><tr><th scope="col">Index</th><th scope="col" class="num">Horizon (days)</th>
+<th scope="col" class="num">Level</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="vix-note"></p>
+</section>
+
+<section aria-labelledby="mxn-h">
+<h2 id="mxn-h">MXN carry: the gap is thin, the move was not</h2>
+<p>Carry here is simple arithmetic. Hold pesos, earn the Mexican rate, pay the
+US rate, and keep the difference, unless the peso falls by more than that gap.
+The rate gap below is the latest FRED month, because that series arrives with
+a lag. It is not today's policy rate, and there are no forwards, costs or
+taxes in the math.</p>
+<p><label for="dep">Assumed peso depreciation over 12 months:
+<output id="dep-out"></output></label><br>
+<input type="range" id="dep" min="-10" max="20" step="1" value="3"
+ aria-describedby="carry-out"></p>
+<p class="lede-p" id="carry-out" aria-live="polite"></p>
+<p class="note" id="mxn-note"></p>
+</section>
+
+<footer>
+<p class="note" id="sources"></p>
+<p class="note">Reproduce: <span class="mono">.venv/bin/python tools/build_market_refresh.py</span>.
+Educational analysis, not investment advice.</p>
+</footer>
+</main>
+<script src="market-refresh-data.js"></script>
+<script>
+const D=window.MARKET_REFRESH,$=id=>document.getElementById(id);
+const pc=v=>(v>0?"+":"")+v.toFixed(2)+"%", cls=v=>v>=0?"pos":"neg";
+$("dateline").innerHTML=`Market refresh · cut-off ${D.meta.cutoff} · refreshed `+
+ `${D.meta.refreshed_utc.slice(0,10)} · <a href="index.html">Home</a>`;
+const lead=D.sectors[0],lag=D.sectors[D.sectors.length-1];
+$("kpis").innerHTML=[
+ [pc(lead.r3m),lead.ticker+" "+lead.name+", 3m"],
+ [pc(lag.r3m),lag.ticker+" "+lag.name+", 3m"],
+ [D.vix.curve[1].value.toFixed(2),"VIX, "+D.vix.vix_percentile+"th percentile"],
+ [D.mxn_carry.diff_pp.toFixed(2)+" pp","MXN rate gap, "+D.mxn_carry.diff_asof]
+].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+function bars(h){
+ const rows=[...D.sectors].sort((a,b)=>b[h]-a[h]);
+ const max=Math.max(...rows.map(r=>Math.abs(r[h])));
+ $("sector-bars").innerHTML=rows.map(r=>{
+  const w=Math.abs(r[h])/max*50, left=r[h]>=0?50:50-w;
+  return `<div class="bar-row"><span>${r.ticker}</span><span class="bar-track">`+
+   `<span class="bar-fill ${r[h]<0?"neg-bar":""}" style="left:${left}%;width:${w}%"></span></span>`+
+   `<span class="${cls(r[h])}">${pc(r[h])}</span></div>`;}).join("");
+}
+bars("r3m");
+document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-h]").forEach(x=>x.setAttribute("aria-pressed","false"));
+ b.setAttribute("aria-pressed","true");bars(b.dataset.h);});
+document.querySelector("#sector-table tbody").innerHTML=D.sectors.map(r=>
+ `<tr><td>${r.ticker} · ${r.name}</td>`+
+ ["r1m","r3m","r6m","r12m","ytd","vs_spy_3m_pp"].map(k=>
+  `<td class="num ${cls(r[k])}">${pc(r[k])}</td>`).join("")+
+ `<td class="num">${r.rank_change>0?"+":""}${r.rank_change}</td></tr>`).join("");
+$("sector-note").textContent=`SPY returned ${pc(D.spy.r3m)} over 3 months. `+
+ `${D.breadth_beating_spy_3m} of 11 sectors beat it, which says more about `+
+ `how concentrated the fall was than about broad strength. Defensives `+
+ `(staples, utilities, health care) averaged ${pc(D.defensive_avg_3m)} against `+
+ `${pc(D.cyclical_avg_3m)} for the rest.`;
+document.querySelector("#vix-table tbody").innerHTML=D.vix.curve.map(c=>
+ `<tr><td>${c.label}</td><td class="num">${c.days}</td>`+
+ `<td class="num">${c.value.toFixed(2)}</td></tr>`).join("");
+$("vix-note").textContent=`Slope (3m minus 30d) is +${D.vix.slope_3m_minus_30d.toFixed(2)}, `+
+ `the ${D.vix.slope_percentile}th percentile since ${D.vix.common_start} `+
+ `(median +${D.vix.slope_median.toFixed(2)}; contango on ${D.vix.pct_days_contango}% of days). `+
+ `The front ratio VIX9D/VIX is ${D.vix.front_ratio_9d_30d.toFixed(3)}. `+
+ `Read: implied volatility is elevated, but the curve has not flipped, so `+
+ `the options market is pricing nerves, not a crash already under way.`;
+function carry(){
+ const dep=+$("dep").value;
+ $("dep-out").textContent=dep+"%";
+ const ret=D.mxn_carry.diff_pp-dep;
+ $("carry-out").innerHTML=`Gap ${D.mxn_carry.diff_pp.toFixed(2)} pp minus `+
+  `${dep}% depreciation = <strong class="${cls(ret)}">${pc(ret)}</strong> over 12 months, before costs.`;
+}
+$("dep").oninput=carry;carry();
+$("mxn-note").textContent=`Spot USD/MXN ${D.mxn_carry.spot} on ${D.mxn_carry.spot_date} `+
+ `(FX prints on Sunday; equities do not). The peso weakened `+
+ `${pc(D.mxn_carry.spot_chg_3m_pct)} in 3 months and ${pc(D.mxn_carry.spot_chg_12m_pct)} `+
+ `in 12. Against a ${D.mxn_carry.diff_pp.toFixed(2)} pp gap `+
+ `(${D.mxn_carry.diff_percentile}th percentile, median ${D.mxn_carry.diff_median_pp.toFixed(2)} pp), `+
+ `the last year of carry arithmetic is ${pc(D.mxn_carry.carry_minus_spot_12m_pp)}. `+
+ `Break-even is a depreciation of exactly the gap. Anything larger eats the carry.`;
+$("sources").textContent="Sources. "+D.meta.source+" "+D.meta.note;
+</script>
+</body></html>
