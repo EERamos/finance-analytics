@@ -1,0 +1,397 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "start": "1993-01-29",
+  "sessions": 8526,
+  "months": 406,
+  "monthly_first": "1993-02-28",
+  "monthly_last": "2026-11-30",
+  "cost_bp": 10,
+  "note": "Mes parcial final excluido de medias mensuales; Bonferroni 12 meses: |t| ≳ 2.9."
+ },
+ "by_month": [
+  {
+   "month": 1,
+   "label": "ene",
+   "n": 33,
+   "mean_pct": 0.755,
+   "median_pct": 1.593,
+   "sd_pct": 4.084,
+   "pos_pct": 60.6,
+   "t": 1.06,
+   "best_pct": 8.0,
+   "worst_pct": -8.2
+  },
+  {
+   "month": 2,
+   "label": "feb",
+   "n": 34,
+   "mean_pct": 0.002,
+   "median_pct": 0.446,
+   "sd_pct": 4.139,
+   "pos_pct": 52.9,
+   "t": 0.0,
+   "best_pct": 6.9,
+   "worst_pct": -10.7
+  },
+  {
+   "month": 3,
+   "label": "mar",
+   "n": 34,
+   "mean_pct": 0.955,
+   "median_pct": 1.686,
+   "sd_pct": 4.506,
+   "pos_pct": 67.6,
+   "t": 1.24,
+   "best_pct": 9.7,
+   "worst_pct": -12.5
+  },
+  {
+   "month": 4,
+   "label": "abr",
+   "n": 34,
+   "mean_pct": 2.001,
+   "median_pct": 1.271,
+   "sd_pct": 4.632,
+   "pos_pct": 73.5,
+   "t": 2.52,
+   "best_pct": 12.7,
+   "worst_pct": -8.8
+  },
+  {
+   "month": 5,
+   "label": "may",
+   "n": 34,
+   "mean_pct": 1.197,
+   "median_pct": 1.648,
+   "sd_pct": 3.549,
+   "pos_pct": 70.6,
+   "t": 1.97,
+   "best_pct": 6.3,
+   "worst_pct": -7.9
+  },
+  {
+   "month": 6,
+   "label": "jun",
+   "n": 34,
+   "mean_pct": 0.436,
+   "median_pct": 0.606,
+   "sd_pct": 3.789,
+   "pos_pct": 64.7,
+   "t": 0.67,
+   "best_pct": 7.0,
+   "worst_pct": -8.4
+  },
+  {
+   "month": 7,
+   "label": "jul",
+   "n": 34,
+   "mean_pct": 1.416,
+   "median_pct": 1.657,
+   "sd_pct": 3.773,
+   "pos_pct": 64.7,
+   "t": 2.19,
+   "best_pct": 9.2,
+   "worst_pct": -7.9
+  },
+  {
+   "month": 8,
+   "label": "ago",
+   "n": 34,
+   "mean_pct": 0.064,
+   "median_pct": 0.982,
+   "sd_pct": 4.231,
+   "pos_pct": 64.7,
+   "t": 0.09,
+   "best_pct": 7.0,
+   "worst_pct": -14.1
+  },
+  {
+   "month": 9,
+   "label": "sep",
+   "n": 34,
+   "mean_pct": -0.468,
+   "median_pct": 0.3,
+   "sd_pct": 4.839,
+   "pos_pct": 52.9,
+   "t": -0.56,
+   "best_pct": 9.0,
+   "worst_pct": -10.5
+  },
+  {
+   "month": 10,
+   "label": "oct",
+   "n": 34,
+   "mean_pct": 1.606,
+   "median_pct": 2.092,
+   "sd_pct": 5.142,
+   "pos_pct": 61.8,
+   "t": 1.82,
+   "best_pct": 10.9,
+   "worst_pct": -16.5
+  },
+  {
+   "month": 11,
+   "label": "nov",
+   "n": 34,
+   "mean_pct": 2.292,
+   "median_pct": 2.855,
+   "sd_pct": 4.246,
+   "pos_pct": 73.5,
+   "t": 3.15,
+   "best_pct": 10.9,
+   "worst_pct": -7.5
+  },
+  {
+   "month": 12,
+   "label": "dic",
+   "n": 33,
+   "mean_pct": 0.971,
+   "median_pct": 1.213,
+   "sd_pct": 3.426,
+   "pos_pct": 69.7,
+   "t": 1.63,
+   "best_pct": 6.7,
+   "worst_pct": -8.8
+  }
+ ],
+ "halves": {
+  "nov_abr": {
+   "n": 202,
+   "mean_pct": 1.166,
+   "median_pct": 1.347,
+   "sd_pct": 4.214,
+   "pos_pct": 66.3,
+   "t": 3.93
+  },
+  "may_oct": {
+   "n": 204,
+   "mean_pct": 0.708,
+   "median_pct": 1.295,
+   "sd_pct": 4.276,
+   "pos_pct": 63.2,
+   "t": 2.37
+  },
+  "diff_mean_pp": 0.457,
+  "welch_t": 1.09
+ },
+ "subperiods": [
+  {
+   "period": "1993–2009",
+   "nov_abr": {
+    "n": 101,
+    "mean_pct": 0.999,
+    "median_pct": 1.279,
+    "sd_pct": 4.246,
+    "pos_pct": 64.4,
+    "t": 2.36
+   },
+   "may_oct": {
+    "n": 102,
+    "mean_pct": 0.419,
+    "median_pct": 1.034,
+    "sd_pct": 4.462,
+    "pos_pct": 59.8,
+    "t": 0.95
+   },
+   "diff_mean_pp": 0.58,
+   "welch_t": 0.95
+  },
+  {
+   "period": "2010–corte",
+   "nov_abr": {
+    "n": 101,
+    "mean_pct": 1.332,
+    "median_pct": 1.593,
+    "sd_pct": 4.196,
+    "pos_pct": 68.3,
+    "t": 3.19
+   },
+   "may_oct": {
+    "n": 102,
+    "mean_pct": 0.997,
+    "median_pct": 1.737,
+    "sd_pct": 4.083,
+    "pos_pct": 66.7,
+    "t": 2.47
+   },
+   "diff_mean_pp": 0.335,
+   "welch_t": 0.58
+  }
+ ],
+ "january": {
+  "jan": {
+   "n": 33,
+   "mean_pct": 0.755,
+   "median_pct": 1.593,
+   "sd_pct": 4.084,
+   "pos_pct": 60.6,
+   "t": 1.06
+  },
+  "rest": {
+   "n": 373,
+   "mean_pct": 0.952,
+   "median_pct": 1.286,
+   "sd_pct": 4.265,
+   "pos_pct": 65.1,
+   "t": 4.31
+  },
+  "welch_t": -0.26
+ },
+ "by_dow": [
+  {
+   "dow": 0,
+   "label": "lun",
+   "n": 1603,
+   "mean_bp": 6.16,
+   "median_bp": 7.83,
+   "pos_pct": 55.5,
+   "t": 1.93
+  },
+  {
+   "dow": 1,
+   "label": "mar",
+   "n": 1751,
+   "mean_bp": 7.07,
+   "median_bp": 4.4,
+   "pos_pct": 51.9,
+   "t": 2.56
+  },
+  {
+   "dow": 2,
+   "label": "mié",
+   "n": 1749,
+   "mean_bp": 5.98,
+   "median_bp": 8.22,
+   "pos_pct": 55.1,
+   "t": 2.21
+  },
+  {
+   "dow": 3,
+   "label": "jue",
+   "n": 1715,
+   "mean_bp": 1.0,
+   "median_bp": 6.28,
+   "pos_pct": 53.1,
+   "t": 0.35
+  },
+  {
+   "dow": 4,
+   "label": "vie",
+   "n": 1707,
+   "mean_bp": 3.03,
+   "median_bp": 7.6,
+   "pos_pct": 54.4,
+   "t": 1.14
+  }
+ ],
+ "turn_of_month": {
+  "tom_days": {
+   "n": 1628,
+   "mean_pct": 0.081,
+   "median_pct": 0.089,
+   "sd_pct": 1.133,
+   "pos_pct": 54.9,
+   "t": 2.87,
+   "mean_bp": 8.05
+  },
+  "rest_days": {
+   "n": 6897,
+   "mean_pct": 0.038,
+   "median_pct": 0.064,
+   "sd_pct": 1.177,
+   "pos_pct": 53.8,
+   "t": 2.71,
+   "mean_bp": 3.84
+  },
+  "welch_t": 1.34,
+  "share_days_pct": 19.1
+ },
+ "strategies": [
+  {
+   "key": "bh",
+   "label": "Buy & hold SPY",
+   "start": "1993-01-29",
+   "end": "2026-12-11",
+   "final_multiple": 29.322,
+   "cagr_pct": 10.49,
+   "vol_pct": 18.56,
+   "sharpe": 0.63,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  {
+   "key": "nov_abr",
+   "label": "Solo nov–abr (10 pb/cambio)",
+   "start": "1993-01-29",
+   "end": "2026-12-11",
+   "final_multiple": 7.83,
+   "cagr_pct": 6.27,
+   "vol_pct": 13.3,
+   "sharpe": 0.52,
+   "max_dd_pct": -36.8,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 10.5
+  },
+  {
+   "key": "nov_abr_free",
+   "label": "Solo nov–abr (coste 0)",
+   "start": "1993-01-29",
+   "end": "2026-12-11",
+   "final_multiple": 8.38,
+   "cagr_pct": 6.48,
+   "vol_pct": 13.3,
+   "sharpe": 0.54,
+   "max_dd_pct": -36.5,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 10.5
+  },
+  {
+   "key": "may_oct",
+   "label": "Solo may–oct (10 pb/cambio)",
+   "start": "1993-01-29",
+   "end": "2026-12-11",
+   "final_multiple": 3.269,
+   "cagr_pct": 3.56,
+   "vol_pct": 12.94,
+   "sharpe": 0.34,
+   "max_dd_pct": -45.4,
+   "max_dd_date": "2008-10-27",
+   "worst_day_pct": -9.84,
+   "best_day_pct": 14.52
+  }
+ ],
+ "year_wins": {
+  "years": 32,
+  "beat_bh_years": 7
+ },
+ "best_month": {
+  "month": 11,
+  "label": "nov",
+  "n": 34,
+  "mean_pct": 2.292,
+  "median_pct": 2.855,
+  "sd_pct": 4.246,
+  "pos_pct": 73.5,
+  "t": 3.15,
+  "best_pct": 10.9,
+  "worst_pct": -7.5
+ },
+ "worst_month": {
+  "month": 9,
+  "label": "sep",
+  "n": 34,
+  "mean_pct": -0.468,
+  "median_pct": 0.3,
+  "sd_pct": 4.839,
+  "pos_pct": 52.9,
+  "t": -0.56,
+  "best_pct": 9.0,
+  "worst_pct": -10.5
+ }
+}

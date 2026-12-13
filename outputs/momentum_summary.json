@@ -1,0 +1,360 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "cost_bp": 10.0,
+  "rule": "top 3 sectores por retorno 12-1, equiponderados, rebalanceo mensual",
+  "universe_note": "XLRE desde 2015 y XLC desde 2018 entran cuando tienen historia; sin backfill",
+  "first_month": "2000-01-31",
+  "beat_spy_months_pct": 52.5,
+  "current_signal_month": "2026-12-11"
+ },
+ "rows": [
+  {
+   "key": "momentum_top3",
+   "label": "Momentum 12-1 · top 3",
+   "start_month": "2000-01-31",
+   "end_month": "2026-12-11",
+   "months": 324,
+   "final_multiple": 8.765,
+   "cagr_pct": 8.37,
+   "vol_pct": 15.1,
+   "sharpe": 0.61,
+   "max_drawdown_pct": -41.4,
+   "max_dd_month": "2009-02-27",
+   "worst_month_pct": -14.9,
+   "best_month_pct": 12.0,
+   "positive_months_pct": 61.4,
+   "turnover_per_year": 5.44
+  },
+  {
+   "key": "lowvol_top3",
+   "label": "Baja volatilidad · 3 más tranquilos",
+   "start_month": "2000-01-31",
+   "end_month": "2026-12-11",
+   "months": 324,
+   "final_multiple": 5.487,
+   "cagr_pct": 6.51,
+   "vol_pct": 12.6,
+   "sharpe": 0.56,
+   "max_drawdown_pct": -37.6,
+   "max_dd_month": "2009-02-27",
+   "worst_month_pct": -14.0,
+   "best_month_pct": 9.6,
+   "positive_months_pct": 61.7,
+   "turnover_per_year": 3.07
+  },
+  {
+   "key": "equal_weight",
+   "label": "Sectores equiponderados",
+   "start_month": "2000-01-31",
+   "end_month": "2026-12-11",
+   "months": 324,
+   "final_multiple": 8.994,
+   "cagr_pct": 8.48,
+   "vol_pct": 14.6,
+   "sharpe": 0.63,
+   "max_drawdown_pct": -49.2,
+   "max_dd_month": "2009-02-27",
+   "worst_month_pct": -16.9,
+   "best_month_pct": 13.0,
+   "positive_months_pct": 64.5,
+   "turnover_per_year": 0.35
+  },
+  {
+   "key": "spy",
+   "label": "SPY buy & hold",
+   "start_month": "2000-01-31",
+   "end_month": "2026-12-11",
+   "months": 324,
+   "final_multiple": 7.675,
+   "cagr_pct": 7.84,
+   "vol_pct": 15.1,
+   "sharpe": 0.58,
+   "max_drawdown_pct": -50.8,
+   "max_dd_month": "2009-02-27",
+   "worst_month_pct": -16.5,
+   "best_month_pct": 12.7,
+   "positive_months_pct": 62.7,
+   "turnover_per_year": 0.0
+  }
+ ],
+ "fragility": [
+  {
+   "lookback_months": 6,
+   "top_n": 1,
+   "cagr_pct": 7.99,
+   "sharpe": 0.49,
+   "max_drawdown_pct": -43.8,
+   "final_multiple": 8.276,
+   "turnover_per_year": 11.96,
+   "months": 330
+  },
+  {
+   "lookback_months": 6,
+   "top_n": 2,
+   "cagr_pct": 8.59,
+   "sharpe": 0.62,
+   "max_drawdown_pct": -38.4,
+   "final_multiple": 9.642,
+   "turnover_per_year": 9.74,
+   "months": 330
+  },
+  {
+   "lookback_months": 6,
+   "top_n": 3,
+   "cagr_pct": 7.64,
+   "sharpe": 0.59,
+   "max_drawdown_pct": -40.4,
+   "final_multiple": 7.565,
+   "turnover_per_year": 7.71,
+   "months": 330
+  },
+  {
+   "lookback_months": 6,
+   "top_n": 5,
+   "cagr_pct": 7.98,
+   "sharpe": 0.61,
+   "max_drawdown_pct": -41.4,
+   "final_multiple": 8.254,
+   "turnover_per_year": 5.25,
+   "months": 330
+  },
+  {
+   "lookback_months": 9,
+   "top_n": 1,
+   "cagr_pct": 8.65,
+   "sharpe": 0.51,
+   "max_drawdown_pct": -47.2,
+   "final_multiple": 9.581,
+   "turnover_per_year": 9.5,
+   "months": 327
+  },
+  {
+   "lookback_months": 9,
+   "top_n": 2,
+   "cagr_pct": 7.28,
+   "sharpe": 0.51,
+   "max_drawdown_pct": -47.0,
+   "final_multiple": 6.78,
+   "turnover_per_year": 7.64,
+   "months": 327
+  },
+  {
+   "lookback_months": 9,
+   "top_n": 3,
+   "cagr_pct": 8.02,
+   "sharpe": 0.59,
+   "max_drawdown_pct": -44.1,
+   "final_multiple": 8.181,
+   "turnover_per_year": 6.22,
+   "months": 327
+  },
+  {
+   "lookback_months": 9,
+   "top_n": 5,
+   "cagr_pct": 8.59,
+   "sharpe": 0.66,
+   "max_drawdown_pct": -40.0,
+   "final_multiple": 9.457,
+   "turnover_per_year": 3.98,
+   "months": 327
+  },
+  {
+   "lookback_months": 12,
+   "top_n": 1,
+   "cagr_pct": 7.52,
+   "sharpe": 0.45,
+   "max_drawdown_pct": -58.1,
+   "final_multiple": 7.076,
+   "turnover_per_year": 8.41,
+   "months": 324
+  },
+  {
+   "lookback_months": 12,
+   "top_n": 2,
+   "cagr_pct": 8.27,
+   "sharpe": 0.56,
+   "max_drawdown_pct": -45.3,
+   "final_multiple": 8.553,
+   "turnover_per_year": 6.53,
+   "months": 324
+  },
+  {
+   "lookback_months": 12,
+   "top_n": 3,
+   "cagr_pct": 8.37,
+   "sharpe": 0.61,
+   "max_drawdown_pct": -41.4,
+   "final_multiple": 8.765,
+   "turnover_per_year": 5.44,
+   "months": 324
+  },
+  {
+   "lookback_months": 12,
+   "top_n": 5,
+   "cagr_pct": 8.09,
+   "sharpe": 0.62,
+   "max_drawdown_pct": -42.0,
+   "final_multiple": 8.173,
+   "turnover_per_year": 3.62,
+   "months": 324
+  }
+ ],
+ "cost_grid": [
+  {
+   "cost_bp": 0.0,
+   "cagr_pct": 8.96,
+   "final_multiple": 10.142
+  },
+  {
+   "cost_bp": 10.0,
+   "cagr_pct": 8.37,
+   "final_multiple": 8.765
+  },
+  {
+   "cost_bp": 25.0,
+   "cagr_pct": 7.5,
+   "final_multiple": 7.041
+  },
+  {
+   "cost_bp": 50.0,
+   "cagr_pct": 6.05,
+   "final_multiple": 4.885
+  }
+ ],
+ "subperiods": [
+  {
+   "label": "2000–2009",
+   "months": 120,
+   "momentum_cagr_pct": 2.9,
+   "spy_cagr_pct": -1.0
+  },
+  {
+   "label": "2010–2019",
+   "months": 120,
+   "momentum_cagr_pct": 9.6,
+   "spy_cagr_pct": 13.4
+  },
+  {
+   "label": "2020–corte",
+   "months": 84,
+   "momentum_cagr_pct": 14.9,
+   "spy_cagr_pct": 13.4
+  }
+ ],
+ "holding_freq": [
+  {
+   "ticker": "XLK",
+   "name": "Tecnología",
+   "months_held_pct": 42.6
+  },
+  {
+   "ticker": "XLF",
+   "name": "Finanzas",
+   "months_held_pct": 27.2
+  },
+  {
+   "ticker": "XLE",
+   "name": "Energía",
+   "months_held_pct": 34.0
+  },
+  {
+   "ticker": "XLV",
+   "name": "Salud",
+   "months_held_pct": 30.2
+  },
+  {
+   "ticker": "XLI",
+   "name": "Industria",
+   "months_held_pct": 25.9
+  },
+  {
+   "ticker": "XLY",
+   "name": "Consumo discrecional",
+   "months_held_pct": 33.3
+  },
+  {
+   "ticker": "XLP",
+   "name": "Consumo básico",
+   "months_held_pct": 23.5
+  },
+  {
+   "ticker": "XLU",
+   "name": "Utilities",
+   "months_held_pct": 33.3
+  },
+  {
+   "ticker": "XLB",
+   "name": "Materiales",
+   "months_held_pct": 31.5
+  },
+  {
+   "ticker": "XLRE",
+   "name": "Real estate",
+   "months_held_pct": 5.2
+  },
+  {
+   "ticker": "XLC",
+   "name": "Comunicaciones",
+   "months_held_pct": 13.3
+  }
+ ],
+ "current_ranking": [
+  {
+   "ticker": "XLE",
+   "name": "Energía",
+   "signal_12_1_pct": 41.9
+  },
+  {
+   "ticker": "XLV",
+   "name": "Salud",
+   "signal_12_1_pct": 19.9
+  },
+  {
+   "ticker": "XLP",
+   "name": "Consumo básico",
+   "signal_12_1_pct": 19.7
+  },
+  {
+   "ticker": "XLB",
+   "name": "Materiales",
+   "signal_12_1_pct": 15.8
+  },
+  {
+   "ticker": "XLK",
+   "name": "Tecnología",
+   "signal_12_1_pct": 12.8
+  },
+  {
+   "ticker": "XLRE",
+   "name": "Real estate",
+   "signal_12_1_pct": 10.9
+  },
+  {
+   "ticker": "XLI",
+   "name": "Industria",
+   "signal_12_1_pct": 8.5
+  },
+  {
+   "ticker": "XLF",
+   "name": "Finanzas",
+   "signal_12_1_pct": 5.1
+  },
+  {
+   "ticker": "XLU",
+   "name": "Utilities",
+   "signal_12_1_pct": 4.2
+  },
+  {
+   "ticker": "XLY",
+   "name": "Consumo discrecional",
+   "signal_12_1_pct": 1.4
+  },
+  {
+   "ticker": "XLC",
+   "name": "Comunicaciones",
+   "signal_12_1_pct": -6.3
+  }
+ ]
+}

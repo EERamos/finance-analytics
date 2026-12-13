@@ -1,0 +1,408 @@
+{
+ "meta": {
+  "source": "FRED (Federal Reserve Bank of St. Louis) vía fredgraph.csv (consultado 2026-12-13) (CPIAUCSL) + yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "common_start": "2007-06-30",
+  "cutoff": "2026-11-30",
+  "months": 232,
+  "note": "Régimen con inflación del mes anterior (rezago de publicación). Bloque común desde 2007: el régimen >6% es casi solo 2021-2023; no incluye los setenta porque los ETF no existían."
+ },
+ "labels": {
+  "SPY": "SPY · acciones EE. UU.",
+  "IEF": "IEF · Tesoro 7–10a",
+  "TLT": "TLT · Tesoro 20a+",
+  "GLD": "GLD · oro",
+  "DBC": "DBC · commodities (futuros)",
+  "BIL": "BIL · letras 1–3m",
+  "TIP": "TIP · TIPS"
+ },
+ "current": {
+  "asof_month": "2026-11-30",
+  "inflation_yoy_pct": 3.73,
+  "regime": "Moderada 2–4%",
+  "cpi_level": 337.196,
+  "max_yoy_pct": 14.59,
+  "max_yoy_date": "1980-03-31",
+  "pct_months_above_6_since_1948": 15.4
+ },
+ "regimes": [
+  {
+   "regime": "Baja <2%",
+   "months": 97,
+   "share_pct": 41.8,
+   "infl_lag_mean_pct": 1.01,
+   "first_month": "2007-09-30",
+   "last_month": "2021-03-31",
+   "SPY": {
+    "mean_m_pct": 1.98,
+    "median_m_pct": 2.03,
+    "ann_mean_pct": 23.7,
+    "real_ann_mean_pct": 21.7,
+    "pct_positive": 74.2,
+    "vol_ann_pct": 13.4
+   },
+   "IEF": {
+    "mean_m_pct": 0.0,
+    "median_m_pct": -0.1,
+    "ann_mean_pct": 0.0,
+    "real_ann_mean_pct": -1.9,
+    "pct_positive": 45.4,
+    "vol_ann_pct": 6.1
+   },
+   "TLT": {
+    "mean_m_pct": -0.18,
+    "median_m_pct": -0.48,
+    "ann_mean_pct": -2.1,
+    "real_ann_mean_pct": -4.1,
+    "pct_positive": 44.3,
+    "vol_ann_pct": 14.0
+   },
+   "GLD": {
+    "mean_m_pct": 0.5,
+    "median_m_pct": -0.17,
+    "ann_mean_pct": 6.0,
+    "real_ann_mean_pct": 4.0,
+    "pct_positive": 49.5,
+    "vol_ann_pct": 17.7
+   },
+   "DBC": {
+    "mean_m_pct": 0.71,
+    "median_m_pct": 0.33,
+    "ann_mean_pct": 8.5,
+    "real_ann_mean_pct": 6.4,
+    "pct_positive": 50.5,
+    "vol_ann_pct": 17.0
+   },
+   "BIL": {
+    "mean_m_pct": 0.02,
+    "median_m_pct": 0.0,
+    "ann_mean_pct": 0.3,
+    "real_ann_mean_pct": -1.7,
+    "pct_positive": 38.1,
+    "vol_ann_pct": 0.2
+   },
+   "TIP": {
+    "mean_m_pct": 0.29,
+    "median_m_pct": 0.27,
+    "ann_mean_pct": 3.4,
+    "real_ann_mean_pct": 1.5,
+    "pct_positive": 57.7,
+    "vol_ann_pct": 5.6
+   }
+  },
+  {
+   "regime": "Moderada 2–4%",
+   "months": 97,
+   "share_pct": 41.8,
+   "infl_lag_mean_pct": 2.79,
+   "first_month": "2007-06-30",
+   "last_month": "2026-09-30",
+   "SPY": {
+    "mean_m_pct": 0.6,
+    "median_m_pct": 1.28,
+    "ann_mean_pct": 7.2,
+    "real_ann_mean_pct": 5.0,
+    "pct_positive": 62.9,
+    "vol_ann_pct": 14.8
+   },
+   "IEF": {
+    "mean_m_pct": 0.66,
+    "median_m_pct": 0.65,
+    "ann_mean_pct": 7.9,
+    "real_ann_mean_pct": 5.7,
+    "pct_positive": 61.9,
+    "vol_ann_pct": 6.8
+   },
+   "TLT": {
+    "mean_m_pct": 1.01,
+    "median_m_pct": 0.74,
+    "ann_mean_pct": 12.1,
+    "real_ann_mean_pct": 10.0,
+    "pct_positive": 58.8,
+    "vol_ann_pct": 14.4
+   },
+   "GLD": {
+    "mean_m_pct": 1.58,
+    "median_m_pct": 1.11,
+    "ann_mean_pct": 18.9,
+    "real_ann_mean_pct": 16.8,
+    "pct_positive": 58.8,
+    "vol_ann_pct": 16.5
+   },
+   "DBC": {
+    "mean_m_pct": 0.13,
+    "median_m_pct": 0.66,
+    "ann_mean_pct": 1.6,
+    "real_ann_mean_pct": -0.6,
+    "pct_positive": 52.6,
+    "vol_ann_pct": 18.7
+   },
+   "BIL": {
+    "mean_m_pct": 0.19,
+    "median_m_pct": 0.15,
+    "ann_mean_pct": 2.3,
+    "real_ann_mean_pct": 0.1,
+    "pct_positive": 75.3,
+    "vol_ann_pct": 0.6
+   },
+   "TIP": {
+    "mean_m_pct": 0.49,
+    "median_m_pct": 0.48,
+    "ann_mean_pct": 5.9,
+    "real_ann_mean_pct": 3.7,
+    "pct_positive": 69.1,
+    "vol_ann_pct": 4.3
+   }
+  },
+  {
+   "regime": "Alta 4–6%",
+   "months": 22,
+   "share_pct": 9.5,
+   "infl_lag_mean_pct": 4.73,
+   "first_month": "2007-12-31",
+   "last_month": "2026-11-30",
+   "SPY": {
+    "mean_m_pct": -1.2,
+    "median_m_pct": -0.9,
+    "ann_mean_pct": -14.4,
+    "real_ann_mean_pct": -17.9,
+    "pct_positive": 45.5,
+    "vol_ann_pct": 18.7
+   },
+   "IEF": {
+    "mean_m_pct": 0.67,
+    "median_m_pct": 0.57,
+    "ann_mean_pct": 8.1,
+    "real_ann_mean_pct": 4.5,
+    "pct_positive": 68.2,
+    "vol_ann_pct": 5.1
+   },
+   "TLT": {
+    "mean_m_pct": 1.11,
+    "median_m_pct": 0.75,
+    "ann_mean_pct": 13.3,
+    "real_ann_mean_pct": 9.7,
+    "pct_positive": 68.2,
+    "vol_ann_pct": 8.2
+   },
+   "GLD": {
+    "mean_m_pct": -0.91,
+    "median_m_pct": -0.71,
+    "ann_mean_pct": -10.9,
+    "real_ann_mean_pct": -14.5,
+    "pct_positive": 45.5,
+    "vol_ann_pct": 24.1
+   },
+   "DBC": {
+    "mean_m_pct": -1.17,
+    "median_m_pct": 0.61,
+    "ann_mean_pct": -14.1,
+    "real_ann_mean_pct": -17.8,
+    "pct_positive": 50.0,
+    "vol_ann_pct": 29.7
+   },
+   "BIL": {
+    "mean_m_pct": 0.19,
+    "median_m_pct": 0.23,
+    "ann_mean_pct": 2.3,
+    "real_ann_mean_pct": -1.2,
+    "pct_positive": 72.7,
+    "vol_ann_pct": 0.7
+   },
+   "TIP": {
+    "mean_m_pct": 0.09,
+    "median_m_pct": 0.06,
+    "ann_mean_pct": 1.1,
+    "real_ann_mean_pct": -2.5,
+    "pct_positive": 54.5,
+    "vol_ann_pct": 8.6
+   }
+  },
+  {
+   "regime": "Muy alta >6%",
+   "months": 16,
+   "share_pct": 6.9,
+   "infl_lag_mean_pct": 7.66,
+   "first_month": "2021-11-30",
+   "last_month": "2023-02-28",
+   "SPY": {
+    "mean_m_pct": -0.62,
+    "median_m_pct": -1.66,
+    "ann_mean_pct": -7.4,
+    "real_ann_mean_pct": -13.8,
+    "pct_positive": 43.8,
+    "vol_ann_pct": 21.4
+   },
+   "IEF": {
+    "mean_m_pct": -0.94,
+    "median_m_pct": -1.16,
+    "ann_mean_pct": -11.3,
+    "real_ann_mean_pct": -17.6,
+    "pct_positive": 31.2,
+    "vol_ann_pct": 9.6
+   },
+   "TLT": {
+    "mean_m_pct": -2.01,
+    "median_m_pct": -2.44,
+    "ann_mean_pct": -24.1,
+    "real_ann_mean_pct": -30.4,
+    "pct_positive": 25.0,
+    "vol_ann_pct": 17.0
+   },
+   "GLD": {
+    "mean_m_pct": 0.19,
+    "median_m_pct": -1.62,
+    "ann_mean_pct": 2.3,
+    "real_ann_mean_pct": -4.2,
+    "pct_positive": 37.5,
+    "vol_ann_pct": 13.8
+   },
+   "DBC": {
+    "mean_m_pct": 0.87,
+    "median_m_pct": 1.18,
+    "ann_mean_pct": 10.5,
+    "real_ann_mean_pct": 3.9,
+    "pct_positive": 56.2,
+    "vol_ann_pct": 20.4
+   },
+   "BIL": {
+    "mean_m_pct": 0.13,
+    "median_m_pct": 0.06,
+    "ann_mean_pct": 1.5,
+    "real_ann_mean_pct": -4.9,
+    "pct_positive": 68.8,
+    "vol_ann_pct": 0.5
+   },
+   "TIP": {
+    "mean_m_pct": -0.66,
+    "median_m_pct": -1.15,
+    "ann_mean_pct": -7.9,
+    "real_ann_mean_pct": -14.3,
+    "pct_positive": 43.8,
+    "vol_ann_pct": 9.0
+   }
+  }
+ ],
+ "forward_12m_median": [
+  {
+   "regime": "Baja <2%",
+   "months": 97,
+   "SPY": 16.7,
+   "IEF": 3.0,
+   "TLT": 2.9,
+   "GLD": 3.5,
+   "DBC": -0.8,
+   "BIL": -0.0,
+   "TIP": 4.5
+  },
+  {
+   "regime": "Moderada 2–4%",
+   "months": 89,
+   "SPY": 15.9,
+   "IEF": 5.7,
+   "TLT": 4.2,
+   "GLD": 15.9,
+   "DBC": 2.2,
+   "BIL": 1.8,
+   "TIP": 5.4
+  },
+  {
+   "regime": "Alta 4–6%",
+   "months": 19,
+   "SPY": -11.2,
+   "IEF": 0.1,
+   "TLT": -7.4,
+   "GLD": 1.7,
+   "DBC": 1.5,
+   "BIL": 0.7,
+   "TIP": -1.4
+  },
+  {
+   "regime": "Muy alta >6%",
+   "months": 16,
+   "SPY": 11.5,
+   "IEF": -3.1,
+   "TLT": -10.5,
+   "GLD": 6.6,
+   "DBC": -4.4,
+   "BIL": 3.7,
+   "TIP": -3.9
+  }
+ ],
+ "corr_vs_inflation": {
+  "SPY": {
+   "vs_infl_yoy": -0.154,
+   "vs_infl_lag": -0.183
+  },
+  "IEF": {
+   "vs_infl_yoy": -0.11,
+   "vs_infl_lag": -0.054
+  },
+  "TLT": {
+   "vs_infl_yoy": -0.095,
+   "vs_infl_lag": -0.041
+  },
+  "GLD": {
+   "vs_infl_yoy": -0.057,
+   "vs_infl_lag": -0.053
+  },
+  "DBC": {
+   "vs_infl_yoy": 0.052,
+   "vs_infl_lag": -0.03
+  },
+  "BIL": {
+   "vs_infl_yoy": 0.301,
+   "vs_infl_lag": 0.315
+  },
+  "TIP": {
+   "vs_infl_yoy": -0.146,
+   "vs_infl_lag": -0.144
+  }
+ },
+ "scenario_nominal_pct": 2.3,
+ "scenario_grid": [
+  {
+   "inflation_pct": 0.0,
+   "real_fisher_pct": 2.3
+  },
+  {
+   "inflation_pct": 1.0,
+   "real_fisher_pct": 1.287
+  },
+  {
+   "inflation_pct": 2.0,
+   "real_fisher_pct": 0.294
+  },
+  {
+   "inflation_pct": 3.0,
+   "real_fisher_pct": -0.68
+  },
+  {
+   "inflation_pct": 4.0,
+   "real_fisher_pct": -1.635
+  },
+  {
+   "inflation_pct": 5.0,
+   "real_fisher_pct": -2.571
+  },
+  {
+   "inflation_pct": 6.0,
+   "real_fisher_pct": -3.491
+  },
+  {
+   "inflation_pct": 7.0,
+   "real_fisher_pct": -4.393
+  },
+  {
+   "inflation_pct": 8.0,
+   "real_fisher_pct": -5.278
+  },
+  {
+   "inflation_pct": 9.0,
+   "real_fisher_pct": -6.147
+  },
+  {
+   "inflation_pct": 10.0,
+   "real_fisher_pct": -7.0
+  }
+ ]
+}

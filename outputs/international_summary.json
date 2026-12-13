@@ -1,0 +1,550 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "common_start": "2003-09-29",
+  "cutoff": "2026-12-11",
+  "sessions": 5839,
+  "note": "USD sin cobertura de divisa; EFA desde 2001 y EEM desde 2003-04 en Yahoo; el común lo limita AGG (2003-09-29). Retorno total ajustado."
+ },
+ "solo": [
+  {
+   "ticker": "SPY",
+   "label": "SPY · EE. UU.",
+   "inception_in_data": "1993-01-29",
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 10.631,
+   "cagr_pct": 10.73,
+   "vol_pct": 18.58,
+   "sharpe": 0.64,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  {
+   "ticker": "EFA",
+   "label": "EFA · desarrollados ex EE. UU.",
+   "inception_in_data": "2001-08-27",
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 4.782,
+   "cagr_pct": 6.98,
+   "vol_pct": 20.64,
+   "sharpe": 0.43,
+   "max_dd_pct": -61.0,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -11.16,
+   "best_day_pct": 15.89,
+   "beta_vs_spy": 0.976,
+   "corr_vs_spy": 0.878,
+   "rolling_corr_3y": {
+    "days": 756,
+    "windows": 5083,
+    "median": 0.854,
+    "current": 0.769,
+    "min": 0.754,
+    "max": 0.944
+   },
+   "rolling_vs_spy": {
+    "3y": {
+     "years": 3,
+     "windows": 5083,
+     "win_pct": 14.3
+    },
+    "5y": {
+     "years": 5,
+     "windows": 4579,
+     "win_pct": 12.4
+    },
+    "10y": {
+     "years": 10,
+     "windows": 3319,
+     "win_pct": 0.8
+    }
+   }
+  },
+  {
+   "ticker": "EEM",
+   "label": "EEM · emergentes",
+   "inception_in_data": "2003-04-14",
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 5.895,
+   "cagr_pct": 7.95,
+   "vol_pct": 27.31,
+   "sharpe": 0.42,
+   "max_dd_pct": -66.4,
+   "max_dd_date": "2008-11-20",
+   "worst_day_pct": -16.17,
+   "best_day_pct": 22.77,
+   "beta_vs_spy": 1.198,
+   "corr_vs_spy": 0.815,
+   "rolling_corr_3y": {
+    "days": 756,
+    "windows": 5083,
+    "median": 0.79,
+    "current": 0.713,
+    "min": 0.657,
+    "max": 0.92
+   },
+   "rolling_vs_spy": {
+    "3y": {
+     "years": 3,
+     "windows": 5083,
+     "win_pct": 28.4
+    },
+    "5y": {
+     "years": 5,
+     "windows": 4579,
+     "win_pct": 20.6
+    },
+    "10y": {
+     "years": 10,
+     "windows": 3319,
+     "win_pct": 11.3
+    }
+   }
+  },
+  {
+   "ticker": "AGG",
+   "label": "AGG · bonos agregados",
+   "inception_in_data": "2003-09-29",
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 1.987,
+   "cagr_pct": 3.0,
+   "vol_pct": 5.16,
+   "sharpe": 0.6,
+   "max_dd_pct": -18.4,
+   "max_dd_date": "2022-10-20",
+   "worst_day_pct": -6.84,
+   "best_day_pct": 3.87,
+   "beta_vs_spy": -0.001,
+   "corr_vs_spy": -0.002,
+   "rolling_corr_3y": {
+    "days": 756,
+    "windows": 5083,
+    "median": -0.042,
+    "current": 0.152,
+    "min": -0.437,
+    "max": 0.262
+   },
+   "rolling_vs_spy": {
+    "3y": {
+     "years": 3,
+     "windows": 5083,
+     "win_pct": 16.6
+    },
+    "5y": {
+     "years": 5,
+     "windows": 4579,
+     "win_pct": 24.8
+    },
+    "10y": {
+     "years": 10,
+     "windows": 3319,
+     "win_pct": 0.0
+    }
+   }
+  }
+ ],
+ "rows": [
+  {
+   "key": "spy100",
+   "label": "100% SPY",
+   "turnover_per_year": 0.0,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 10.631,
+   "cagr_pct": 10.73,
+   "vol_pct": 18.58,
+   "sharpe": 0.64,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  {
+   "key": "us70",
+   "label": "70 SPY / 30 EFA",
+   "turnover_per_year": 0.017,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 8.552,
+   "cagr_pct": 9.69,
+   "vol_pct": 18.66,
+   "sharpe": 0.59,
+   "max_dd_pct": -56.8,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.77,
+   "best_day_pct": 14.9
+  },
+  {
+   "key": "global60",
+   "label": "60 SPY / 30 EFA / 10 EEM",
+   "turnover_per_year": 0.024,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 8.242,
+   "cagr_pct": 9.52,
+   "vol_pct": 19.19,
+   "sharpe": 0.57,
+   "max_dd_pct": -57.3,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.92,
+   "best_day_pct": 15.61
+  },
+  {
+   "key": "fifty",
+   "label": "50 SPY / 37.5 EFA / 12.5 EEM",
+   "turnover_per_year": 0.026,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 7.683,
+   "cagr_pct": 9.19,
+   "vol_pct": 19.48,
+   "sharpe": 0.55,
+   "max_dd_pct": -58.0,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.91,
+   "best_day_pct": 15.9
+  },
+  {
+   "key": "base6040",
+   "label": "60/40 SPY/AGG",
+   "turnover_per_year": 0.031,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 5.879,
+   "cagr_pct": 7.93,
+   "vol_pct": 10.9,
+   "sharpe": 0.76,
+   "max_dd_pct": -34.0,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -7.08,
+   "best_day_pct": 9.28
+  },
+  {
+   "key": "global6040",
+   "label": "42 SPY / 13.5 EFA / 4.5 EEM / 40 AGG",
+   "turnover_per_year": 0.035,
+   "start": "2003-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 5.252,
+   "cagr_pct": 7.41,
+   "vol_pct": 11.07,
+   "sharpe": 0.7,
+   "max_dd_pct": -35.3,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -7.25,
+   "best_day_pct": 9.58
+  }
+ ],
+ "grid_intl": [
+  {
+   "intl_pct": 0,
+   "cagr_pct": 10.73,
+   "vol_pct": 18.58,
+   "sharpe": 0.64,
+   "max_dd_pct": -55.2,
+   "final_multiple": 10.631
+  },
+  {
+   "intl_pct": 5,
+   "cagr_pct": 10.58,
+   "vol_pct": 18.6,
+   "sharpe": 0.63,
+   "max_dd_pct": -55.4,
+   "final_multiple": 10.321
+  },
+  {
+   "intl_pct": 10,
+   "cagr_pct": 10.44,
+   "vol_pct": 18.65,
+   "sharpe": 0.63,
+   "max_dd_pct": -55.6,
+   "final_multiple": 10.014
+  },
+  {
+   "intl_pct": 15,
+   "cagr_pct": 10.29,
+   "vol_pct": 18.7,
+   "sharpe": 0.62,
+   "max_dd_pct": -55.9,
+   "final_multiple": 9.711
+  },
+  {
+   "intl_pct": 20,
+   "cagr_pct": 10.14,
+   "vol_pct": 18.78,
+   "sharpe": 0.61,
+   "max_dd_pct": -56.2,
+   "final_multiple": 9.41
+  },
+  {
+   "intl_pct": 25,
+   "cagr_pct": 9.99,
+   "vol_pct": 18.86,
+   "sharpe": 0.6,
+   "max_dd_pct": -56.4,
+   "final_multiple": 9.112
+  },
+  {
+   "intl_pct": 30,
+   "cagr_pct": 9.84,
+   "vol_pct": 18.96,
+   "sharpe": 0.59,
+   "max_dd_pct": -56.7,
+   "final_multiple": 8.818
+  },
+  {
+   "intl_pct": 35,
+   "cagr_pct": 9.68,
+   "vol_pct": 19.07,
+   "sharpe": 0.58,
+   "max_dd_pct": -57.0,
+   "final_multiple": 8.528
+  },
+  {
+   "intl_pct": 40,
+   "cagr_pct": 9.52,
+   "vol_pct": 19.19,
+   "sharpe": 0.57,
+   "max_dd_pct": -57.3,
+   "final_multiple": 8.242
+  },
+  {
+   "intl_pct": 45,
+   "cagr_pct": 9.35,
+   "vol_pct": 19.33,
+   "sharpe": 0.56,
+   "max_dd_pct": -57.6,
+   "final_multiple": 7.961
+  },
+  {
+   "intl_pct": 50,
+   "cagr_pct": 9.19,
+   "vol_pct": 19.48,
+   "sharpe": 0.55,
+   "max_dd_pct": -58.0,
+   "final_multiple": 7.683
+  }
+ ],
+ "windows": [
+  {
+   "window": "GFC 2007–2009",
+   "start": "2007-10-09",
+   "end": "2009-03-09",
+   "SPY": -55.19,
+   "EFA": -60.23,
+   "EEM": -59.14,
+   "AGG": 7.39
+  },
+  {
+   "window": "Euro 2011",
+   "start": "2011-04-29",
+   "end": "2011-10-03",
+   "SPY": -18.61,
+   "EFA": -25.27,
+   "EEM": -30.59,
+   "AGG": 5.28
+  },
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "SPY": -33.72,
+   "EFA": -32.6,
+   "EEM": -30.79,
+   "AGG": -1.34
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "SPY": -24.27,
+   "EFA": -27.71,
+   "EEM": -29.88,
+   "AGG": -15.11
+  }
+ ],
+ "calendar": [
+  {
+   "year": 2004,
+   "SPY": 10.7,
+   "EFA": 18.96,
+   "EEM": 24.64
+  },
+  {
+   "year": 2005,
+   "SPY": 4.83,
+   "EFA": 13.32,
+   "EEM": 32.63
+  },
+  {
+   "year": 2006,
+   "SPY": 15.85,
+   "EFA": 25.81,
+   "EEM": 31.21
+  },
+  {
+   "year": 2007,
+   "SPY": 5.15,
+   "EFA": 9.95,
+   "EEM": 33.33
+  },
+  {
+   "year": 2008,
+   "SPY": -36.8,
+   "EFA": -41.03,
+   "EEM": -48.88
+  },
+  {
+   "year": 2009,
+   "SPY": 26.35,
+   "EFA": 26.99,
+   "EEM": 68.95
+  },
+  {
+   "year": 2010,
+   "SPY": 15.06,
+   "EFA": 8.17,
+   "EEM": 16.52
+  },
+  {
+   "year": 2011,
+   "SPY": 1.89,
+   "EFA": -12.23,
+   "EEM": -18.79
+  },
+  {
+   "year": 2012,
+   "SPY": 15.99,
+   "EFA": 18.76,
+   "EEM": 19.05
+  },
+  {
+   "year": 2013,
+   "SPY": 32.31,
+   "EFA": 21.44,
+   "EEM": -3.65
+  },
+  {
+   "year": 2014,
+   "SPY": 13.46,
+   "EFA": -6.19,
+   "EEM": -3.9
+  },
+  {
+   "year": 2015,
+   "SPY": 1.23,
+   "EFA": -0.99,
+   "EEM": -16.17
+  },
+  {
+   "year": 2016,
+   "SPY": 12.0,
+   "EFA": 1.37,
+   "EEM": 10.87
+  },
+  {
+   "year": 2017,
+   "SPY": 21.71,
+   "EFA": 25.08,
+   "EEM": 37.26
+  },
+  {
+   "year": 2018,
+   "SPY": -4.57,
+   "EFA": -13.82,
+   "EEM": -15.31
+  },
+  {
+   "year": 2019,
+   "SPY": 31.22,
+   "EFA": 22.04,
+   "EEM": 18.22
+  },
+  {
+   "year": 2020,
+   "SPY": 18.33,
+   "EFA": 7.6,
+   "EEM": 17.02
+  },
+  {
+   "year": 2021,
+   "SPY": 28.73,
+   "EFA": 11.45,
+   "EEM": -3.63
+  },
+  {
+   "year": 2022,
+   "SPY": -18.18,
+   "EFA": -14.39,
+   "EEM": -20.56
+  },
+  {
+   "year": 2023,
+   "SPY": 26.18,
+   "EFA": 18.36,
+   "EEM": 8.95
+  },
+  {
+   "year": 2024,
+   "SPY": 24.89,
+   "EFA": 3.49,
+   "EEM": 6.49
+  },
+  {
+   "year": 2025,
+   "SPY": 17.72,
+   "EFA": 31.55,
+   "EEM": 33.98
+  },
+  {
+   "year": 2026,
+   "SPY": 4.23,
+   "EFA": 4.13,
+   "EEM": 5.28
+  }
+ ],
+ "calendar_wins": {
+  "years": 23,
+  "efa_beats_spy": 9,
+  "eem_beats_spy": 10
+ },
+ "long_block": {
+  "start": "2001-08-27",
+  "spy": {
+   "start": "2001-08-27",
+   "end": "2026-12-11",
+   "final_multiple": 9.386,
+   "cagr_pct": 9.26,
+   "vol_pct": 18.99,
+   "sharpe": 0.56,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  "efa": {
+   "start": "2001-08-27",
+   "end": "2026-12-11",
+   "final_multiple": 4.504,
+   "cagr_pct": 6.13,
+   "vol_pct": 20.72,
+   "sharpe": 0.39,
+   "max_dd_pct": -61.0,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -11.16,
+   "best_day_pct": 15.89
+  },
+  "ratio_final": 0.48,
+  "ratio_max": 1.543,
+  "ratio_max_date": "2007-11-27",
+  "ratio_min": 0.42,
+  "ratio_min_date": "2024-12-24",
+  "ratio_dd_from_peak_pct": -68.9
+ }
+}

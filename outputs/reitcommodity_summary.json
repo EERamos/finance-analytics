@@ -1,0 +1,432 @@
+{
+ "meta": {
+  "source": "yfinance (Yahoo Finance), precios ajustados (auto_adjust=True)",
+  "cutoff": "2026-12-11",
+  "common_start": "2006-02-06",
+  "sessions": 5246,
+  "cost_bp": 10,
+  "note": "VNQ = REIT cotizados (beta de bolsa); DBC = futuros (spot + roll + colateral)."
+ },
+ "solo": [
+  {
+   "ticker": "SPY",
+   "label": "SPY · acciones EE. UU.",
+   "inception_in_data": "1993-01-29",
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 8.133,
+   "cagr_pct": 10.58,
+   "vol_pct": 19.26,
+   "sharpe": 0.62,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  {
+   "ticker": "AGG",
+   "label": "AGG · bonos agregados",
+   "inception_in_data": "2003-09-29",
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 1.856,
+   "cagr_pct": 3.01,
+   "vol_pct": 5.28,
+   "sharpe": 0.59,
+   "max_dd_pct": -18.4,
+   "max_dd_date": "2022-10-20",
+   "worst_day_pct": -6.84,
+   "best_day_pct": 3.87,
+   "beta_vs_spy": 0.0,
+   "corr_vs_spy": 0.001,
+   "corr_vs_agg": 1.0
+  },
+  {
+   "ticker": "VNQ",
+   "label": "VNQ · REITs cotizados",
+   "inception_in_data": "2004-09-29",
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 3.541,
+   "cagr_pct": 6.25,
+   "vol_pct": 28.82,
+   "sharpe": 0.36,
+   "max_dd_pct": -73.1,
+   "max_dd_date": "2009-03-06",
+   "worst_day_pct": -19.51,
+   "best_day_pct": 17.01,
+   "beta_vs_spy": 1.108,
+   "corr_vs_spy": 0.741,
+   "corr_vs_agg": 0.022
+  },
+  {
+   "ticker": "DBC",
+   "label": "DBC · futuros de materias primas",
+   "inception_in_data": "2006-02-06",
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 1.498,
+   "cagr_pct": 1.96,
+   "vol_pct": 19.31,
+   "sharpe": 0.2,
+   "max_dd_pct": -76.4,
+   "max_dd_date": "2020-04-27",
+   "worst_day_pct": -7.94,
+   "best_day_pct": 6.87,
+   "beta_vs_spy": 0.38,
+   "corr_vs_spy": 0.379,
+   "corr_vs_agg": -0.044
+  }
+ ],
+ "rows": [
+  {
+   "key": "base6040",
+   "label": "60/40 SPY/AGG",
+   "turnover_per_year": 0.032,
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 4.863,
+   "cagr_pct": 7.88,
+   "vol_pct": 11.29,
+   "sharpe": 0.73,
+   "max_dd_pct": -34.0,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -7.08,
+   "best_day_pct": 9.28
+  },
+  {
+   "key": "reit10",
+   "label": "55 SPY / 35 AGG / 10 VNQ",
+   "turnover_per_year": 0.034,
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 4.861,
+   "cagr_pct": 7.88,
+   "vol_pct": 12.46,
+   "sharpe": 0.67,
+   "max_dd_pct": -38.8,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -7.44,
+   "best_day_pct": 9.08
+  },
+  {
+   "key": "dbc10",
+   "label": "55 SPY / 35 AGG / 10 DBC",
+   "turnover_per_year": 0.037,
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 4.541,
+   "cagr_pct": 7.53,
+   "vol_pct": 11.17,
+   "sharpe": 0.71,
+   "max_dd_pct": -35.1,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -6.87,
+   "best_day_pct": 8.97
+  },
+  {
+   "key": "both10",
+   "label": "50 SPY / 30 AGG / 10 VNQ / 10 DBC",
+   "turnover_per_year": 0.038,
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 4.539,
+   "cagr_pct": 7.53,
+   "vol_pct": 12.33,
+   "sharpe": 0.65,
+   "max_dd_pct": -39.6,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -7.23,
+   "best_day_pct": 8.77
+  },
+  {
+   "key": "spy100",
+   "label": "100% SPY",
+   "turnover_per_year": 0.0,
+   "start": "2006-02-06",
+   "end": "2026-12-11",
+   "final_multiple": 8.133,
+   "cagr_pct": 10.58,
+   "vol_pct": 19.26,
+   "sharpe": 0.62,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  }
+ ],
+ "windows": [
+  {
+   "window": "GFC 2007–2009",
+   "start": "2007-10-09",
+   "end": "2009-03-09",
+   "SPY": -55.19,
+   "AGG": 7.39,
+   "VNQ": -69.31,
+   "DBC": -27.37
+  },
+  {
+   "window": "COVID 2020",
+   "start": "2020-02-19",
+   "end": "2020-03-23",
+   "SPY": -33.72,
+   "AGG": -1.34,
+   "VNQ": -41.54,
+   "DBC": -25.7
+  },
+  {
+   "window": "Bear 2022",
+   "start": "2022-01-03",
+   "end": "2022-10-14",
+   "SPY": -24.27,
+   "AGG": -15.11,
+   "VNQ": -32.34,
+   "DBC": 20.66
+  },
+  {
+   "window": "Inflación 2021–2022",
+   "start": "2020-12-31",
+   "end": "2022-12-30",
+   "SPY": 5.33,
+   "AGG": -14.56,
+   "VNQ": 3.64,
+   "DBC": 68.7
+  }
+ ],
+ "grid_dbc": [
+  {
+   "pct": 0,
+   "cagr_pct": 7.88,
+   "vol_pct": 11.29,
+   "sharpe": 0.73,
+   "max_dd_pct": -34.0,
+   "final_multiple": 4.863
+  },
+  {
+   "pct": 2,
+   "cagr_pct": 7.74,
+   "vol_pct": 11.06,
+   "sharpe": 0.73,
+   "max_dd_pct": -33.3,
+   "final_multiple": 4.732
+  },
+  {
+   "pct": 4,
+   "cagr_pct": 7.6,
+   "vol_pct": 10.84,
+   "sharpe": 0.73,
+   "max_dd_pct": -32.8,
+   "final_multiple": 4.603
+  },
+  {
+   "pct": 6,
+   "cagr_pct": 7.46,
+   "vol_pct": 10.64,
+   "sharpe": 0.73,
+   "max_dd_pct": -32.4,
+   "final_multiple": 4.476
+  },
+  {
+   "pct": 8,
+   "cagr_pct": 7.31,
+   "vol_pct": 10.45,
+   "sharpe": 0.73,
+   "max_dd_pct": -32.5,
+   "final_multiple": 4.35
+  },
+  {
+   "pct": 10,
+   "cagr_pct": 7.16,
+   "vol_pct": 10.28,
+   "sharpe": 0.72,
+   "max_dd_pct": -32.5,
+   "final_multiple": 4.227
+  },
+  {
+   "pct": 12,
+   "cagr_pct": 7.01,
+   "vol_pct": 10.13,
+   "sharpe": 0.72,
+   "max_dd_pct": -32.6,
+   "final_multiple": 4.106
+  },
+  {
+   "pct": 14,
+   "cagr_pct": 6.86,
+   "vol_pct": 10.0,
+   "sharpe": 0.71,
+   "max_dd_pct": -32.7,
+   "final_multiple": 3.986
+  },
+  {
+   "pct": 16,
+   "cagr_pct": 6.71,
+   "vol_pct": 9.88,
+   "sharpe": 0.71,
+   "max_dd_pct": -32.8,
+   "final_multiple": 3.869
+  },
+  {
+   "pct": 18,
+   "cagr_pct": 6.55,
+   "vol_pct": 9.78,
+   "sharpe": 0.7,
+   "max_dd_pct": -32.9,
+   "final_multiple": 3.753
+  },
+  {
+   "pct": 20,
+   "cagr_pct": 6.39,
+   "vol_pct": 9.71,
+   "sharpe": 0.69,
+   "max_dd_pct": -33.0,
+   "final_multiple": 3.64
+  }
+ ],
+ "grid_vnq": [
+  {
+   "pct": 0,
+   "cagr_pct": 7.88,
+   "vol_pct": 11.29,
+   "sharpe": 0.73,
+   "max_dd_pct": -34.0,
+   "final_multiple": 4.863
+  },
+  {
+   "pct": 2,
+   "cagr_pct": 7.81,
+   "vol_pct": 11.32,
+   "sharpe": 0.72,
+   "max_dd_pct": -34.4,
+   "final_multiple": 4.796
+  },
+  {
+   "pct": 4,
+   "cagr_pct": 7.74,
+   "vol_pct": 11.36,
+   "sharpe": 0.71,
+   "max_dd_pct": -34.8,
+   "final_multiple": 4.729
+  },
+  {
+   "pct": 6,
+   "cagr_pct": 7.67,
+   "vol_pct": 11.41,
+   "sharpe": 0.71,
+   "max_dd_pct": -35.2,
+   "final_multiple": 4.663
+  },
+  {
+   "pct": 8,
+   "cagr_pct": 7.59,
+   "vol_pct": 11.48,
+   "sharpe": 0.7,
+   "max_dd_pct": -35.6,
+   "final_multiple": 4.597
+  },
+  {
+   "pct": 10,
+   "cagr_pct": 7.52,
+   "vol_pct": 11.55,
+   "sharpe": 0.69,
+   "max_dd_pct": -36.0,
+   "final_multiple": 4.531
+  },
+  {
+   "pct": 12,
+   "cagr_pct": 7.44,
+   "vol_pct": 11.64,
+   "sharpe": 0.68,
+   "max_dd_pct": -36.4,
+   "final_multiple": 4.466
+  },
+  {
+   "pct": 14,
+   "cagr_pct": 7.37,
+   "vol_pct": 11.73,
+   "sharpe": 0.67,
+   "max_dd_pct": -36.8,
+   "final_multiple": 4.401
+  },
+  {
+   "pct": 16,
+   "cagr_pct": 7.29,
+   "vol_pct": 11.84,
+   "sharpe": 0.65,
+   "max_dd_pct": -37.2,
+   "final_multiple": 4.336
+  },
+  {
+   "pct": 18,
+   "cagr_pct": 7.22,
+   "vol_pct": 11.96,
+   "sharpe": 0.64,
+   "max_dd_pct": -37.6,
+   "final_multiple": 4.272
+  },
+  {
+   "pct": 20,
+   "cagr_pct": 7.14,
+   "vol_pct": 12.08,
+   "sharpe": 0.63,
+   "max_dd_pct": -37.9,
+   "final_multiple": 4.208
+  }
+ ],
+ "rolling_corr_3y": {
+  "VNQ": {
+   "days": 756,
+   "windows": 4490,
+   "median": 0.762,
+   "current": 0.498,
+   "min": 0.476,
+   "max": 0.863,
+   "pct_positive": 100.0
+  },
+  "DBC": {
+   "days": 756,
+   "windows": 4490,
+   "median": 0.375,
+   "current": 0.084,
+   "min": 0.07,
+   "max": 0.63,
+   "pct_positive": 100.0
+  },
+  "AGG": {
+   "days": 756,
+   "windows": 4490,
+   "median": -0.044,
+   "current": 0.152,
+   "min": -0.437,
+   "max": 0.262,
+   "pct_positive": 37.8
+  }
+ },
+ "vnq_long": {
+  "SPY": {
+   "start": "2004-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 9.441,
+   "cagr_pct": 10.64,
+   "vol_pct": 18.84,
+   "sharpe": 0.63,
+   "max_dd_pct": -55.2,
+   "max_dd_date": "2009-03-09",
+   "worst_day_pct": -10.94,
+   "best_day_pct": 14.52
+  },
+  "VNQ": {
+   "start": "2004-09-29",
+   "end": "2026-12-11",
+   "final_multiple": 4.908,
+   "cagr_pct": 7.43,
+   "vol_pct": 28.17,
+   "sharpe": 0.4,
+   "max_dd_pct": -73.1,
+   "max_dd_date": "2009-03-06",
+   "worst_day_pct": -19.51,
+   "best_day_pct": 17.01
+  },
+  "start": "2004-09-29"
+ }
+}
