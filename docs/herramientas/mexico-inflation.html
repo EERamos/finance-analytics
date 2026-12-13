@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mexico inflation calculator: what cash quietly loses | Finance Analytics</title>
+<meta name="description" content="Purchasing-power calculator for Mexico: enter an amount in pesos, a number of years and your own annual inflation assumption. INPC explained in plain English. Education, not advice.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/mexico-inflation.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Mexico inflation calculator: what cash quietly loses">
+<meta property="og:description" content="Purchasing-power calculator for Mexico: enter an amount in pesos, a number of years and your own annual inflation assumption. INPC explained in plain English. Education, not advice.">
+<meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/mexico-inflation.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Tools</p></div>
+<nav class="mast-nav" aria-label="Sections"><a href="../index.html">Home</a>
+<a href="interes-compuesto.html">Compound interest</a>
+<a href="options-payoff.html">Options payoff</a>
+<a href="mexico-inflation.html">Mexico inflation</a>
+<a href="usd-mxn.html">USD/MXN</a>
+<a href="kelly.html">Kelly</a></nav></header>
+
+<main id="content">
+<section class="hero">
+<p class="folio">Tools · Mexico · Inflation</p>
+<h1>Mexico inflation: <em>cash under the mattress shrinks.</em></h1>
+<p class="lede">Inflation means prices in general rise, so each peso buys a little less. In Mexico the official yardstick is the <strong>INPC</strong> (Índice Nacional de Precios al Consumidor), published by <strong>INEGI</strong>: it tracks the price of a fixed basket of goods and services, and annual inflation is how much that basket's price changed over twelve months.</p>
+<p class="lede" style="margin-top:14px">This calculator does <strong>not</strong> fetch the live INPC. The rate below is <strong>your assumption</strong> — the 4% starting value is an illustration, not a cited INEGI figure — so check INEGI's latest INPC release if you want today's number, then type it in. Example at 4% for 10 years: a basket that costs $100,000 today would cost about <strong>$148,024</strong>, and $100,000 kept as cash would buy only what <strong>$67,556</strong> buys today.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-future">—</dd><dt>future cost of today's basket</dt></div>
+<div><dd id="bn-power" class="neg">—</dd><dt>cash's buying power, in today's pesos</dt></div>
+<div><dd id="bn-loss" class="neg">—</dd><dt>purchasing power lost</dt></div>
+<div><dd id="bn-needed">—</dd><dt>needed then to buy the same</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculator">
+<h2><span class="h2-num">I.</span> The calculator</h2>
+<p class="section-intro">Three numbers, all yours to move. Try a low rate and a high one: over long periods the difference between, say, 3% and 6% is not small — it compounds, exactly like interest, only against you.</p>
+<div class="calc-grid">
+<form class="calc-controls" aria-label="Inflation inputs">
+<label for="amount">Amount (Mexican pesos)</label>
+<input type="number" id="amount" min="0" step="1000" value="100000">
+<label for="years">Years <output id="o-years"></output></label>
+<input type="range" id="years" min="1" max="40" step="1" value="10">
+<label for="rate">Your assumed annual inflation <output id="o-rate"></output></label>
+<input type="range" id="rate" min="0" max="12" step="0.1" value="4">
+<p class="help">Your assumption, not a live INPC reading. INEGI publishes the INPC; use its latest annual figure here if you want the current one.</p>
+<button type="button" class="share-btn" id="share">Copy link with these numbers</button>
+<p class="help" id="share-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Two views of the same erosion <span class="fig-note">(terracotta: what today's basket will cost · green: what idle cash will still buy, in today's pesos)</span></figcaption>
+<div class="chart-wrap"><canvas id="chart" role="img" aria-label="Chart of future basket cost rising and cash purchasing power falling over time"></canvas></div>
+</figure>
+<p class="readout-line" id="readout" aria-live="polite"></p>
+<div class="table-scroll"><table id="table"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="math">
+<h2><span class="h2-num">II.</span> The arithmetic</h2>
+<p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Future cost = amount × (1 + rate)<sup>years</sup> &nbsp;·&nbsp; Buying power = amount ÷ (1 + rate)<sup>years</sup></p>
+<div class="cols two">
+<div><h3>Why “in today's pesos”?</h3>
+<p>Nominal pesos from different years are not comparable — like measuring with a ruler that stretches. Dividing by (1 + rate)<sup>years</sup> converts a future amount back into today's purchasing power, so the loss is visible honestly. It is the same deflating step behind every “real” (inflation-adjusted) return.</p></div>
+<div><h3>What the INPC is not</h3>
+<p>The INPC is an average basket. Your personal inflation can differ — rent in one city, school fees, imported goods priced in dollars. And a single assumed rate smooths over reality: actual INPC inflation moves year to year, sometimes sharply. Use this to size the problem and compare scenarios, not as a forecast of Mexican prices.</p></div>
+</div>
+<p class="disclaimer"><strong>This is education, not advice.</strong> The rate here is an assumption you chose, not an INEGI figure and not a prediction. Beating inflation means taking some risk or accepting some illiquidity; there is no free version of it.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Home</a><a href="options-payoff.html">Options payoff</a><a href="mexico-inflation.html">Mexico inflation</a><a href="usd-mxn.html">USD/MXN</a></nav>
+<p class="foot-note">Analysis and education, not advice. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function inflationCalc(amount, years, ratePct){
+  var f=Math.pow(1+ratePct/100, years);
+  var futureCost=amount*f, buyingPower=amount/f;
+  var series=[];
+  for(var y=0;y<=years;y++){ var fy=Math.pow(1+ratePct/100,y);
+    series.push({year:y, futureCost:amount*fy, buyingPower:amount/fy}); }
+  return {futureCost:futureCost, buyingPower:buyingPower,
+    loss:amount-buyingPower, lossPct:amount>0?100*(1-1/f):0, series:series};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var ids=["amount","years","rate"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){ if(q.has(id)) $(id).value=q.get(id); });
+function draw(){
+  var amount=Math.max(0,+$("amount").value||0), years=+$("years").value, rate=+$("rate").value;
+  var r=inflationCalc(amount,years,rate);
+  $("o-years").textContent=years+" years";
+  $("o-rate").textContent=rate.toFixed(1)+"% / year";
+  $("bn-future").textContent=fmt(r.futureCost);
+  $("bn-power").textContent=fmt(r.buyingPower);
+  $("bn-loss").textContent="−"+r.lossPct.toFixed(1)+"%";
+  $("bn-needed").textContent=fmt(r.futureCost);
+  $("readout").textContent="At "+rate.toFixed(1)+"% a year for "+years+" years, "+fmt(amount)+
+    " in cash ends up buying what "+fmt(r.buyingPower)+" buys today — "+fmt(r.loss)+" of purchasing power gone. "+
+    "To stand still, the money would need to grow to "+fmt(r.futureCost)+".";
+  var rows=r.series.filter(function(p){return p.year===0||p.year%5===0||p.year===years});
+  $("table").innerHTML="<caption>Every five years, at your assumed rate</caption><thead><tr><th>Year</th><th>Cost of today's basket</th><th>Cash buying power (today's pesos)</th></tr></thead><tbody>"+
+    rows.map(function(p){return "<tr><td>"+p.year+"</td><td>"+fmt(p.futureCost)+"</td><td>"+fmt(p.buyingPower)+"</td></tr>"}).join("")+"</tbody>";
+  chart(r,years);
+  history.replaceState(null,"","?"+new URLSearchParams({amount:amount,years:years,rate:rate}).toString());
+}
+function chart(r,years){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:74,r:16,t:18,b:38};
+  var ymax=Math.max.apply(null,r.series.map(function(p){return p.futureCost}).concat([1]))*1.06;
+  var X=function(a){return pad.l+a/Math.max(1,years)*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-v/ymax*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  for(var g=0;g<=4;g++){ var v=ymax*g/4;
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle="#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText(v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1000)+"k",6,Y(v)+4); }
+  function line(key,color,width){ x.beginPath();
+    r.series.forEach(function(p,k){ k?x.lineTo(X(p.year),Y(p[key])):x.moveTo(X(p.year),Y(p[key])); });
+    x.strokeStyle=color;x.lineWidth=width;x.stroke(); }
+  line("futureCost","#b45f2f",3);
+  line("buyingPower","#14532d",3);
+  x.fillStyle="#b45f2f";x.fillText("basket "+fmt(r.futureCost),Math.max(pad.l,X(years)-190),Y(r.futureCost)-10);
+  x.fillStyle="#14532d";x.fillText("cash buys "+fmt(r.buyingPower),Math.max(pad.l,X(years)-210),Y(r.buyingPower)+24);
+  x.fillStyle="#3a3428";x.fillText("today",pad.l,H-12);x.fillText(years+" years",W-pad.r-70,H-12);
+}
+ids.forEach(function(id){$(id).addEventListener("input",draw)});
+window.addEventListener("resize",draw);
+$("share").addEventListener("click",function(){var url=location.href;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){$("share-msg").textContent="Link copied: whoever opens it sees these same numbers.";},function(){$("share-msg").textContent=url;});}
+else{$("share-msg").textContent=url;}});
+draw();
+})();
+</script>
+</body>
+</html>

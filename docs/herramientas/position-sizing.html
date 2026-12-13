@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position sizing calculator | Finance Analytics</title>
+<meta name="description" content="Position sizing explained in plain English: decide how much you can lose first, then let the distance to your stop decide how many shares to buy. Interactive calculator. Education, not financial advice.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/position-sizing.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Position sizing: decide the loss before the trade">
+<meta property="og:description" content="Shares = money you can afford to lose ÷ distance to your stop. Try it with your own numbers.">
+<meta property="og:url" href="https://eeramos.github.io/finance-analytics/herramientas/position-sizing.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Position sizing calculator">
+<meta name="twitter:description" content="How many shares? Let your risk budget and your stop price answer, not your enthusiasm.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.pair{display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:center}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.source-note{font-family:var(--mono);font-size:13px;color:var(--ink-soft);border-top:1px solid var(--hair);padding-top:12px;max-width:82ch}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Tools</p></div>
+<nav class="mast-nav" aria-label="Sections"><a href="../index.html">Home</a>
+<a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="drawdown-recovery.html">Drawdown recovery</a>
+<a href="position-sizing.html" aria-current="page">Position sizing</a>
+<a href="interes-compuesto.html">Compound interest (ES)</a></nav></header>
+
+<main id="content">
+<section class="hero">
+<p class="folio">Tools · Risk</p>
+<h1>Position sizing: <em>decide the loss first.</em></h1>
+<p class="lede"><strong>Position sizing</strong> answers a simple question: how many shares should you buy? Most people answer with enthusiasm — “I really like this stock, I'll put in $10,000.” Position sizing answers with a budget for being wrong. First decide the most you are willing to lose on this one idea if it goes against you. Then decide the price at which you would admit you were wrong and sell — your <strong>stop</strong>. The distance between your entry price and your stop, per share, divided into your loss budget, tells you exactly how many shares you can afford.</p>
+<p class="lede" style="margin-top:14px">Example with the numbers below: a $50,000 account, willing to risk 1% — that is $500 — on one trade. You buy at $50 and your stop is $45, so each share can lose $5. $500 ÷ $5 = <strong>100 shares</strong>, a $5,000 position. If the stop is hit you lose your planned $500, not whatever the market feels like taking. If the stock reaches $65, you make $1,500 — three times what you risked.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-shares">—</dd><dt>shares to buy</dt></div>
+<div><dd id="bn-position">—</dd><dt>position value</dt></div>
+<div><dd id="bn-risk" class="neg">—</dd><dt>loss if the stop is hit</dt></div>
+<div><dd id="bn-reward" class="pos">—</dd><dt>gain at your target</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculator">
+<h2><span class="h2-num">I.</span> The calculator</h2>
+<p class="section-intro">This calculator assumes a long position (you buy first, sell later), so the stop must sit below the entry price. Notice what happens when you move the stop closer: the share count rises, because each share risks less — but a tight stop is also easier for ordinary price noise to hit.</p>
+<div class="calc-grid">
+<form class="calc-controls" id="controls" aria-label="Calculator assumptions">
+<label for="account-num">Account size ($)</label>
+<div class="pair"><input type="range" id="account" min="1000" max="500000" step="1000" value="50000" aria-label="Account size slider">
+<input type="number" id="account-num" min="0" step="1000" value="50000"></div>
+<label for="risk-num">Risk per trade <output id="o-risk"></output></label>
+<div class="pair"><input type="range" id="risk" min="0.1" max="5" step="0.1" value="1" aria-label="Risk percent slider">
+<input type="number" id="risk-num" min="0" step="0.1" value="1"></div>
+<p class="help">The share of your account you accept losing if this trade hits its stop. Many traders keep this between 0.5% and 2%.</p>
+<label for="entry-num">Entry price ($)</label>
+<div class="pair"><input type="range" id="entry" min="1" max="500" step="0.5" value="50" aria-label="Entry price slider">
+<input type="number" id="entry-num" min="0" step="0.5" value="50"></div>
+<label for="stop-num">Stop price ($)</label>
+<div class="pair"><input type="range" id="stop" min="1" max="500" step="0.5" value="45" aria-label="Stop price slider">
+<input type="number" id="stop-num" min="0" step="0.5" value="45"></div>
+<label for="target-num">Target price ($)</label>
+<div class="pair"><input type="range" id="target" min="1" max="1000" step="0.5" value="65" aria-label="Target price slider">
+<input type="number" id="target-num" min="0" step="0.5" value="65"></div>
+<button type="button" class="share-btn" id="share">Copy link with these numbers</button>
+<p class="help" id="share-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Profit or loss by exit price <span class="fig-note">(terracotta: stop · green: target; the slope is your share count)</span></figcaption>
+<div class="chart-wrap"><canvas id="chart" role="img" aria-label="Payoff line showing profit or loss at each possible exit price"></canvas></div>
+</figure>
+<p class="readout-line" id="reading" aria-live="polite"></p>
+<div class="table-scroll"><table id="table"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2><span class="h2-num">II.</span> The formula, now that it makes sense</h2>
+<p class="section-intro">Everything above is one division. Your risk budget in dollars, divided by what each share stands to lose:</p>
+<p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Shares = (account × risk %) / (entry price − stop price), rounded down</p>
+<div class="cols two">
+<div><h3>Why round down, and why it protects you</h3>
+<p>Rounding down keeps the planned loss at or under your budget. And the budget is what keeps a bad streak survivable: risking 1% per trade, ten losses in a row cost about 10% of the account — painful, but recoverable (see the <a href="drawdown-recovery.html">drawdown calculator</a>). Risking 10% per trade, the same streak costs about 65%, which needs a +186% gain just to get back.</p></div>
+<div><h3>What the formula cannot do</h3>
+<p>A stop is a plan, not a guarantee: prices can gap past your stop overnight, and in a fast fall you may sell well below it, losing more than planned. The formula also says nothing about whether the trade itself is a good idea — it only sizes it. Position sizing controls how much a mistake costs; it does not stop mistakes.</p></div>
+</div>
+<p class="source-note">Note: the 0.5%–2% risk range is a widely used rule of thumb among traders, not a researched optimum; the ten-loss figures are exact arithmetic (0.99<sup>10</sup> and 0.90<sup>10</sup>). No market data is used on this page.</p>
+<p class="disclaimer"><strong>Education, not financial advice.</strong> Trading involves substantial risk of loss, including losses larger than planned when prices gap. This calculator does not recommend any security, trade, or risk level.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Home</a><a href="dca-vs-lump-sum.html">DCA vs lump sum</a><a href="drawdown-recovery.html">Drawdown recovery</a><a href="interes-compuesto.html">Compound interest (ES)</a></nav>
+<p class="foot-note">Analysis and education, not financial advice. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function positionSizing(account, riskPct, entry, stop, target){
+  var riskDollars = account*riskPct/100;
+  var perShareRisk = entry-stop;
+  var valid = account>0 && riskPct>0 && entry>0 && perShareRisk>0;
+  var sharesExact = valid ? riskDollars/perShareRisk : 0;
+  var shares = Math.floor(sharesExact);
+  var positionValue = shares*entry;
+  return {valid:valid, riskDollars:riskDollars, perShareRisk:perShareRisk,
+          sharesExact:sharesExact, shares:shares, positionValue:positionValue,
+          pctOfAccount:account>0 ? 100*positionValue/account : 0,
+          actualRisk:shares*perShareRisk,
+          reward:shares*(target-entry),
+          rMultiple:perShareRisk>0 ? (target-entry)/perShareRisk : 0};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US")};
+var ids=["account","risk","entry","stop","target"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){ if(q.has(id)){ $(id).value=q.get(id); $(id+"-num").value=q.get(id); } });
+function paint(){
+  var account=Math.max(0,+$("account-num").value||0),
+      risk=Math.max(0,+$("risk-num").value||0),
+      entry=+$("entry-num").value||0, stop=+$("stop-num").value||0,
+      target=+$("target-num").value||0;
+  var r=positionSizing(account,risk,entry,stop,target);
+  $("o-risk").textContent=risk+"% ("+fmt(r.riskDollars)+")";
+  $("bn-shares").textContent=r.valid?r.shares.toLocaleString("en-US"):"—";
+  $("bn-position").textContent=r.valid?fmt(r.positionValue):"—";
+  $("bn-risk").textContent=r.valid?"−"+fmt(r.actualRisk).replace("−",""):"—";
+  $("bn-reward").textContent=r.valid?fmt(r.reward):"—";
+  $("reading").textContent=!r.valid
+    ? "For a long position the stop must be below the entry price, and the account and risk must be above zero."
+    : r.shares+" shares is "+r.pctOfAccount.toFixed(1)+"% of your account. Risking "+fmt(r.actualRisk)+
+      " to make "+fmt(r.reward)+" at the target is a "+r.rMultiple.toFixed(1)+"R trade — you need to be right about "+
+      (r.rMultiple>0?Math.round(100/(1+r.rMultiple)):"—")+"% of the time at that payoff just to break even, before costs.";
+  var rows=r.valid?[
+    ["Entry",fmt(entry),fmt(0)],
+    ["Stop",fmt(stop),"−"+fmt(r.actualRisk).replace("−","")],
+    ["Target",fmt(target),fmt(r.reward)],
+    ["Position value",fmt(r.positionValue),r.pctOfAccount.toFixed(1)+"% of account"],
+    ["Risk per share",fmt(r.perShareRisk),risk+"% budget = "+fmt(r.riskDollars)]
+  ]:[];
+  $("table").innerHTML="<caption>Your trade, in numbers</caption><thead><tr><th></th><th>Price / value</th><th>Result</th></tr></thead><tbody>"+
+    rows.map(function(row){return "<tr><td>"+row[0]+"</td><td>"+row[1]+"</td><td>"+row[2]+"</td></tr>"}).join("")+"</tbody>";
+  draw(r,entry,stop,target);
+  var p=new URLSearchParams({account:account,risk:risk,entry:entry,stop:stop,target:target});
+  history.replaceState(null,"","?"+p.toString());
+}
+function draw(r,entry,stop,target){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:74,r:16,t:18,b:38};
+  var lo=Math.min(stop,entry)*0.92, hi=Math.max(target,entry)*1.05;
+  if(hi<=lo) hi=lo+1;
+  var pnl=function(price){return r.shares*(price-entry)};
+  var ymax=Math.max(Math.abs(pnl(lo)),Math.abs(pnl(hi)),1)*1.1;
+  var X=function(v){return pad.l+(v-lo)/(hi-lo)*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-(v+ymax)/(2*ymax)*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  [-ymax,0,ymax].forEach(function(v){
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle=v===0?"#191d17":"#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText((v<0?"−$":"$")+Math.abs(Math.round(v/100)*100).toLocaleString("en-US"),6,Y(v)+4);
+  });
+  x.beginPath();x.moveTo(X(lo),Y(pnl(lo)));x.lineTo(X(hi),Y(pnl(hi)));
+  x.strokeStyle="#14532d";x.lineWidth=3;x.stroke();
+  function marker(price,color,label){
+    if(price<lo||price>hi) return;
+    x.beginPath();x.arc(X(price),Y(pnl(price)),6,0,Math.PI*2);
+    x.fillStyle=color;x.fill();
+    x.fillText(label,Math.min(X(price)+10,W-pad.r-150),Y(pnl(price))-12);
+  }
+  marker(stop,"#8c2f1b","stop "+fmt(stop));
+  marker(entry,"#191d17","entry "+fmt(entry));
+  marker(target,"#14532d","target "+fmt(target));
+  x.fillStyle="#3a3428";x.fillText("exit price →",W-pad.r-110,H-12);
+}
+ids.forEach(function(id){
+  $(id).addEventListener("input",function(){ $(id+"-num").value=$(id).value; paint(); });
+  $(id+"-num").addEventListener("input",function(){ $(id).value=$(id+"-num").value; paint(); });
+});
+window.addEventListener("resize",paint);
+$("share").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){$("share-msg").textContent="Link copied: whoever opens it sees these same numbers.";},
+      function(){$("share-msg").textContent=url;});
+  }else{$("share-msg").textContent=url;}
+});
+paint();
+})();
+</script>
+</body>
+</html>

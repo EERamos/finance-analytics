@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawdown recovery calculator | Finance Analytics</title>
+<meta name="description" content="Why a 50% loss needs a 100% gain to recover, explained in plain English with an interactive calculator: drop size, gain needed and years to get back. Education, not financial advice.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/drawdown-recovery.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Drawdown recovery: losses and gains are not symmetric">
+<meta property="og:description" content="Lose half and you must double what is left just to break even. See the arithmetic for any drop.">
+<meta property="og:url" href="https://eeramos.github.io/finance-analytics/herramientas/drawdown-recovery.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Drawdown recovery calculator">
+<meta name="twitter:description" content="A 50% fall needs a 100% rise. Move the slider and watch the required gain explode.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.pair{display:grid;grid-template-columns:1fr 112px;gap:12px;align-items:center}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+.source-note{font-family:var(--mono);font-size:13px;color:var(--ink-soft);border-top:1px solid var(--hair);padding-top:12px;max-width:82ch}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Tools</p></div>
+<nav class="mast-nav" aria-label="Sections"><a href="../index.html">Home</a>
+<a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="drawdown-recovery.html" aria-current="page">Drawdown recovery</a>
+<a href="position-sizing.html">Position sizing</a>
+<a href="interes-compuesto.html">Compound interest (ES)</a></nav></header>
+
+<main id="content">
+<section class="hero">
+<p class="folio">Tools · Risk</p>
+<h1>Drawdown recovery: <em>down and up are not symmetric.</em></h1>
+<p class="lede">A <strong>drawdown</strong> is simply how far your money has fallen from its highest point. Here is the part that surprises everyone: if $100 falls 50%, you have $50. To get back to $100 you do not need a 50% gain — 50% of $50 is only $25, which leaves you at $75. You need to <strong>double</strong> what is left: a 100% gain. The percentage you lost was taken from a bigger pile than the one you now have to grow.</p>
+<p class="lede" style="margin-top:14px">Example with the numbers below: $100,000 falls 50% to $50,000. Getting back needs +100%, and even at a steady 8% a year that takes about <strong>9 years</strong>. Small falls are cheap to repair; deep falls are brutally expensive. That asymmetry is the whole argument for not letting losses get deep.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-trough">—</dd><dt>what is left after the fall</dt></div>
+<div><dd id="bn-gain" class="neg">—</dd><dt>gain needed to break even</dt></div>
+<div><dd id="bn-same">—</dd><dt>if it rises by the same % it fell</dt></div>
+<div><dd id="bn-years">—</dd><dt>years to recover at your return</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculator">
+<h2><span class="h2-num">I.</span> The calculator</h2>
+<p class="section-intro">Move the drop slider slowly past 50% and watch the required gain. Up to about −30% the repair bill is manageable; beyond −70% it stops looking like a recovery and starts looking like a new investment.</p>
+<div class="calc-grid">
+<form class="calc-controls" id="controls" aria-label="Calculator assumptions">
+<label for="start-num">Value at the peak ($)</label>
+<div class="pair"><input type="range" id="start" min="1000" max="1000000" step="1000" value="100000" aria-label="Peak value slider">
+<input type="number" id="start-num" min="0" step="1000" value="100000"></div>
+<label for="drop-num">Size of the fall <output id="o-drop"></output></label>
+<div class="pair"><input type="range" id="drop" min="1" max="95" step="0.5" value="50" aria-label="Drop slider">
+<input type="number" id="drop-num" min="0" max="99.9" step="0.5" value="50"></div>
+<label for="return-num">Assumed annual return afterwards <output id="o-return"></output></label>
+<div class="pair"><input type="range" id="return" min="0" max="20" step="0.25" value="8" aria-label="Annual return slider">
+<input type="number" id="return-num" step="0.25" value="8"></div>
+<p class="help">A smooth assumption for the climb back, not a promise. Real recoveries arrive in bursts, with more falls along the way.</p>
+<button type="button" class="share-btn" id="share">Copy link with these numbers</button>
+<p class="help" id="share-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Gain needed to break even, by size of fall <span class="fig-note">(the marker is your scenario; note how the curve bends upward after −50%)</span></figcaption>
+<div class="chart-wrap"><canvas id="chart" role="img" aria-label="Curve of required recovery gain against drawdown size, with your scenario marked"></canvas></div>
+</figure>
+<p class="readout-line" id="reading" aria-live="polite"></p>
+<div class="table-scroll"><table id="table"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="formula">
+<h2><span class="h2-num">II.</span> The formula, now that it makes sense</h2>
+<p class="section-intro">If you lose a fraction <span class="mono">d</span> of your money, a fraction <span class="mono">1 − d</span> remains, and the gain that restores the original amount is:</p>
+<p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Gain needed = d / (1 − d) &nbsp;·&nbsp; Years to recover = ln(1 / (1 − d)) / ln(1 + annual return)</p>
+<div class="cols two">
+<div><h3>Why this matters before you buy</h3>
+<p>A −10% fall needs +11.1% to repair — an ordinary good year. A −50% fall needs +100%, and −80% needs +400%. The question to ask about any investment is not only “how much could it make?” but “how deep could it fall, and would I still be holding it at the bottom?”</p></div>
+<div><h3>An extreme, real case</h3>
+<p>SOXL, the leveraged semiconductor fund tracked on this site, fell about <strong>90.5%</strong> peak to trough in our backtest. From that bottom, merely getting back to the old peak required a gain of roughly <strong>+950%</strong> — about ten times the money left. That is what leverage plus a deep fall does to the repair bill.</p></div>
+</div>
+<p class="source-note">Source: SOXL figure from our SOXL backtest on this site (maximum drawdown ≈ −90.5%; the recovery gain follows from the formula above, 0.905 / 0.095 ≈ +953%, quoted here rounded as ≈ +950%). The −50% → +100% example is exact arithmetic, not a market claim.</p>
+<p class="disclaimer"><strong>Education, not financial advice.</strong> Nothing here says a fallen investment will recover — some never do. The calculator only shows the arithmetic of getting back, assuming the return you type in actually happens.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Home</a><a href="dca-vs-lump-sum.html">DCA vs lump sum</a><a href="position-sizing.html">Position sizing</a><a href="interes-compuesto.html">Compound interest (ES)</a></nav>
+<p class="foot-note">Analysis and education, not financial advice. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function drawdownRecovery(startValue, dropPct, annualReturnPct){
+  var d = Math.min(Math.max(dropPct/100, 0), 0.999999);
+  var trough = startValue*(1-d);
+  var gainNeededPct = d/(1-d)*100;
+  var samePctGainValue = trough*(1+d);
+  var r = annualReturnPct/100;
+  var yearsToRecover = d===0 ? 0 : (r>0 ? Math.log(1/(1-d))/Math.log(1+r) : Infinity);
+  return {startValue:startValue, dropPct:dropPct, trough:trough,
+          loss:startValue-trough, gainNeededPct:gainNeededPct,
+          samePctGainValue:samePctGainValue, yearsToRecover:yearsToRecover};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return (n<0?"−$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US")};
+var ids=["start","drop","return"];
+var q=new URLSearchParams(location.search);
+ids.forEach(function(id){ if(q.has(id)){ $(id).value=q.get(id); $(id+"-num").value=q.get(id); } });
+function paint(){
+  var start=Math.max(0,+$("start-num").value||0),
+      drop=Math.min(99.9,Math.max(0,+$("drop-num").value||0)),
+      ret=+$("return-num").value||0;
+  var r=drawdownRecovery(start,drop,ret);
+  $("o-drop").textContent="−"+drop+"%";
+  $("o-return").textContent=ret+"%";
+  $("bn-trough").textContent=fmt(r.trough);
+  $("bn-gain").textContent="+"+r.gainNeededPct.toFixed(r.gainNeededPct>=100?0:1)+"%";
+  $("bn-same").textContent=fmt(r.samePctGainValue);
+  $("bn-years").textContent=isFinite(r.yearsToRecover)?r.yearsToRecover.toFixed(1):"∞";
+  $("reading").textContent="Falling "+drop+"% costs you "+fmt(r.loss)+". Rising "+drop+"% afterwards only gets you to "+
+    fmt(r.samePctGainValue)+" — still "+fmt(start-r.samePctGainValue)+" short of the peak.";
+  var drops=[10,20,30,40,50,60,70,80,90];
+  $("table").innerHTML="<caption>The repair bill at common fall sizes (peak "+fmt(start)+", then "+ret+"% a year)</caption><thead><tr><th>Fall</th><th>Left</th><th>Gain needed</th><th>Years to recover</th></tr></thead><tbody>"+
+    drops.map(function(dp){var t=drawdownRecovery(start,dp,ret);
+      return "<tr><td>−"+dp+"%</td><td>"+fmt(t.trough)+"</td><td>+"+t.gainNeededPct.toFixed(1)+"%</td><td>"+
+        (isFinite(t.yearsToRecover)?t.yearsToRecover.toFixed(1):"∞")+"</td></tr>"}).join("")+"</tbody>";
+  draw(r,drop);
+  var p=new URLSearchParams({start:start,drop:drop,return:ret});
+  history.replaceState(null,"","?"+p.toString());
+}
+function draw(r,drop){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1;
+  var W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:64,r:16,t:18,b:38};
+  var xmax=95, ymax=Math.max(400, r.gainNeededPct*1.15);
+  var X=function(v){return pad.l+v/xmax*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-v/ymax*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  for(var g=0;g<=4;g++){var v=ymax*g/4;
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle="#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText("+"+Math.round(v)+"%",6,Y(v)+4);}
+  x.beginPath();
+  for(var dp=0;dp<=xmax;dp+=0.5){
+    var gain=drawdownRecovery(100,dp,0).gainNeededPct;
+    if(gain>ymax) break;
+    dp===0?x.moveTo(X(dp),Y(gain)):x.lineTo(X(dp),Y(gain));
+  }
+  x.strokeStyle="#8c2f1b";x.lineWidth=3;x.stroke();
+  x.beginPath();x.arc(X(drop),Y(Math.min(r.gainNeededPct,ymax)),6,0,Math.PI*2);
+  x.fillStyle="#14532d";x.fill();
+  x.fillText("−"+drop+"% needs +"+r.gainNeededPct.toFixed(0)+"%",
+    Math.min(X(drop)+12,W-pad.r-190),Math.max(pad.t+12,Y(Math.min(r.gainNeededPct,ymax))-12));
+  x.fillStyle="#3a3428";
+  [0,25,50,75,95].forEach(function(v){x.fillText("−"+v+"%",X(v)-16,H-12);});
+}
+ids.forEach(function(id){
+  $(id).addEventListener("input",function(){ $(id+"-num").value=$(id).value; paint(); });
+  $(id+"-num").addEventListener("input",function(){ $(id).value=$(id+"-num").value; paint(); });
+});
+window.addEventListener("resize",paint);
+$("share").addEventListener("click",function(){
+  var url=location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(function(){$("share-msg").textContent="Link copied: whoever opens it sees these same numbers.";},
+      function(){$("share-msg").textContent=url;});
+  }else{$("share-msg").textContent=url;}
+});
+paint();
+})();
+</script>
+</body>
+</html>

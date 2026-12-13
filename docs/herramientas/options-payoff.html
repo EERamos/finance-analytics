@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options payoff visualizer: calls, puts and a bull spread | Finance Analytics</title>
+<meta name="description" content="Plain-English options payoff calculator at expiry: long call, long put and bull call spread. Move the strike and premium, see breakeven, max gain and max loss. Education, not advice.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/options-payoff.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Options payoff visualizer: calls, puts and a bull spread">
+<meta property="og:description" content="Plain-English options payoff calculator at expiry: long call, long put and bull call spread. Move the strike and premium, see breakeven, max gain and max loss. Education, not advice.">
+<meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/options-payoff.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Tools</p></div>
+<nav class="mast-nav" aria-label="Sections"><a href="../index.html">Home</a>
+<a href="interes-compuesto.html">Compound interest</a>
+<a href="options-payoff.html">Options payoff</a>
+<a href="mexico-inflation.html">Mexico inflation</a>
+<a href="usd-mxn.html">USD/MXN</a>
+<a href="kelly.html">Kelly</a></nav></header>
+
+<main id="content">
+<section class="hero">
+<p class="folio">Tools · Options, in plain English</p>
+<h1>Options payoff: <em>what you make, what you can lose.</em></h1>
+<p class="lede">An option is a contract that gives you a right, not an obligation. A <strong>call</strong> is the right to <em>buy</em> at a set price; a <strong>put</strong> is the right to <em>sell</em> at a set price. That set price is the <strong>strike</strong>. What you pay for the right is the <strong>premium</strong>. This page draws, per share, what you would make or lose <strong>at expiry</strong> — the day the contract ends — for every possible price of the underlying.</p>
+<p class="lede" style="margin-top:14px">Default example: a call with strike $100 bought for a $5 premium. If the stock ends at or below $100, the right is worthless and you lose the $5. You break even at $105. At $120 you make $120 − $100 − $5 = <strong>$15 per share</strong> ($1,500 per standard 100-share contract, before fees).</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-be">—</dd><dt>breakeven at expiry</dt></div>
+<div><dd id="bn-maxgain" class="pos">—</dd><dt>maximum gain / share</dt></div>
+<div><dd id="bn-maxloss" class="neg">—</dd><dt>maximum loss / share</dt></div>
+<div><dd id="bn-cost">—</dd><dt>net premium paid / share</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculator">
+<h2><span class="h2-num">I.</span> The visualizer</h2>
+<p class="section-intro">Pick a strategy, then move the numbers. A <strong>bull call spread</strong> buys a call at a lower strike and sells a call at a higher strike: cheaper than the plain call, but your gain is capped. Everything is per share; multiply by 100 for one standard US equity option contract.</p>
+<div class="calc-grid">
+<form class="calc-controls" aria-label="Option inputs">
+<label>Strategy</label>
+<div class="segmented" role="group" aria-label="Strategy">
+<button type="button" data-type="call" aria-pressed="true">Long call</button>
+<button type="button" data-type="put" aria-pressed="false">Long put</button>
+<button type="button" data-type="bull" aria-pressed="false">Bull spread</button>
+</div>
+<label for="strike">Strike price ($)</label>
+<input type="number" id="strike" min="0.01" step="1" value="100">
+<label for="premium">Premium paid ($ / share)</label>
+<input type="number" id="premium" min="0" step="0.25" value="5">
+<div id="spread-inputs" hidden>
+<label for="strike2">Sold call strike — higher ($)</label>
+<input type="number" id="strike2" min="0.01" step="1" value="110">
+<label for="premium2">Premium received for it ($ / share)</label>
+<input type="number" id="premium2" min="0" step="0.25" value="2">
+<p class="help">Net cost = premium paid − premium received.</p>
+</div>
+<label for="spotmin">Chart: underlying price from ($)</label>
+<input type="number" id="spotmin" min="0" step="5" value="70">
+<label for="spotmax">Chart: underlying price to ($)</label>
+<input type="number" id="spotmax" min="1" step="5" value="140">
+<button type="button" class="share-btn" id="share">Copy link with these numbers</button>
+<p class="help" id="share-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>Profit / loss at expiry, per share <span class="fig-note">(green: profit · red: loss · the line crosses zero at breakeven)</span></figcaption>
+<div class="chart-wrap"><canvas id="chart" role="img" aria-label="Payoff diagram: profit or loss per share against the underlying price at expiry"></canvas></div>
+</figure>
+<p class="readout-line" id="readout" aria-live="polite"></p>
+<div class="table-scroll"><table id="table"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="words">
+<h2><span class="h2-num">II.</span> The words, simply</h2>
+<div class="cols two">
+<div><h3>Call, put, strike, premium</h3>
+<p><strong>Call:</strong> right to buy at the strike. It pays off when the price rises above strike + premium. <strong>Put:</strong> right to sell at the strike; it pays off when the price falls below strike − premium. <strong>Premium</strong> is simply the price of that right, paid up front. If the right ends up worthless, the premium is your whole loss on a long (bought) option — that cap is the attraction, and the premium is the cost of it.</p></div>
+<div><h3>Why a spread?</h3>
+<p>Try the bull spread with the defaults: buy the $100 call for $5, sell the $110 call for $2. Net cost $3, breakeven $103, maximum loss $3, maximum gain $7 per share (the $10 width minus the $3 you paid), reached at $110 and above. You gave up every gain above $110 in exchange for paying $3 instead of $5. Cheaper, calmer, capped — that trade is the whole idea.</p></div>
+</div>
+<p class="section-intro"><strong>What this picture leaves out:</strong> it is expiry only. Before expiry an option also has time value, so its market price moves with time and volatility, not just the underlying price. Fees, bid–ask spreads, taxes, dividends and early exercise (American-style options) are ignored. A long call's gain is theoretically unlimited and a long put's is capped at strike − premium (the price cannot go below zero) — the chart range you choose may cut either off visually, but the numbers above do not.</p>
+<p class="disclaimer"><strong>This is education, not advice.</strong> Options can lose their entire premium, and most bought options expire worthless. Understand the payoff — including the capped, boring outcomes — before risking money on one.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Home</a><a href="options-payoff.html">Options payoff</a><a href="mexico-inflation.html">Mexico inflation</a><a href="usd-mxn.html">USD/MXN</a></nav>
+<p class="foot-note">Analysis and education, not advice. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+function optionPayoff(type, spot, strike, premium, strike2, premium2){
+  if(type==="put") return Math.max(strike-spot,0)-premium;
+  if(type==="bull") return Math.max(spot-strike,0)-Math.max(spot-strike2,0)-(premium-premium2);
+  return Math.max(spot-strike,0)-premium; /* call */
+}
+function optionSummary(type, strike, premium, strike2, premium2){
+  if(type==="put") return {breakeven:strike-premium, maxGain:strike-premium, maxLoss:-premium, netCost:premium};
+  if(type==="bull"){ var net=premium-premium2;
+    return {breakeven:strike+net, maxGain:(strike2-strike)-net, maxLoss:-net, netCost:net}; }
+  return {breakeven:strike+premium, maxGain:Infinity, maxLoss:-premium, netCost:premium};
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var money=function(n){return (n<0?"-$":"$")+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var type="call";
+var ids=["strike","premium","strike2","premium2","spotmin","spotmax"];
+var q=new URLSearchParams(location.search);
+if(["call","put","bull"].indexOf(q.get("type"))>=0) type=q.get("type");
+ids.forEach(function(id){ if(q.has(id)) $(id).value=q.get(id); });
+var buttons=document.querySelectorAll("[data-type]");
+buttons.forEach(function(b){ b.addEventListener("click",function(){ type=b.dataset.type; draw(); }); });
+function draw(){
+  buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.type===type)); });
+  $("spread-inputs").hidden = type!=="bull";
+  var K=Math.max(0.01,+$("strike").value||0), p=Math.max(0,+$("premium").value||0);
+  var K2=Math.max(K+0.01,+$("strike2").value||K+10), p2=Math.max(0,+$("premium2").value||0);
+  var lo=Math.max(0,+$("spotmin").value||0), hi=Math.max(lo+1,+$("spotmax").value||lo+1);
+  var s=optionSummary(type,K,p,K2,p2);
+  $("bn-be").textContent=money(s.breakeven);
+  $("bn-maxgain").textContent=isFinite(s.maxGain)?money(s.maxGain):"Unlimited";
+  $("bn-maxloss").textContent=money(s.maxLoss);
+  $("bn-cost").textContent=money(s.netCost);
+  var name={call:"long call",put:"long put",bull:"bull call spread"}[type];
+  $("readout").textContent="This "+name+" breaks even if the underlying ends at "+money(s.breakeven)+
+    ". Worst case "+money(s.maxLoss)+" per share ("+money(s.maxLoss*100)+" per 100-share contract); best case "+
+    (isFinite(s.maxGain)?money(s.maxGain)+" per share":"unlimited as the price rises")+".";
+  var rows="";
+  for(var i=0;i<=10;i++){ var spot=lo+(hi-lo)*i/10;
+    var v=optionPayoff(type,spot,K,p,K2,p2);
+    rows+="<tr><td>"+money(spot)+"</td><td class=\""+(v>=0?"pos":"neg")+"\">"+money(v)+"</td><td>"+money(v*100)+"</td></tr>"; }
+  $("table").innerHTML="<caption>Payoff at expiry across your price range</caption><thead><tr><th>Underlying at expiry</th><th>Profit / share</th><th>Profit / contract (×100)</th></tr></thead><tbody>"+rows+"</tbody>";
+  chart(lo,hi,K,p,K2,p2,s);
+  var params=new URLSearchParams({type:type,strike:K,premium:p,strike2:K2,premium2:p2,spotmin:lo,spotmax:hi});
+  history.replaceState(null,"","?"+params.toString());
+}
+function chart(lo,hi,K,p,K2,p2,s){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:64,r:16,t:18,b:38}, N=200, pts=[];
+  for(var i=0;i<=N;i++){ var spot=lo+(hi-lo)*i/N; pts.push([spot,optionPayoff(type,spot,K,p,K2,p2)]); }
+  var vals=pts.map(function(d){return d[1]}).concat([0]);
+  var ymin=Math.min.apply(null,vals), ymax=Math.max.apply(null,vals), span=Math.max(1,ymax-ymin);
+  ymin-=span*0.12; ymax+=span*0.12;
+  var X=function(v){return pad.l+(v-lo)/(hi-lo)*(W-pad.l-pad.r)};
+  var Y=function(v){return H-pad.b-(v-ymin)/(ymax-ymin)*(H-pad.t-pad.b)};
+  x.font="13px IBM Plex Mono"; x.fillStyle="#3a3428";
+  for(var g=0;g<=4;g++){ var v=ymin+(ymax-ymin)*g/4;
+    x.beginPath();x.moveTo(pad.l,Y(v));x.lineTo(W-pad.r,Y(v));
+    x.strokeStyle="#ddd3ba";x.lineWidth=1;x.stroke();
+    x.fillText("$"+Math.round(v),8,Y(v)+4); }
+  x.beginPath();x.moveTo(pad.l,Y(0));x.lineTo(W-pad.r,Y(0));
+  x.strokeStyle="#191d17";x.lineWidth=1.5;x.stroke();
+  [K].concat(type==="bull"?[K2]:[]).forEach(function(k){
+    if(k<lo||k>hi) return;
+    x.beginPath();x.setLineDash([4,4]);x.moveTo(X(k),pad.t);x.lineTo(X(k),H-pad.b);
+    x.strokeStyle="#8a7f5c";x.lineWidth=1;x.stroke();x.setLineDash([]);
+    x.fillStyle="#3a3428";x.fillText("K $"+k,X(k)-18,H-pad.b+18); });
+  for(var j=1;j<pts.length;j++){
+    x.beginPath();x.moveTo(X(pts[j-1][0]),Y(pts[j-1][1]));x.lineTo(X(pts[j][0]),Y(pts[j][1]));
+    x.strokeStyle=(pts[j-1][1]+pts[j][1])>=0?"#14532d":"#8c2f1b";x.lineWidth=3;x.stroke(); }
+  if(s.breakeven>=lo&&s.breakeven<=hi){
+    x.beginPath();x.arc(X(s.breakeven),Y(0),5,0,7);x.fillStyle="#191d17";x.fill();
+    x.fillText("breakeven "+money(s.breakeven),Math.min(W-170,X(s.breakeven)+8),Y(0)-10); }
+  x.fillStyle="#3a3428";
+  x.fillText("$"+lo,pad.l,H-8); x.fillText("$"+hi,W-pad.r-44,H-8);
+}
+ids.forEach(function(id){$(id).addEventListener("input",draw)});
+window.addEventListener("resize",draw);
+$("share").addEventListener("click",function(){var url=location.href;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){$("share-msg").textContent="Link copied: whoever opens it sees these same numbers.";},function(){$("share-msg").textContent=url;});}
+else{$("share-msg").textContent=url;}});
+draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USD/MXN converter, with the long view since 2003 | Finance Analytics</title>
+<meta name="description" content="Convert dollars and Mexican pesos at a rate you can edit, with historical context: 11.36 pesos per dollar in 2003 versus about 20 in our 2026-12-11 backtests. Education, not advice.">
+<link rel="canonical" href="https://eeramos.github.io/finance-analytics/herramientas/usd-mxn.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="USD/MXN converter, with the long view since 2003">
+<meta property="og:description" content="Convert dollars and Mexican pesos at a rate you can edit, with historical context: 11.36 pesos per dollar in 2003 versus about 20 in our 2026-12-11 backtests. Education, not advice.">
+<meta property="og:url" content="https://eeramos.github.io/finance-analytics/herramientas/usd-mxn.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.calc-grid{display:grid;grid-template-columns:330px 1fr;gap:36px;align-items:start;margin:26px 0}
+.calc-controls{border-top:3px solid var(--ink);padding-top:14px}
+.calc-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:16px 0 4px}
+.calc-controls label output{color:var(--green)}
+.calc-controls input[type=number]{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.calc-controls input[type=range]{width:100%}
+.calc-controls .help{margin-top:2px}
+.share-btn{font-family:var(--mono);font-size:13px;font-weight:700;margin-top:22px;padding:10px 14px;border:1.5px solid var(--ink);background:var(--green);color:var(--paper);cursor:pointer}
+.share-btn:hover{background:var(--green-bright)}
+.readout-line{font-family:var(--mono);font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Tools</p></div>
+<nav class="mast-nav" aria-label="Sections"><a href="../index.html">Home</a>
+<a href="interes-compuesto.html">Compound interest</a>
+<a href="options-payoff.html">Options payoff</a>
+<a href="mexico-inflation.html">Mexico inflation</a>
+<a href="usd-mxn.html">USD/MXN</a>
+<a href="kelly.html">Kelly</a></nav></header>
+
+<main id="content">
+<section class="hero">
+<p class="folio">Tools · Currencies · USD/MXN</p>
+<h1>USD/MXN: <em>how many pesos one dollar buys.</em></h1>
+<p class="lede">The quote is <strong>pesos per dollar</strong>. At 20.00, one US dollar buys 20 Mexican pesos, so $1,000 becomes $20,000 pesos. When the number rises, the peso is weaker (each dollar buys more pesos); when it falls, the peso is stronger. That is the opposite of how many people first read it.</p>
+<p class="lede" style="margin-top:14px">The starting rate, <strong>20.00</strong>, is the approximate level used in our backtests as of <strong>2026-12-11</strong> — it is <strong>not a live quote</strong>, so edit it with today's rate before using any result. The long view: in <strong>2003</strong> (2003-12-01 in our backtest data) the rate was about <strong>11.36</strong> pesos per dollar. The same $1,000 then bought $11,360 pesos; at 20.00 it buys $20,000. That is roughly <strong>2.5% a year</strong> of peso depreciation over those 23 years — slow in any single year, enormous over a working life.</p>
+<dl class="big-numbers" aria-live="polite">
+<div><dd id="bn-result">—</dd><dt id="bn-result-label">you get</dt></div>
+<div><dd id="bn-rate">—</dd><dt>pesos per dollar (your rate)</dt></div>
+<div><dd id="bn-then">—</dd><dt>$1,000 in 2003, at 11.36</dt></div>
+<div><dd id="bn-dep" class="neg">—</dd><dt>peso depreciation / year since 2003</dt></div>
+</dl>
+</section>
+
+<section class="section" id="calculator">
+<h2><span class="h2-num">I.</span> The converter</h2>
+<p class="section-intro">Pick a direction, type an amount, and set the rate. A bank or exchange house will give you a worse rate than the market midpoint — the difference, the spread, is their fee — so treat this as the clean arithmetic, not the price you will actually be offered.</p>
+<div class="calc-grid">
+<form class="calc-controls" aria-label="Converter inputs">
+<label>Direction</label>
+<div class="segmented" role="group" aria-label="Direction">
+<button type="button" data-dir="usd-mxn" aria-pressed="true">USD → MXN</button>
+<button type="button" data-dir="mxn-usd" aria-pressed="false">MXN → USD</button>
+</div>
+<label for="amount" id="amount-label">Amount (US dollars)</label>
+<input type="number" id="amount" min="0" step="any" value="1000">
+<label for="rate">Exchange rate (pesos per dollar)</label>
+<input type="number" id="rate" min="0.01" step="0.01" value="20.00">
+<p class="help">Default 20.00: approximate level in our backtests, 2026-12-11. Not live — edit it.</p>
+<button type="button" class="share-btn" id="share">Copy link with these numbers</button>
+<p class="help" id="share-msg" aria-live="polite"></p>
+</form>
+<div>
+<figure class="chart-block">
+<figcaption>What $1,000 bought: 2003 vs your rate <span class="fig-note">(pesos received for the same $1,000)</span></figcaption>
+<div class="chart-wrap short"><canvas id="chart" role="img" aria-label="Bar chart comparing pesos received for one thousand dollars in 2003 and at the entered rate"></canvas></div>
+</figure>
+<p class="readout-line" id="readout" aria-live="polite"></p>
+<div class="table-scroll"><table id="table"></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="context">
+<h2><span class="h2-num">II.</span> Reading the long view honestly</h2>
+<div class="cols two">
+<div><h3>$1,000 then vs now</h3>
+<p>In 2003, $1,000 × 11.36 = <strong>$11,360 pesos</strong>. At 20.00, $1,000 × 20 = <strong>$20,000 pesos</strong> — 76% more pesos for the same dollars. Flip it around: those $11,360 pesos from 2003, converted back at 20.00, are worth only <strong>$568</strong> today. Holding pesos under the mattress for 23 years would have nearly halved their dollar value, before even counting Mexican inflation on top.</p></div>
+<div><h3>2.5% a year, with violent detours</h3>
+<p>The 2.5% figure is a smoothed average: (20.00 ÷ 11.36)<sup>1/23</sup> − 1. The actual path was nothing like a straight line — the peso has had sharp falls in crises and strong rallies in calm, high-rate years, including recent ones. An average like this describes the destination, not the journey, and it does not promise the next 23 years will rhyme.</p></div>
+</div>
+<p class="section-intro">One more distinction that matters: a weaker peso is not the same as Mexican inflation, though they feed each other. Inflation is pesos buying less <em>inside</em> Mexico (the INPC, INEGI's index); depreciation is pesos buying fewer <em>dollars</em>. A peso saver can lose on both fronts at once — see the <a href="mexico-inflation.html">inflation calculator</a> for the first one.</p>
+<p class="disclaimer"><strong>This is education, not advice, and not a live quote.</strong> The 20.00 default is dated 2026-12-11 from our backtests and the 11.36 figure is the approximate 2003 level; check a current source and your bank's actual spread before exchanging money or making decisions.</p>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Home</a><a href="options-payoff.html">Options payoff</a><a href="mexico-inflation.html">Mexico inflation</a><a href="usd-mxn.html">USD/MXN</a></nav>
+<p class="foot-note">Analysis and education, not advice. Eduardo Ramos, CFA.</p></footer>
+
+<script>
+/*CALC-BEGIN*/
+var USDMXN_2003=11.36, USDMXN_YEARS=23; /* 2003 -> 2026 */
+function convert(amount, rate, dir){
+  return dir==="mxn-usd" ? amount/rate : amount*rate;
+}
+function depreciationPerYear(rateNow, rateThen, years){
+  return 100*(Math.pow(rateNow/rateThen, 1/years)-1);
+}
+/*CALC-END*/
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n,dec){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0})};
+var dir="usd-mxn";
+var q=new URLSearchParams(location.search);
+if(q.get("dir")==="mxn-usd") dir="mxn-usd";
+["amount","rate"].forEach(function(id){ if(q.has(id)) $(id).value=q.get(id); });
+var buttons=document.querySelectorAll("[data-dir]");
+buttons.forEach(function(b){ b.addEventListener("click",function(){ dir=b.dataset.dir; draw(); }); });
+function draw(){
+  buttons.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.dir===dir)); });
+  var amount=Math.max(0,+$("amount").value||0), rate=Math.max(0.01,+$("rate").value||20);
+  var result=convert(amount,rate,dir);
+  var dep=depreciationPerYear(rate,USDMXN_2003,USDMXN_YEARS);
+  $("amount-label").textContent=dir==="usd-mxn"?"Amount (US dollars)":"Amount (Mexican pesos)";
+  $("bn-result").textContent=fmt(result,2);
+  $("bn-result-label").textContent=dir==="usd-mxn"?"Mexican pesos you get":"US dollars you get";
+  $("bn-rate").textContent=rate.toFixed(2);
+  $("bn-then").textContent=fmt(1000*USDMXN_2003);
+  $("bn-dep").textContent=dep.toFixed(1)+"%";
+  $("readout").textContent=(dir==="usd-mxn"
+    ? fmt(amount,2)+" USD × "+rate.toFixed(2)+" = "+fmt(result,2)+" MXN."
+    : fmt(amount,2)+" MXN ÷ "+rate.toFixed(2)+" = "+fmt(result,2)+" USD.")+
+    " At this rate $1,000 buys "+fmt(1000*rate)+" pesos, versus "+fmt(1000*USDMXN_2003)+
+    " in 2003 — about "+dep.toFixed(1)+"% a year of peso depreciation since then.";
+  var rows=[1,10,100,1000,10000].map(function(a){
+    return "<tr><td>"+fmt(a)+"</td><td>"+fmt(convert(a,rate,"usd-mxn"),2)+" MXN</td><td>"+fmt(convert(a,rate,"mxn-usd"),2)+" USD</td></tr>"; }).join("");
+  $("table").innerHTML="<caption>Quick conversions at "+rate.toFixed(2)+" pesos per dollar</caption><thead><tr><th>Amount</th><th>As USD → MXN</th><th>As MXN → USD</th></tr></thead><tbody>"+rows+"</tbody>";
+  chart(rate);
+  history.replaceState(null,"","?"+new URLSearchParams({amount:amount,rate:rate,dir:dir}).toString());
+}
+function chart(rate){
+  var cv=$("chart"), dpr=window.devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr;
+  var x=cv.getContext("2d"); x.scale(dpr,dpr);
+  var pad={l:16,r:16,t:26,b:34};
+  var data=[["2003 · 11.36",1000*USDMXN_2003,"#8a7f5c"],["Your rate · "+rate.toFixed(2),1000*rate,"#14532d"]];
+  var ymax=Math.max(data[0][1],data[1][1])*1.15;
+  var bw=Math.min(220,(W-pad.l-pad.r)/2-40);
+  x.font="13px IBM Plex Mono";
+  data.forEach(function(d,i){
+    var cx=pad.l+(W-pad.l-pad.r)*(i+0.5)/2, h=(H-pad.t-pad.b)*d[1]/ymax;
+    x.fillStyle=d[2]; x.fillRect(cx-bw/2,H-pad.b-h,bw,h);
+    x.fillStyle="#191d17"; x.textAlign="center";
+    x.fillText(fmt(d[1])+" MXN",cx,H-pad.b-h-8);
+    x.fillText(d[0],cx,H-12); x.textAlign="left"; });
+  x.beginPath();x.moveTo(pad.l,H-pad.b);x.lineTo(W-pad.r,H-pad.b);
+  x.strokeStyle="#191d17";x.lineWidth=1.5;x.stroke();
+}
+["amount","rate"].forEach(function(id){$(id).addEventListener("input",draw)});
+window.addEventListener("resize",draw);
+$("share").addEventListener("click",function(){var url=location.href;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){$("share-msg").textContent="Link copied: whoever opens it sees these same numbers.";},function(){$("share-msg").textContent=url;});}
+else{$("share-msg").textContent=url;}});
+draw();
+})();
+</script>
+</body>
+</html>
