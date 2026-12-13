@@ -24,7 +24,14 @@ function makeChart(canvas, tip, readout, cfg) {
     canvas.width = W * dpr; canvas.height = H * dpr;
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const { dates, series, log, yFmt, fillFirst, bands, zero } = cfg();
+    const cfgObj = cfg();
+    canvas._cfg = cfgObj;
+    const { dates, series, log, yFmt, fillFirst, bands, zero } = cfgObj;
+    const dark = document.documentElement && document.documentElement.dataset &&
+      document.documentElement.dataset.theme === "dark";
+    const gridCol = dark ? "#3a4034" : "#ddd3b8";
+    const labelCol = dark ? "#d8d2bd" : "#3d4238";
+    const cursorCol = dark ? "#f3eee1" : "#191d17";
     const padL = 58, padR = 14, padT = 14, padB = 30;
     const iw = W - padL - padR, ih = H - padT - padB;
     let vals = [];
@@ -38,9 +45,9 @@ function makeChart(canvas, tip, readout, cfg) {
     // rejilla horizontal + etiquetas Y
     for (let g = 0; g <= 4; g++) {
       const t = lo + (hi - lo) * g / 4, y = padT + ih * (1 - g / 4);
-      ctx.strokeStyle = "#ddd3b8"; ctx.lineWidth = 1;
+      ctx.strokeStyle = gridCol; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-      ctx.fillStyle = "#3d4238"; ctx.textAlign = "right";
+      ctx.fillStyle = labelCol; ctx.textAlign = "right";
       ctx.fillText(yFmt(log ? Math.pow(10, t) : t), padL - 8, y + 4);
     }
     // años en X
@@ -49,8 +56,8 @@ function makeChart(canvas, tip, readout, cfg) {
       const y = d.slice(0, 4);
       if (y !== lastYear && (i === 0 || +y % 2 === 0)) {
         lastYear = y;
-        ctx.fillStyle = "#3d4238"; ctx.fillText(y, X(i), H - 9);
-        ctx.strokeStyle = "#e6dec8";
+        ctx.fillStyle = labelCol; ctx.fillText(y, X(i), H - 9);
+        ctx.strokeStyle = gridCol;
         ctx.beginPath(); ctx.moveTo(X(i), padT); ctx.lineTo(X(i), padT + ih); ctx.stroke();
       } else if (y !== lastYear) lastYear = y;
     });
@@ -66,7 +73,7 @@ function makeChart(canvas, tip, readout, cfg) {
       ctx.fillText(b.label, X(i0) + 4, padT + 12);
     });
     if (zero && lo < 0 && hi > 0) {
-      ctx.strokeStyle = "#191d17"; ctx.lineWidth = 1;
+      ctx.strokeStyle = cursorCol; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, Y(0)); ctx.lineTo(W - padR, Y(0)); ctx.stroke();
     }
     // series (null = el activo aún no existía: se salta el tramo)
@@ -97,7 +104,7 @@ function makeChart(canvas, tip, readout, cfg) {
     // cursor
     if (cursor >= 0 && cursor < dates.length) {
       const x = X(cursor);
-      ctx.strokeStyle = "#191d17"; ctx.lineWidth = 1;
+      ctx.strokeStyle = cursorCol; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + ih); ctx.stroke();
       series.forEach(s => {
         if (s.data[cursor] == null) return;
@@ -203,11 +210,11 @@ function renderHero() {
     ["Operaciones (entradas)", String(base.n_entries), ""],
     ["Tiempo dentro del mercado", fmt(base.time_in_market_pct) + "%", ""]];
   $("big-numbers").innerHTML = nums.map(([k, v, c]) =>
-    `<div><dd class="${c}">${v}</dd><dt>${k}</dt></div>`).join("");
+    `<div><dt>${k}</dt><dd class="${c}">${v}</dd></div>`).join("");
   $("source-line").textContent =
     `Fuente: ${D.meta.source}. Corte: ${D.meta.cutoff}. Activo SOXL · proxy semis SMH · benchmark SPY.`;
   $("foot-note").textContent =
-    `Generado por strategies/soxl_timing.py y strategies/sector_rotation.py · corte ${D.meta.cutoff} · análisis/educación, no asesoramiento.`;
+    `Generado por los scripts de strategies/, risk/ y valuation/ (ver AUDIT.md) · corte ${D.meta.cutoff} · análisis/educación, no asesoramiento.`;
 }
 
 function renderStats() {
