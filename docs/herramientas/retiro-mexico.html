@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retiro en México: Afore voluntaria, PPR o cuenta libre | Finance Analytics</title>
+<meta name="description" content="Simulador educativo con las reglas públicas de 2026: deducción del artículo 151 (10% del ingreso, tope 5 UMA), estímulo del 185, saldo a los 65 en pesos de hoy y de entonces. No es asesoría fiscal ni de inversión.">
+<meta name="theme-color" content="#14532d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.sim-grid{display:grid;grid-template-columns:340px 1fr;gap:36px;align-items:start;margin:26px 0}
+.sim-controls{border-top:3px solid var(--ink);padding-top:14px}
+.sim-controls label{display:block;font-family:var(--mono);font-size:13px;font-weight:700;margin:14px 0 4px}
+.sim-controls label output{color:var(--green)}
+.sim-controls input[type=number],.sim-controls select{width:100%;font-family:var(--mono);font-size:15px;padding:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.sim-controls input[type=range]{width:100%}
+.sim-controls .help{margin-top:2px}
+.scen-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--ink)}
+.scen{padding:16px 16px 18px 0;border-right:1px solid var(--hair)}
+.scen:not(:first-child){padding-left:16px}.scen:last-child{border-right:none}
+.scen h3{font-family:var(--display);font-size:20px;margin:0 0 6px}
+.scen .neto{font-family:var(--display);font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--green)}
+.scen .neto.cuenta{color:var(--ink)}
+.scen p{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.6}
+.bar-row{display:grid;grid-template-columns:150px 1fr 110px;gap:12px;align-items:center;font-family:var(--mono);font-size:13px;margin:8px 0}
+.bar{height:22px;background:var(--paper-2);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--green)}
+.bar i.cuenta{background:var(--ink-soft)}.bar i.ppr{background:#b45f2f}
+details{margin:18px 0}summary{font-family:var(--mono);font-weight:700;color:var(--green);cursor:pointer;padding:8px 0}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr}.scen-cards{grid-template-columns:1fr}.scen{border-right:none;border-bottom:1px solid var(--hair);padding-left:0!important}.bar-row{grid-template-columns:110px 1fr 90px}}
+</style>
+</head>
+<body>
+<header class="masthead"><div class="mast-row">
+<p class="mast-name">Finance&nbsp;Analytics</p><p class="mast-meta">Eduardo Ramos, CFA</p>
+<p class="mast-meta">Reglas consultadas el 13-dic-2026</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="../fibras.html">FIBRAs</a><a href="retiro-mexico.html" aria-current="page">Retiro en México</a></nav></header>
+
+<main id="contenido">
+<section class="hero">
+<p class="folio">México · Afore, PPR y la cuenta de siempre</p>
+<h1>El beneficio fiscal es real. La letra chica decide cuánto.</h1>
+<p class="lede">Aportar a la Afore como voluntaria deducible o a un Plan Personal de Retiro (PPR) puede bajar tu ISR de hoy. Los dos caminos comparten el mismo tope, así que la pelea entre ellos la ganan el costo anual y el rendimiento, no el artículo de la ley. Mueve los números y mira el saldo a los 65 en pesos de hoy, que es la cifra que sí se puede imaginar.</p>
+<dl class="big-numbers">
+<div><dd>$213,973</dd><dt>tope 2026: 5 UMA anuales</dt></div>
+<div><dd>10%</dd><dt>de tu ingreso acumulable, el menor de los dos</dt></div>
+<div><dd>65 años</dd><dt>para retirar lo deducido sin castigo</dt></div>
+<div><dd>$152,000</dd><dt>tope fijo del artículo 185, otra vía</dt></div>
+</dl>
+</section>
+
+<section class="section" id="simulador">
+<h2><span class="h2-num">I.</span> El simulador</h2>
+<p class="section-intro">Tres escenarios con la misma aportación de tu bolsillo: Afore voluntaria deducible, PPR y una cuenta de inversión sin beneficio fiscal. Si dejas activada la reinversión, el ISR que ahorras cada año entra también a la cuenta. Esa es la comparación honesta, porque ese dinero existe.</p>
+
+<div class="sim-grid">
+<form class="sim-controls" id="controles" aria-label="Supuestos del simulador">
+<label for="edad">Tu edad hoy <output id="o-edad"></output></label>
+<input type="range" id="edad" min="18" max="64" step="1" value="35">
+<label for="ingreso">Ingreso anual acumulable (pesos)</label>
+<input type="number" id="ingreso" min="0" step="10000" value="720000">
+<p class="help">La base antes de esta deducción, sin otras deducciones personales.</p>
+<label for="aportacion">Aportación mensual (pesos) <output id="o-aportacion"></output></label>
+<input type="range" id="aportacion" min="0" max="30000" step="250" value="5000">
+<label for="saldo">Saldo inicial (pesos)</label>
+<input type="number" id="saldo" min="0" step="10000" value="0">
+<label for="rendimiento">Rendimiento nominal supuesto <output id="o-rendimiento"></output></label>
+<input type="range" id="rendimiento" min="0" max="14" step="0.25" value="8">
+<p class="help">Antes de costos. Nadie te lo garantiza; por eso es un supuesto y se mueve.</p>
+<label for="inflacion">Inflación supuesta <output id="o-inflacion"></output></label>
+<input type="range" id="inflacion" min="0" max="10" step="0.25" value="4">
+<label for="crecAportacion">Tu aportación crece al año (%)</label>
+<input type="number" id="crecAportacion" min="0" max="20" step="0.5" value="3">
+<label for="crecIngreso">Tu ingreso crece al año (%)</label>
+<input type="number" id="crecIngreso" min="0" max="20" step="0.5" value="3">
+<label for="viaPpr">El PPR va por…</label>
+<select id="viaPpr"><option value="151">Artículo 151 (deduces hoy, exento a los 65 dentro del tope)</option>
+<option value="185">Artículo 185 (tope $152,000, pagas ISR al retirar)</option></select>
+<label class="check"><input type="checkbox" id="reinvertir" checked> Reinvertir el ISR ahorrado cada año</label>
+<details><summary>Costos y supuestos finos</summary>
+<label for="costoAfore">Costo anual Afore (%)</label>
+<input type="number" id="costoAfore" min="0" max="5" step="0.1" value="0.6">
+<label for="costoPpr">Costo anual PPR (%)</label>
+<input type="number" id="costoPpr" min="0" max="5" step="0.1" value="1.2">
+<label for="costoCuenta">Costo anual cuenta libre (%)</label>
+<input type="number" id="costoCuenta" min="0" max="5" step="0.1" value="0.2">
+<p class="help">Cifras de ejemplo para que veas el efecto. Pon las de tu contrato o tu Afore.</p>
+<label for="uma">UMA anual (pesos)</label>
+<input type="number" id="uma" min="0" step="100" value="42794.64">
+<p class="help">UMA 2026 del INEGI. En el modelo crece con tu inflación supuesta.</p>
+<label for="tasa185">ISR al retirar por el 185 (%)</label>
+<input type="number" id="tasa185" min="0" max="35" step="1" value="20">
+<label for="tasaCuenta">ISR sobre la ganancia en la cuenta libre (%)</label>
+<input type="number" id="tasaCuenta" min="0" max="35" step="1" value="10">
+<p class="help">Depende del instrumento. Edítalo; no es una tasa universal.</p>
+</details>
+</form>
+
+<div>
+<div class="scen-cards" id="tarjetas" aria-live="polite"></div>
+<h3 style="margin-top:30px">Saldo neto a los 65, en pesos de hoy</h3>
+<div id="barras"></div>
+<figure class="chart-block">
+<figcaption>El camino en pesos de hoy <span class="fig-note">(líneas: saldo antes del impuesto de salida; punteada: lo que pusiste de tu bolsillo)</span></figcaption>
+<div class="chart-wrap"><canvas id="grafica" width="960" height="420" role="img" aria-label="Gráfica del saldo en pesos de hoy por escenario hasta los 65 años"></canvas></div>
+</figure>
+<div class="table-scroll"><table id="tabla"></table></div>
+<p class="source" id="lectura"></p>
+</div>
+</div>
+</section>
+
+<section class="section" id="reglas">
+<h2><span class="h2-num">II.</span> Las reglas, sin adornos</h2>
+<div class="cols">
+<div><h3>Artículo 151, fracción V</h3>
+<p>Puedes deducir aportaciones complementarias de retiro y voluntarias a tu Afore, y aportaciones a un PPR autorizado, si el dinero se queda hasta los 65 años o hasta una invalidez o incapacidad para trabajar. El SAT lo resume así: deduces el menor entre el 10% de tu ingreso anual acumulable y cinco UMA anuales.</p>
+<p>Con la UMA anual 2026 de $42,794.64, cinco UMA son <strong>$213,973.20</strong>. Para llegar a ese tope necesitas un ingreso acumulable de unos $2.14 millones al año. Con menos ingreso, tu límite es el 10%.</p>
+<p>El tope es uno solo. Si aportas a la Afore y a un PPR el mismo año, todo suma contra el mismo límite. Esta deducción queda fuera del tope general de las demás deducciones personales.</p></div>
+<div><h3>Artículo 185, la otra vía</h3>
+<p>Las cuentas personales especiales para el ahorro, ciertos seguros de retiro y la subcuenta de ahorro a largo plazo de la Afore tienen su propio estímulo: hasta <strong>$152,000 al año</strong>, una cifra fija en pesos que no se mueve con la UMA.</p>
+<p>La diferencia grande está a la salida. Lo que retires de una cuenta del 185 se suma a tus ingresos de ese año y paga ISR. Es diferir el impuesto, no perdonarlo. En el simulador puedes cambiar el PPR a esta vía y ver el golpe.</p>
+<p>Revisa tu contrato o constancia: ahí dice por qué artículo va tu plan. La clave de CFDI también lo delata, D06 para aportaciones voluntarias al SAR y D09 para cuentas del 185.</p></div>
+<div><h3>Qué pasa a los 65</h3>
+<p>Cumplir 65 evita el trato de retiro anticipado. Si sacas lo deducido por el 151 en una sola exhibición, hay exención hasta 90 UMA anuales, que con la UMA 2026 son $3,851,517.60. El excedente paga ISR, con retención provisional del 20%. Si cobras en pagos periódicos, la exención de pensiones del artículo 93, fracción IV, cubre hasta 15 UMA diarias sumando todas tus pensiones.</p>
+<p>Si retiras antes de los 65 sin invalidez ni incapacidad, lo deducido se vuelve ingreso acumulable y la institución retiene 20% como pago provisional. El impuesto definitivo sale en tu declaración anual.</p></div>
+</div>
+
+<h3>La Siefore, en corto</h3>
+<p class="section-intro">Tu Afore invierte en Siefores, los fondos del sistema. Hay diez Siefores generacionales según tu año de nacimiento, y cada una se vuelve más conservadora conforme su generación se acerca al retiro. El ahorro voluntario puede ir a tu Siefore generacional o a una Siefore adicional exclusiva para voluntario, que suele cobrar una comisión distinta y mayor. Puedes elegir en aforeweb.com.mx. Qué subcuenta recibe tu depósito importa tanto como el monto: corto plazo no deduce; complementarias y voluntarias con perspectiva de largo plazo son las que pueden deducir si cumplen la permanencia.</p>
+</section>
+
+<section class="section" id="supuestos">
+<h2><span class="h2-num">III.</span> Qué supone el modelo</h2>
+<ul class="rules">
+<li>El beneficio fiscal de cada año es el ISR que dejas de pagar con la tarifa anual 2026, indexada con tu inflación supuesta. Tu ingreso es la base antes de esta deducción y no hay otras deducciones. Si tu régimen es RESICO o tienes otros ingresos, tu cifra real cambia.</li>
+<li>La aportación entra al final de cada mes. El rendimiento es constante, cosa que en la vida real no pasa ni un solo año. Sirve para comparar escenarios, no para prometer un saldo.</li>
+<li>El ISR ahorrado, si lo reinviertes, entra al cierre del año y no genera una segunda deducción.</li>
+<li>A la salida, el 151 se modela en una sola exhibición: exento hasta 90 UMA anuales proyectadas con tu inflación y 20% sobre el excedente. Cobrar en pagos periódicos puede salir mejor o peor según tus otras pensiones.</li>
+<li>La cuenta libre paga, en el modelo, un porcentaje editable sobre su ganancia al final. Según el instrumento puede haber retenciones anuales sobre intereses u otro trato. Pon tu tasa.</li>
+<li>No incluye la pensión obligatoria, aportaciones del patrón, comisiones de apertura o penalizaciones de un PPR de aseguradora, ni cambios futuros de ley. Las reglas fiscales se mueven; esta página usa las vigentes al consultarla.</li>
+</ul>
+<p class="disclaimer"><strong>Esto es educación, no asesoría.</strong> No es recomendación de inversión ni consejo fiscal para tu caso. Antes de aportar, confirma la subcuenta y el artículo de tu plan con tu Afore o institución, y el efecto en tu declaración con tu contador.</p>
+
+<h3>Fuentes</h3>
+<p class="source">Consultadas el 13 de diciembre de 2026.</p>
+<ul class="rules">
+<li>SAT, deducciones personales: aportaciones complementarias y voluntarias para el retiro (permanencia a los 65, menor entre 10% y 5 UMA, CFDI D06). <a href="https://www.sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html">sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html</a></li>
+<li>SAT, depósitos en cuentas personales especiales para el ahorro, artículo 185 (tope $152,000, CFDI D09). <a href="https://www.sat.gob.mx/minisitio/DeduccionesPersonales/cuentas_ahorro.html">sat.gob.mx/minisitio/DeduccionesPersonales/cuentas_ahorro.html</a></li>
+<li>INEGI, valor de la UMA 2026: $117.31 diaria, $3,566.22 mensual, $42,794.64 anual. <a href="https://www.inegi.org.mx/temas/uma/">inegi.org.mx/temas/uma/</a></li>
+<li>CONSAR (gob.mx), rendimientos Siefore básica y adicional: diez Siefores generacionales, Siefore adicional para voluntario y su comisión. <a href="https://www.gob.mx/consar/articulos/rendimientos-siefore-basica-y-adicional">gob.mx/consar/articulos/rendimientos-siefore-basica-y-adicional</a></li>
+<li>Tarifa anual 2026 del artículo 152 LISR, Anexo 8 de la Resolución Miscelánea Fiscal 2026 (DOF 28-dic-2025), transcrita en el código de esta página.</li>
+</ul>
+</section>
+</main>
+<footer><p class="foot-name">Finance Analytics</p>
+<nav><a href="../index.html">Inicio</a><a href="../fibras.html">FIBRAs</a></nav>
+<p class="foot-note">Análisis y educación, no asesoramiento. Eduardo Ramos, CFA.</p></footer>
+
+<script src="retiro-mexico.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return "$"+Math.round(n).toLocaleString("es-MX")};
+var ids=["edad","ingreso","aportacion","saldo","rendimiento","inflacion","crecAportacion","crecIngreso","viaPpr","reinvertir","costoAfore","costoPpr","costoCuenta","uma","tasa185","tasaCuenta"];
+function leer(){return{
+ edad:+$("edad").value, ingresoAnual:+$("ingreso").value||0,
+ aportacionMensual:+$("aportacion").value, saldoInicial:+$("saldo").value||0,
+ rendimiento:+$("rendimiento").value, inflacion:+$("inflacion").value,
+ crecAportacion:+$("crecAportacion").value||0, crecIngreso:+$("crecIngreso").value||0,
+ viaPpr:$("viaPpr").value, reinvertirBeneficio:$("reinvertir").checked,
+ costoAfore:+$("costoAfore").value||0, costoPpr:+$("costoPpr").value||0,
+ costoCuenta:+$("costoCuenta").value||0, umaAnual:+$("uma").value||42794.64,
+ tasaSalida185:+$("tasa185").value||0, tasaGananciaCuenta:+$("tasaCuenta").value||0};}
+function pintar(){
+ var o=leer(), r=window.RetiroMX.simular(o);
+ $("o-edad").textContent=o.edad+" años · faltan "+r.anios;
+ $("o-aportacion").textContent=fmt(o.aportacionMensual)+"/mes";
+ $("o-rendimiento").textContent=o.rendimiento+"%";
+ $("o-inflacion").textContent=o.inflacion+"%";
+ $("tarjetas").innerHTML=r.escenarios.map(function(e){
+  return '<div class="scen"><h3>'+e.nombre+'</h3><div class="neto '+(e.id==="cuenta"?"cuenta":"")+'">'+fmt(e.netoReal)+'</div>'+
+  '<p>neto a los 65, en pesos de hoy<br>'+fmt(e.netoNominal)+' en pesos de entonces<br>'+
+  (e.beneficioAnio1>0?'ISR ahorrado el primer año: '+fmt(e.beneficioAnio1)+'<br>':'sin beneficio fiscal<br>')+
+  'pusiste de tu bolsillo: '+fmt(e.aportado)+'</p></div>';}).join("");
+ var max=Math.max.apply(null,r.escenarios.map(function(e){return e.netoReal}).concat([1]));
+ $("barras").innerHTML=r.escenarios.map(function(e){
+  return '<div class="bar-row"><span>'+e.nombre.split(" (")[0]+'</span><div class="bar"><i class="'+e.id+'" style="width:'+(100*e.netoReal/max).toFixed(1)+'%"></i></div><span>'+fmt(e.netoReal)+'</span></div>';}).join("");
+ $("tabla").innerHTML="<caption>Detalle por escenario, con tus supuestos</caption><thead><tr><th></th>"+
+  r.escenarios.map(function(e){return "<th>"+e.nombre+"</th>"}).join("")+"</tr></thead><tbody>"+
+  [["Tope deducible el primer año",function(e){return e.topeAnio1?fmt(e.topeAnio1):"—"}],
+   ["Deducible el primer año",function(e){return e.deducibleAnio1?fmt(e.deducibleAnio1):"—"}],
+   ["ISR ahorrado el primer año",function(e){return e.beneficioAnio1?fmt(e.beneficioAnio1):"—"}],
+   ["ISR ahorrado acumulado (suma nominal)",function(e){return e.beneficioTotal?fmt(e.beneficioTotal):"—"}],
+   ["Aportado de tu bolsillo",function(e){return fmt(e.aportado)}],
+   ["Saldo a los 65, nominal",function(e){return fmt(e.saldoNominal)}],
+   ["Impuesto estimado a la salida",function(e){return fmt(e.impuestoSalida)}],
+   ["Neto a los 65, nominal",function(e){return fmt(e.netoNominal)}],
+   ["Neto a los 65, pesos de hoy",function(e){return "<strong>"+fmt(e.netoReal)+"</strong>"}]
+  ].map(function(fila){return "<tr><td>"+fila[0]+"</td>"+r.escenarios.map(function(e){return "<td>"+fila[1](e)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody>";
+ var a=r.escenarios[0],c=r.escenarios[2];
+ $("lectura").textContent="Con estos supuestos, la Afore deducible termina "+fmt(Math.abs(a.netoReal-c.netoReal))+
+  (a.netoReal>=c.netoReal?" arriba":" abajo")+" de la cuenta libre, en pesos de hoy. Cambia el costo del PPR o apaga la reinversión del ISR ahorrado y mira qué tan rápido se mueve esa ventaja.";
+ dibujar(r,o);
+}
+function dibujar(r,o){
+ var cv=$("grafica"),x=cv.getContext("2d"),W=cv.width,H=cv.height,p=64;
+ x.clearRect(0,0,W,H);
+ var series=r.escenarios.map(function(e){return e.serieReal});
+ var ymax=Math.max.apply(null,series.flat().concat([1]))*1.08;
+ var X=function(i){return p+i/Math.max(1,r.anios)*(W-2*p)},Y=function(v){return H-p-v/ymax*(H-2*p)};
+ x.strokeStyle="#8a7f63";x.fillStyle="#3a3428";x.font="14px IBM Plex Mono";
+ for(var g=0;g<=4;g++){var v=ymax*g/4;x.beginPath();x.moveTo(p,Y(v));x.lineTo(W-p,Y(v));x.strokeStyle="#ddd3ba";x.stroke();
+  x.fillText("$"+(v/1e6).toFixed(1)+"M",8,Y(v)+5);}
+ var colores=["#14532d","#b45f2f","#6b6f66"];
+ r.escenarios.forEach(function(e,k){
+  x.beginPath();e.serieReal.forEach(function(v,i){i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))});
+  x.strokeStyle=colores[k];x.lineWidth=3;x.stroke();
+  x.fillStyle=colores[k];x.fillText(e.nombre.split(" (")[0],Math.min(W-p-230,X(r.anios)-230),Y(e.serieReal[r.anios])-10);});
+ x.beginPath();x.setLineDash([5,5]);
+ r.escenarios[0].serieAportado.forEach(function(v,i){i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))});
+ x.strokeStyle="#3a3428";x.lineWidth=1.5;x.stroke();x.setLineDash([]);
+ x.fillStyle="#3a3428";x.fillText(o.edad+" años",p,H-p+26);x.fillText("65 años",W-p-56,H-p+26);
+}
+ids.forEach(function(id){$(id).addEventListener("input",pintar);$(id).addEventListener("change",pintar)});
+pintar();
+})();
+</script>
+</body>
+</html>

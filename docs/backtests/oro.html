@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oro (GLD) solo y dentro del 60/40 · Finance Analytics</title>
+<meta name="description" content="GLD desde 2004 contra SPY y como 10% de una cartera 60/40, con costes y crisis incluidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="index.html">Backtests</a> <a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="cartera-60-40.html">60/40</a> <a href="oro.html">Oro</a>
+<a href="usd-mxn.html">USD/MXN</a></nav></header>
+<main id="contenido">
+
+<p class="hero-kicker">Backtest · GLD desde 2004</p>
+<h1>El oro rindió como acciones. Y cayó como acciones.</h1>
+<p class="lede">GLD convirtió 1 dólar en 7.68 desde
+2004-11-18, un CAGR de 9.7% que compite con
+el 10.4% de SPY en la misma ventana. El camino no fue
+tranquilo: caída máxima de -46% y volatilidad de
+18%. El oro no paga dividendos ni intereses; todo el
+retorno vino de que alguien pagó más por la onza después.</p>
+<div class="big-numbers"><div><strong>7.68×</strong><span>GLD, CAGR 9.7% desde 2004</span></div><div><strong>8.87×</strong><span>SPY en la misma ventana, CAGR 10.4%</span></div><div><strong>-46%</strong><span>peor caída de GLD</span></div><div><strong>0.07</strong><span>correlación diaria GLD-SPY</span></div></div>
+<h2>100 dólares en 2004, escala logarítmica</h2>
+<canvas id="chart" width="960" height="420" style="width:100%" role="img" aria-label="Crecimiento de 100 dólares en GLD, SPY y carteras 60/40 con y sin oro"></canvas>
+<p class="fig-note">Semanal, coste de 10 pb por operación y en cada rebalanceo
+anual. Pasa el cursor para ver valores. Fuente: Yahoo Finance, corte 2026-12-11.</p>
+<h2>Meter 10% de oro en el 60/40</h2>
+<div id="tabla"></div>
+<p>La cartera 54/36/10 (acciones, bonos largos, oro) terminó
+5.93× contra 5.56×
+del 60/40 pelado, con peor caída de -26%
+contra -28%. La correlación diaria del oro con SPY
+fue 0.07 y con TLT 0.16: se mueve a su
+aire, y eso es lo que una cartera le pide. Que en esta ventana además rindiera
+mucho es la parte que no se puede extrapolar; el oro venía de dos décadas
+flojas cuando GLD nació en 2004.</p>
+<h2>En las crisis, según la crisis</h2>
+<div id="crisis"></div>
+<p>En la crisis financiera el oro subió mientras SPY se desplomaba. En el
+desplome de 2020 cayó menos que SPY pero cayó. En 2022, el año de la
+inflación, perdió 1%: protegió contra el
+31% de los bonos largos, no contra todo.</p>
+<details><summary>Metodología y límites</summary>
+<p>GLD, SPY y TLT con precios ajustados (Yahoo Finance vía yfinance), ventana
+común 2004-11-18 a 2026-12-11: GLD no existe antes de noviembre de 2004,
+así que los años setenta, la mejor década histórica del oro, y los ochenta y
+noventa, de las peores, quedan fuera. GLD cobra su comisión dentro del precio
+y tiene costes de custodia que un lingote no tiene, y al revés. Rebalanceo
+anual con coste de 10 pb sobre la rotación (rotación media
+4.3% al año en la cartera con oro); sin impuestos,
+y ojo: en varios países el oro físico y los ETF de oro tributan distinto que
+las acciones. Sharpe con tasa libre de riesgo cero.</p></details>
+
+<p class="disclaimer"><strong>Aviso:</strong> análisis y educación, no es
+asesoramiento de inversión. Rentabilidad pasada no garantiza rentabilidad
+futura. Datos: Yahoo Finance vía yfinance, corte 2026-12-11. Código reproducible
+en <span class="mono">backtests/build_backtests.py</span>.</p>
+</main>
+<script src="backtests-data.js"></script>
+<script src="backtests.js"></script>
+<script>
+const D=window.BACKTESTS_DATA.oro;
+btLine('chart',D.chart.dates,[
+{label:'GLD',values:D.chart.series.gld,color:'#c98a2b',width:3},
+{label:'SPY',values:D.chart.series.spy,color:'#191d17'},
+{label:'60/40',values:D.chart.series.p6040,color:'#14532d'},
+{label:'54/36/10 con oro',values:D.chart.series.p6040_oro,color:'#8c2f1b'}],{log:true});
+const names={gld:'GLD solo',spy:'SPY solo',p6040:'60/40 SPY/TLT',p6040_oro:'54/36/10 con oro'};
+btTable('tabla',['Cartera','Múltiplo','CAGR','Volatilidad','Peor caída','Sharpe (rf=0)'],
+Object.keys(names).map(k=>{const s=D.stats[k];return[names[k],s.final_multiple.toFixed(2)+'×',
+s.cagr_pct+'%',s.vol_pct+'%',s.max_dd_pct+'%',s.sharpe]}));
+const cn={gfc_2008_09_a_2009_03:'Crisis financiera sep-2008 a mar-2009',
+covid_2020_02_19_a_03_23:'COVID 19-feb a 23-mar-2020',ano_2022:'Año 2022'};
+btTable('crisis',['Episodio','SPY','TLT','GLD'],Object.keys(cn).map(k=>
+[cn[k],D.crises[k].SPY+'%',D.crises[k].TLT+'%',D.crises[k].GLD+'%']));
+</script>
+</body></html>

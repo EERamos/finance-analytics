@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCA vs lump sum en SPY · Finance Analytics</title>
+<meta name="description" content="Invertir de golpe contra aportar cada mes en SPY: cientos de ventanas reales desde 1993, con costes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="index.html">Backtests</a> <a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="cartera-60-40.html">60/40</a> <a href="oro.html">Oro</a>
+<a href="usd-mxn.html">USD/MXN</a></nav></header>
+<main id="contenido">
+
+<p class="hero-kicker">Backtest · SPY desde 1993</p>
+<h1>De golpe ganó el 80% de las veces. El resto dolió.</h1>
+<p class="lede">Tienes el dinero hoy. ¿Lo metes todo en SPY o lo repartes en
+12 compras mensuales? Probé las dos cosas en cada mes posible desde
+1993: 396 ventanas. Invertir de golpe
+(lump sum) terminó con más dinero en el 79.5% de ellas.
+La ventaja mediana fue pequeña, +5.9%. Cuando perdió,
+perdió feo: la peor ventana dejó -28%
+menos que repartir, empezando en 2008-05-31.</p>
+<div class="big-numbers"><div><strong>79.5%</strong><span>ventanas de 12 meses que ganó el lump sum (396 ventanas)</span></div><div><strong>+5.9%</strong><span>ventaja mediana del lump sum sobre DCA</span></div><div><strong>-28%</strong><span>peor ventana para el lump sum (desde 2008-05-31)</span></div><div><strong>80.5%</strong><span>ventanas de 60 meses que ganó el lump sum (348 ventanas)</span></div></div>
+<h2>La distribución completa, no solo el promedio</h2>
+<p>Cada barra cuenta ventanas según cuánto más (verde, a la derecha) o menos
+(rojo) dejó el lump sum frente a repartir en 12 meses. Elige el horizonte:</p>
+<p><button data-h="12">12 meses</button> <button data-h="36">36 meses</button>
+<button data-h="60">60 meses</button></p>
+<canvas id="hist" width="960" height="420" style="width:100%" role="img" aria-label="Histograma de la diferencia entre lump sum y DCA por ventana"></canvas>
+<p class="fig-note" id="hist-note"></p>
+<h2>Cuanto más tardas en entrar, más cuesta</h2>
+<div id="tabla"></div>
+<p>Con 36 meses de reparto el lump sum ganó el 81.2% de las
+ventanas y con 60 meses el 80.5%. Tiene lógica: el mercado
+subió la mayor parte del tiempo, y cada mes en efectivo fue un mes sin cobrar
+esa subida. El DCA compra tranquilidad, y la tranquilidad tiene precio. Ese
+precio, medido como la ventaja mediana del lump sum, fue de 5.9% en el plan de
+12 meses.</p>
+<p>Ojo con la comparación: esto supone que ya tienes todo el dinero el primer
+día. Si tu dinero llega mes a mes con el sueldo, no hay decisión que tomar:
+aportar cada mes es lo único posible, y eso no es DCA como estrategia, es
+ahorrar.</p>
+<details><summary>Metodología y límites</summary>
+<p>SPY con precios ajustados por dividendos (Yahoo Finance vía yfinance),
+cierres de fin de mes desde 1993-01-31 hasta el corte 2026-12-11. En cada
+ventana: lump sum invierte el total el primer cierre; DCA invierte 1,000
+dólares en cada cierre mensual del horizonte. Ambos se valoran al cierre del
+mes final. Cada compra paga 10 pb; el efectivo en espera gana 0% (con tasas
+altas eso castiga al DCA más de lo justo: en los años noventa y en 2023-2025
+el efectivo sí pagaba). Sin impuestos. Las ventanas se solapan, así que no
+son 396 experimentos independientes: son el mismo mercado contado
+muchas veces. Un solo activo y un país que tuvo tres décadas buenas. El
+resultado describe ese pasado, no promete el siguiente.</p></details>
+
+<p class="disclaimer"><strong>Aviso:</strong> análisis y educación, no es
+asesoramiento de inversión. Rentabilidad pasada no garantiza rentabilidad
+futura. Datos: Yahoo Finance vía yfinance, corte 2026-12-11. Código reproducible
+en <span class="mono">backtests/build_backtests.py</span>.</p>
+</main>
+<script src="backtests-data.js"></script>
+<script src="backtests.js"></script>
+<script>
+const D=window.BACKTESTS_DATA.dca.horizons;
+function show(h){const r=D[h];btHist('hist',r.hist_edges,r.hist_counts);
+document.getElementById('hist-note').textContent='Horizonte '+h+' meses · '+r.windows+
+' ventanas desde '+r.first_start+' · lump sum ganó el '+r.lump_win_pct+
+'% · mediana '+(r.median_diff_pct>0?'+':'')+r.median_diff_pct+'% · percentil 10 '+
+r.p10_diff_pct+'% · percentil 90 +'+r.p90_diff_pct+'%. Fuente: Yahoo Finance, corte 2026-12-11 .';}
+document.querySelectorAll('button[data-h]').forEach(b=>b.onclick=()=>show(b.dataset.h));
+show('12');
+btTable('tabla',['Horizonte','Ventanas','Ganó lump sum','Mediana','P10','P90','Peor ventana'],
+['12','36','60'].map(h=>{const r=D[h];return[h+' meses',r.windows,r.lump_win_pct+'%',
+(r.median_diff_pct>0?'+':'')+r.median_diff_pct+'%',r.p10_diff_pct+'%','+'+r.p90_diff_pct+'%',
+r.worst_for_lump.diff_pct+'% ('+r.worst_for_lump.start+')']}));
+</script>
+</body></html>

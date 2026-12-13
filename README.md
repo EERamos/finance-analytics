@@ -3650,6 +3650,27 @@ make test                                                        # todo lo anter
 ```
 
 
+
+## Backtests honestos y retiro en México (2026-12-13)
+
+- **Serie `/backtests/`** (5 páginas, yfinance, corte 2026-12-11, coste
+  10 pb): meterlo todo de golpe en SPY ganó en el 79.5% de las ventanas
+  de 12 meses desde 1993 (mediana +5.9% contra repartirlo); la cartera
+  60/40 SPY/TLT con rebalanceo anual hizo 7.28× desde 2002 (CAGR 8.49%,
+  caída máxima −28.4%, y en 2022 perdió −23.3%, más que SPY solo); GLD
+  convirtió 1 dólar en 7.68 desde 2004 y meter 10% de oro en el 60/40
+  subió el Sharpe de 0.79 a 0.87; el dólar pasó de 11.36 a 20.00 pesos
+  desde 2003 (depreciación 2.49% al año) y SPY en pesos hizo 17.56×
+  contra 9.97× en dólares. Código en `backtests/`, tests en
+  `tests/test_backtests.py`.
+- **Simulador `/herramientas/retiro-mexico.html`**: Afore voluntaria
+  deducible contra PPR (art. 151/185 LISR) contra cuenta libre, con
+  reglas 2026 citadas (tope menor entre 10% del ingreso y 5 UMA =
+  $213,973.20). Ejemplo por defecto (35 años, $5,000/mes): neto a los 65
+  en pesos de hoy, Afore $3,278,972, PPR $2,967,352, cuenta libre
+  $2,634,362. Matemática en `docs/herramientas/retiro-mexico.js`, tests
+  en `tests/test_retiro_mexico.js`, reglas en `mexico-retiro/README.md`.
+
 **Aviso:** análisis y educación únicamente — no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad
 futura. Verifica cada cifra en el código abierto del repositorio.

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USD/MXN: cuánto se deprecia el peso · Finance Analytics</title>
+<meta name="description" content="Tipo de cambio USD/MXN desde 2003: depreciación media, peores años y qué le hace a una inversión en SPY.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="index.html">Backtests</a> <a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="cartera-60-40.html">60/40</a> <a href="oro.html">Oro</a>
+<a href="usd-mxn.html">USD/MXN</a></nav></header>
+<main id="contenido">
+
+<p class="hero-kicker">Backtest · USD/MXN desde 2003</p>
+<h1>El peso se depreció 2.5% al año. El promedio esconde el susto.</h1>
+<p class="lede">El dólar costaba 11.36 pesos en 2003-12-01 y
+20.00 al corte 2026-12-11. Eso es una depreciación media del peso de
+2.5% anual durante más de dos décadas. Pero nadie
+vivió el promedio: en el peor tramo de 12 meses el dólar subió
+44% (hasta 2009-03-09) y en el mejor
+para el peso bajó 20% (hasta 2021-04-14).
+La volatilidad anual del tipo de cambio fue 12%.</p>
+<div class="big-numbers"><div><strong>11.36 → 20.00</strong><span>pesos por dólar, 2003 a 2026</span></div><div><strong>2.5%</strong><span>depreciación media anual del peso</span></div><div><strong>+44%</strong><span>peor subida del dólar en 12 meses (hasta 2009-03-09)</span></div><div><strong>25.34</strong><span>máximo del dólar (2020-03-24)</span></div></div>
+<h2>Pesos por dólar, rebased a 100 en 2003</h2>
+<canvas id="chart" width="960" height="420" style="width:100%" role="img" aria-label="Tipo de cambio USD/MXN rebased a 100"></canvas>
+<p class="fig-note">Spot MXN=X de Yahoo Finance, semanal. Subir aquí es el peso
+perdiendo valor. Pasa el cursor para ver valores. Corte 2026-12-11.</p>
+<h2>Año por año: la depreciación llega en golpes</h2>
+<canvas id="years" width="960" height="420" style="width:100%" role="img" aria-label="Cambio anual del tipo de cambio USD/MXN"></canvas>
+<p class="fig-note">Cambio del spot en cada año natural (2026 hasta el corte). Verde: el dólar subió
+(el peso se depreció). Rojo: el peso se apreció.</p>
+<h2>Lo que le hace a una inversión en dólares</h2>
+<canvas id="spy" width="960" height="420" style="width:100%" role="img" aria-label="SPY en dólares contra SPY medido en pesos"></canvas>
+<p class="fig-note">SPY rebased a 100 en 2003, medido en dólares y
+en pesos (precio por tipo de cambio). Sin costes de conversión.</p>
+<p>Medido en pesos, SPY hizo 17.56×
+(CAGR 13.2%) contra
+9.97× en dólares
+(10.5%). La diferencia es el tipo de cambio
+trabajando a favor del inversionista mexicano, porque el peso se depreció.
+También trabajó en contra en los años de peso fuerte, y la volatilidad en
+pesos fue 18% contra
+19% en dólares. En ventanas rodantes de 5
+años, la depreciación acumulada mediana fue 16% y el
+percentil 90 llegó a 48%.</p>
+<details><summary>Metodología y límites</summary>
+<p>Spot USD/MXN del ticker MXN=X de Yahoo Finance vía yfinance, de 2003-12-01
+a 2026-12-11 (se descartó una cotización FX posterior al corte para alinear con los
+ETF). Es el tipo de cambio interbancario de referencia, no el que te da el
+banco o la casa de cambio: comprar dólares de verdad cuesta un spread que aquí
+no está. Guardar dólares en efectivo no es esta gráfica: el efectivo en pesos
+habría ganado la tasa de Cetes y el efectivo en dólares la tasa en dólares, y
+esa diferencia de tasas explica buena parte de la depreciación media. Aquí el
+efectivo gana 0% en ambas monedas, así que esto mide el tipo de cambio, no el
+retorno de una estrategia. SPY en pesos multiplica el precio ajustado de SPY
+por el spot, sin costes de conversión ni impuestos. La serie empieza en 2003:
+la crisis de 1994-95, la peor del peso moderno, no está en la muestra.</p></details>
+
+<p class="disclaimer"><strong>Aviso:</strong> análisis y educación, no es
+asesoramiento de inversión. Rentabilidad pasada no garantiza rentabilidad
+futura. Datos: Yahoo Finance vía yfinance, corte 2026-12-11. Código reproducible
+en <span class="mono">backtests/build_backtests.py</span>.</p>
+</main>
+<script src="backtests-data.js"></script>
+<script src="backtests.js"></script>
+<script>
+const D=window.BACKTESTS_DATA.mxn;
+btLine('chart',D.chart_spot.dates,[{label:'USD/MXN (100 = inicio)',
+values:D.chart_spot.series.spot,color:'#8c2f1b',width:3}],{});
+const yrs=Object.keys(D.calendar);
+btBars('years',yrs,yrs.map(y=>D.calendar[y]));
+btLine('spy',D.chart_spy.dates,[
+{label:'SPY en USD',values:D.chart_spy.series.spy_usd,color:'#191d17'},
+{label:'SPY en MXN',values:D.chart_spy.series.spy_mxn,color:'#14532d',width:3}],{log:true});
+</script>
+</body></html>

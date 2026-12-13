@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartera 60/40 SPY/TLT con rebalanceo anual · Finance Analytics</title>
+<meta name="description" content="60% SPY y 40% bonos largos del Tesoro (TLT), rebalanceo anual con costes, desde 2002.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="index.html">Backtests</a> <a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="cartera-60-40.html">60/40</a> <a href="oro.html">Oro</a>
+<a href="usd-mxn.html">USD/MXN</a></nav></header>
+<main id="contenido">
+
+<p class="hero-kicker">Backtest · SPY/TLT desde 2002</p>
+<h1>El 60/40 aguantó 2008. En 2022 no hubo dónde esconderse.</h1>
+<p class="lede">60% acciones (SPY) y 40% bonos largos del Tesoro (TLT),
+rebalanceado cada enero, convirtió 1 dólar en
+7.28 desde 2002-07-30.
+SPY solo hizo 12.05×. El precio de la calma fue
+rentabilidad; la calma, a cambio, fue real: peor caída de
+-28% contra -55%
+de SPY solo. Hasta 2022, cuando la cartera perdió
+-23% en un año porque los bonos largos
+cayeron -31% al mismo tiempo que las acciones.</p>
+<div class="big-numbers"><div><strong>7.28×</strong><span>60/40 rebalanceado, CAGR 8.5%</span></div><div><strong>12.05×</strong><span>SPY solo, CAGR 10.8%</span></div><div><strong>-28%</strong><span>peor caída del 60/40</span></div><div><strong>-23%</strong><span>el 60/40 en 2022, su peor año</span></div></div>
+<h2>100 dólares en 2002, escala logarítmica</h2>
+<canvas id="chart" width="960" height="420" style="width:100%" role="img" aria-label="Crecimiento de 100 dólares en 60/40, SPY y TLT"></canvas>
+<p class="fig-note">Semanal, dividendos reinvertidos, coste de 10 pb sobre el
+rebalanceo anual (rotación media 4.0% de la cartera
+al año). Pasa el cursor para ver valores. Fuente: Yahoo Finance, corte 2026-12-11.</p>
+<h2>Rebalancear contra dejar correr</h2>
+<div id="tabla"></div>
+<p>Sin rebalancear, la cartera terminó 8.16×
+y con 89% en acciones: dejó de ser un 60/40
+sin que nadie lo decidiera. Rebalancear no es una máquina de rentabilidad
+extra; es la forma de que la cartera siga siendo la que elegiste. En esta
+ventana costó rentabilidad, porque cada enero vendió acciones para volver a
+comprar bonos que rindieron menos. Lo que compró fue otra cosa: que el riesgo
+de la cartera en 2022 fuera el de un 60/40 y no el de un casi 90/10.</p>
+<p>TLT no es "los bonos" en general: son bonos del Tesoro de más de 20 años,
+el extremo largo y volátil de la curva. Un 60/40 clásico con bonos agregados
+de plazo medio habría caído menos en 2022 y protegido menos en 2008. Aquí se
+usa TLT porque es el proxy largo con historia desde 2002 y porque su
+comportamiento extremo deja el mecanismo a la vista. La correlación diaria
+SPY-TLT en toda la ventana fue -0.30, un promedio que
+esconde que en 2022 fue positiva.</p>
+<h2>Año por año</h2>
+<canvas id="years" width="960" height="420" style="width:100%" role="img" aria-label="Retorno anual del 60/40 rebalanceado"></canvas>
+<p class="fig-note">Retorno de cada año natural del 60/40 rebalanceado; 2026 va hasta el corte.</p>
+<details><summary>Metodología y límites</summary>
+<p>SPY y TLT con precios ajustados (Yahoo Finance vía yfinance), ventana común
+2002-07-30 a 2026-12-11: TLT no existe antes de 2002, así que el
+60/40 de los años setenta y ochenta, con inflación y tasas subiendo durante
+años, no está en esta muestra. Rebalanceo en la primera sesión de cada año,
+coste de 10 pb sobre la rotación y 10 pb iniciales; sin impuestos (rebalancear
+en una cuenta gravable genera eventos fiscales que aquí no existen). Sharpe
+con tasa libre de riesgo cero. El resultado depende de una ventana donde las
+tasas bajaron durante casi dos décadas, viento de cola para TLT que no se
+puede dar por hecho otra vez.</p></details>
+
+<p class="disclaimer"><strong>Aviso:</strong> análisis y educación, no es
+asesoramiento de inversión. Rentabilidad pasada no garantiza rentabilidad
+futura. Datos: Yahoo Finance vía yfinance, corte 2026-12-11. Código reproducible
+en <span class="mono">backtests/build_backtests.py</span>.</p>
+</main>
+<script src="backtests-data.js"></script>
+<script src="backtests.js"></script>
+<script>
+const D=window.BACKTESTS_DATA.p6040;
+btLine('chart',D.chart.dates,[
+{label:'60/40 rebalanceado',values:D.chart.series.rebalanceado,color:'#14532d',width:3},
+{label:'60/40 sin rebalancear',values:D.chart.series.sin_rebalancear,color:'#c98a2b'},
+{label:'SPY solo',values:D.chart.series.spy,color:'#191d17'},
+{label:'TLT solo',values:D.chart.series.tlt,color:'#5b6abf'}],{log:true});
+const names={rebalanceado:'60/40 rebalanceado',sin_rebalancear:'60/40 sin rebalancear',spy:'SPY solo',tlt:'TLT solo'};
+btTable('tabla',['Cartera','Múltiplo','CAGR','Volatilidad','Peor caída','Sharpe (rf=0)','2022'],
+Object.keys(names).map(k=>{const s=D.stats[k];return[names[k],s.final_multiple.toFixed(2)+'×',
+s.cagr_pct+'%',s.vol_pct+'%',s.max_dd_pct+'%',s.sharpe,D.year_2022[k]+'%']}));
+const yrs=Object.keys(D.calendar.rebalanceado);
+btBars('years',yrs,yrs.map(y=>D.calendar.rebalanceado[y]));
+</script>
+</body></html>

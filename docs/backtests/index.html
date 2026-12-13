@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtests honestos · Finance Analytics</title>
+<meta name="description" content="Cuatro backtests con datos reales, costes dentro y límites escritos: DCA vs lump sum, 60/40, oro y USD/MXN.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta 2026-12-11</p></div>
+<nav class="mast-nav" aria-label="Secciones"><a href="../index.html">Inicio</a>
+<a href="index.html">Backtests</a> <a href="dca-vs-lump-sum.html">DCA vs lump sum</a>
+<a href="cartera-60-40.html">60/40</a> <a href="oro.html">Oro</a>
+<a href="usd-mxn.html">USD/MXN</a></nav></header>
+<main id="contenido">
+
+<p class="hero-kicker">Serie · backtests honestos</p>
+<h1>Cuatro preguntas de siempre, con los costes dentro</h1>
+<p class="lede">Cada backtest de esta serie usa datos reales de Yahoo Finance,
+cobra 10 puntos básicos por operación (0.10%), deja el efectivo en espera
+ganando 0% y escribe sus límites al final. Sin eso, un backtest es un anuncio.</p>
+<h2>Las cuatro preguntas</h2>
+<ul>
+<li><a href="dca-vs-lump-sum.html">¿De golpe o poco a poco?</a> Invertir todo
+el primer día ganó en el 79.5% de 396 ventanas de
+12 meses en SPY desde 1993. La ventaja mediana fue de
++5.9%, y la peor ventana para el de golpe fue
+-28%.</li>
+<li><a href="cartera-60-40.html">¿Sigue vivo el 60/40?</a> SPY/TLT rebalanceado
+cada año: 7.28× desde
+2002, peor caída
+-28%. En 2022 cayó
+-23% en un año: acciones y bonos largos
+cayeron juntos.</li>
+<li><a href="oro.html">¿Y el oro?</a> GLD hizo 7.68×
+desde 2004 con una caída máxima de
+-46%. Añadir 10% de oro al 60/40 cambió el
+resultado a 5.93× contra
+5.56× sin oro, en la misma ventana.</li>
+<li><a href="usd-mxn.html">¿Cuánto se deprecia el peso?</a> El dólar pasó de
+11.36 a 20.00 pesos desde 2003:
+2.5% al año en promedio, con años de
+44% y años de apreciación fuerte.</li>
+</ul>
+<details><summary>Metodología común y límites</summary>
+<p>Fuente: yfinance (Yahoo Finance); SPY/TLT/GLD con precios ajustados por dividendos y splits (auto_adjust=True); MXN=X spot USD/MXN. Corte común 2026-12-11: es la última sesión en
+que cotizaron los ETF; una cotización de tipo de cambio de fin de semana
+posterior se descartó para alinear las series. Coste de 10 pb por operación,
+efectivo al 0%, sin impuestos ni comisiones de custodia. El Sharpe usa tasa
+libre de riesgo cero y solo sirve para comparar series entre sí. Una sola
+fuente gratuita, sin contraste con una segunda. Cada página detalla su
+metodología y lo que su resultado no prueba.</p></details>
+
+<p class="disclaimer"><strong>Aviso:</strong> análisis y educación, no es
+asesoramiento de inversión. Rentabilidad pasada no garantiza rentabilidad
+futura. Datos: Yahoo Finance vía yfinance, corte 2026-12-11. Código reproducible
+en <span class="mono">backtests/build_backtests.py</span>.</p>
+</main>
+<script src="backtests-data.js"></script>
+<script src="backtests.js"></script>
+<script></script>
+</body></html>

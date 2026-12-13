@@ -11728,3 +11728,22 @@ inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   node --check docs/app.js OK; spot-check humanizer en raíz: cero muletillas.
 - Sin captura visual en la VM; pendiente ojo humano desktop + móvil.
   Análisis y educación únicamente, no asesoramiento de inversión.
+
+## Backtests honestos + retiro en México (2026-12-13)
+
+- Serie `/backtests/` (índice + DCA vs lump sum, 60/40, oro, USD/MXN):
+  yfinance, corte 2026-12-11, coste 10 pb. Titulares: lump sum ganó el
+  79.5% de ventanas 12m en SPY desde 1993 (mediana +5.9%); 60/40
+  rebalanceado 7.28× desde 2002-07-30 (CAGR 8.49%, max DD −28.4%; 2022
+  −23.3% contra −18.2% de SPY); GLD 7.68× desde 2004-11-18, 60/40+10%
+  oro Sharpe 0.87 contra 0.79 sin oro; USD/MXN 11.36 → 20.00 desde
+  2003-12-01 (2.49%/año), SPY 17.56× en MXN contra 9.97× en USD.
+  `tests/test_backtests.py` OK (17 chequeos).
+- Simulador `herramientas/retiro-mexico.html`: reglas 2026 citadas
+  (LISR 151 fr. V / 185, UMA 2026, tarifa art. 152). Ejemplo por
+  defecto: beneficio ISR año 1 $17,427; neto a los 65 en pesos de hoy
+  Afore $3,278,972 / PPR $2,967,352 / cuenta libre $2,634,362.
+  `node tests/test_retiro_mexico.js` OK.
+- Enlazados desde el índice de la edición completa y desde
+  `/estrategias/`. Sin captura visual en la VM; pendiente ojo humano.
+  Análisis y educación únicamente, no asesoramiento de inversión ni fiscal.
