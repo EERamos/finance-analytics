@@ -44,8 +44,8 @@ eq("semanas faltantes 75", r.faltan, 75, 0);
 
 // Crédito automotriz: 450k, 20%, 60m, 14%
 r = loadCalc("credito-automotriz.html", ["calcAuto"]).calcAuto(450000, 20, 60, 14, 18000, 1);
-eq("auto monto", r.monto, 360000); eq("auto mensualidad", r.pago, 8375, 5);
-eq("auto intereses", r.intereses, 142500, 300); eq("auto costo total > precio", r.costoTotal > 450000 ? 1 : 0, 1, 0);
+eq("auto monto", r.monto, 360000); eq("auto mensualidad", r.pago, 8376.57, 0.01);
+eq("auto intereses", r.intereses, 142594.22, 0.01); eq("auto costo total > precio", r.costoTotal > 450000 ? 1 : 0, 1, 0);
 
 // Crédito personal CAT: 50k, 24m, 36%, comisión 3%, seguro 100
 r = loadCalc("credito-personal-cat.html", ["calcPersonal"]).calcPersonal(50000, 24, 36, 3, 100);
@@ -62,7 +62,7 @@ eq("meta sin rendimiento", r.aport, 160000 / 24, 0.01);
 // Inflación canasta personal (ejemplo de la página)
 r = loadCalc("inflacion-canasta-personal.html", ["calcCanasta"]).calcCanasta(8000, 6, 12000, 4, 4000, 5, 3000, 7, 5000, 3.5);
 eq("canasta total", r.total, 32000); eq("inflación personal", r.inflacion, 4.83, 0.01);
-eq("canasta en 5 años", r.en5, 40500, 200);
+eq("canasta en 5 años", r.en5, 40556.85, 0.01);
 
 // Remesas: 500 USD, ref 18.50, comisión 5, margen 2%
 r = loadCalc("remesas-usd.html", ["calcRemesa"]).calcRemesa(500, 18.5, 5, 2, 0);
