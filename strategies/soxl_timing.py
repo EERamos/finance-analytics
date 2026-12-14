@@ -221,14 +221,16 @@ def decay_block(px: pd.DataFrame, start: str) -> dict:
     out["series"] = {"dates": [str(x.date()) for x in wk.index],
                      **{c: [round(float(v), 4) for v in wk[c]]
                         for c in ["smh", "soxl", "hypo"]}}
-    # años calendario: retorno SOXL vs 3x el de SMH (muestra el decay en años laterales)
-    yrs = []
+    # años calendario: retorno SOXL vs 3x el de SMH (muestra el decay en años laterales).
+    # Base = cierre del año anterior (el primer año de la ventana parte de su primer cierre).
+    yrs, prev = [], None
     for y, g in d.groupby(d.index.year):
-        if len(g) < 100:
-            continue
-        yrs.append({"year": int(y),
-                    "smh_pct": round(float(g["SMH"].iloc[-1] / g["SMH"].iloc[0] - 1) * 100, 1),
-                    "soxl_pct": round(float(g["SOXL"].iloc[-1] / g["SOXL"].iloc[0] - 1) * 100, 1)})
+        if len(g) >= 100:
+            base = prev if prev is not None else g.iloc[0]
+            yrs.append({"year": int(y),
+                        "smh_pct": round(float(g["SMH"].iloc[-1] / base["SMH"] - 1) * 100, 1),
+                        "soxl_pct": round(float(g["SOXL"].iloc[-1] / base["SOXL"] - 1) * 100, 1)})
+        prev = g.iloc[-1]
     out["years"] = yrs
     return out
 

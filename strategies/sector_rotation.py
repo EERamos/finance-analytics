@@ -45,16 +45,18 @@ def analyse(px: pd.DataFrame) -> dict:
     corr = d["XLP"].pct_change().rolling(252).corr(d["XLK"].pct_change()).dropna()
     out["corr252_now"] = round(float(corr.iloc[-1]), 2)
     out["corr252_median"] = round(float(corr.median()), 2)
-    yrs = []
+    # años calendario con base en el cierre del año anterior (no en el primer cierre del año)
+    yrs, prev = [], None
     for y, g in d.groupby(d.index.year):
-        if len(g) < 100:
-            continue
-        row = {"year": int(y)}
-        for c in ["XLP", "XLK"]:
-            row[c.lower() + "_pct"] = round(
-                float(g[c].iloc[-1] / g[c].iloc[0] - 1) * 100, 1)
-        row["winner"] = "XLK" if row["xlk_pct"] > row["xlp_pct"] else "XLP"
-        yrs.append(row)
+        if len(g) >= 100:
+            base = prev if prev is not None else g.iloc[0]
+            row = {"year": int(y)}
+            for c in ["XLP", "XLK"]:
+                row[c.lower() + "_pct"] = round(
+                    float(g[c].iloc[-1] / base[c] - 1) * 100, 1)
+            row["winner"] = "XLK" if row["xlk_pct"] > row["xlp_pct"] else "XLP"
+            yrs.append(row)
+        prev = g.iloc[-1]
     out["years"] = yrs
     out["xlk_years_won"] = sum(1 for y in yrs if y["winner"] == "XLK")
     # series semanales para la web

@@ -35,84 +35,84 @@
  "years": [
   {
    "year": 2015,
-   "btc_return_pct": 36.7,
+   "btc_return_pct": 34.5,
    "btc_vol_pct": 67.5,
    "qqq_vol_pct": 17.9,
    "corr_btc_qqq": 0.04
   },
   {
    "year": 2016,
-   "btc_return_pct": 121.9,
+   "btc_return_pct": 123.2,
    "btc_vol_pct": 49.5,
    "qqq_vol_pct": 16.2,
    "corr_btc_qqq": -0.0
   },
   {
    "year": 2017,
-   "btc_return_pct": 1304.1,
+   "btc_return_pct": 1424.7,
    "btc_vol_pct": 92.1,
    "qqq_vol_pct": 10.3,
    "corr_btc_qqq": 0.06
   },
   {
    "year": 2018,
-   "btc_return_pct": -75.0,
+   "btc_return_pct": -74.5,
    "btc_vol_pct": 77.0,
    "qqq_vol_pct": 22.9,
    "corr_btc_qqq": 0.07
   },
   {
    "year": 2019,
-   "btc_return_pct": 82.4,
+   "btc_return_pct": 92.2,
    "btc_vol_pct": 69.4,
    "qqq_vol_pct": 16.2,
    "corr_btc_qqq": -0.1
   },
   {
    "year": 2020,
-   "btc_return_pct": 315.2,
+   "btc_return_pct": 303.2,
    "btc_vol_pct": 72.3,
    "qqq_vol_pct": 35.6,
    "corr_btc_qqq": 0.43
   },
   {
    "year": 2021,
-   "btc_return_pct": 44.8,
+   "btc_return_pct": 59.7,
    "btc_vol_pct": 78.6,
    "qqq_vol_pct": 18.2,
    "corr_btc_qqq": 0.25
   },
   {
    "year": 2022,
-   "btc_return_pct": -64.3,
+   "btc_return_pct": -64.1,
    "btc_vol_pct": 63.6,
    "qqq_vol_pct": 32.2,
    "corr_btc_qqq": 0.58
   },
   {
    "year": 2023,
-   "btc_return_pct": 152.4,
+   "btc_return_pct": 153.6,
    "btc_vol_pct": 47.4,
    "qqq_vol_pct": 17.9,
    "corr_btc_qqq": 0.18
   },
   {
    "year": 2024,
-   "btc_return_pct": 107.8,
+   "btc_return_pct": 121.9,
    "btc_vol_pct": 56.7,
    "qqq_vol_pct": 18.0,
    "corr_btc_qqq": 0.31
   },
   {
    "year": 2025,
-   "btc_return_pct": -9.7,
+   "btc_return_pct": -6.3,
    "btc_vol_pct": 39.8,
    "qqq_vol_pct": 23.6,
    "corr_btc_qqq": 0.46
   },
   {
    "year": 2026,
-   "btc_return_pct": -47.8,
+   "btc_return_pct": -46.4,
    "btc_vol_pct": 48.0,
    "qqq_vol_pct": 24.4,
    "corr_btc_qqq": 0.44

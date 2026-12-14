@@ -98,8 +98,9 @@ def build(prices: pd.DataFrame) -> dict:
             continue
         years.append({
             "year": yr,
+            # base = último cierre del año anterior (retorno calendario completo)
             "btc_return_pct": round(
-                float(px_yr.iloc[-1] / px_yr.iloc[0] - 1) * 100, 1),
+                float(px_yr.iloc[-1] / btc[:f"{yr - 1}-12-31"].iloc[-1] - 1) * 100, 1),
             "btc_vol_pct": round(
                 float(seg_b.std() * np.sqrt(252)), 1),
             "qqq_vol_pct": round(

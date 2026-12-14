@@ -36,170 +36,170 @@
   "years": [
     {
       "year": 1999,
-      "xlp_pct": -13.6,
-      "xlk_pct": 63.3,
+      "xlp_pct": -14.3,
+      "xlk_pct": 65.1,
       "winner": "XLK"
     },
     {
       "year": 2000,
-      "xlp_pct": 27.1,
-      "xlk_pct": -43.5,
+      "xlp_pct": 25.5,
+      "xlk_pct": -41.9,
       "winner": "XLP"
     },
     {
       "year": 2001,
-      "xlp_pct": -8.7,
-      "xlk_pct": -18.6,
+      "xlp_pct": -9.9,
+      "xlk_pct": -23.4,
       "winner": "XLP"
     },
     {
       "year": 2002,
-      "xlp_pct": -19.8,
-      "xlk_pct": -39.7,
+      "xlp_pct": -20.1,
+      "xlk_pct": -38.2,
       "winner": "XLP"
     },
     {
       "year": 2003,
-      "xlp_pct": 9.1,
-      "xlk_pct": 31.6,
+      "xlp_pct": 11.2,
+      "xlk_pct": 38.7,
       "winner": "XLK"
     },
     {
       "year": 2004,
-      "xlp_pct": 8.9,
-      "xlk_pct": 5.1,
+      "xlp_pct": 7.6,
+      "xlk_pct": 5.6,
       "winner": "XLP"
     },
     {
       "year": 2005,
       "xlp_pct": 2.8,
-      "xlk_pct": 0.5,
+      "xlk_pct": -0.3,
       "winner": "XLP"
     },
     {
       "year": 2006,
-      "xlp_pct": 13.8,
-      "xlk_pct": 10.0,
+      "xlp_pct": 14.5,
+      "xlk_pct": 12.2,
       "winner": "XLP"
     },
     {
       "year": 2007,
-      "xlp_pct": 12.0,
-      "xlk_pct": 15.1,
+      "xlp_pct": 12.7,
+      "xlk_pct": 15.5,
       "winner": "XLK"
     },
     {
       "year": 2008,
-      "xlp_pct": -13.8,
-      "xlk_pct": -40.3,
+      "xlp_pct": -15.0,
+      "xlk_pct": -41.5,
       "winner": "XLP"
     },
     {
       "year": 2009,
-      "xlp_pct": 12.7,
-      "xlk_pct": 45.8,
+      "xlp_pct": 14.3,
+      "xlk_pct": 51.3,
       "winner": "XLK"
     },
     {
       "year": 2010,
-      "xlp_pct": 12.9,
-      "xlk_pct": 9.8,
+      "xlp_pct": 13.8,
+      "xlk_pct": 11.4,
       "winner": "XLP"
     },
     {
       "year": 2011,
-      "xlp_pct": 13.9,
-      "xlk_pct": 1.5,
+      "xlp_pct": 14.1,
+      "xlk_pct": 2.6,
       "winner": "XLP"
     },
     {
       "year": 2012,
-      "xlp_pct": 10.8,
-      "xlk_pct": 13.7,
+      "xlp_pct": 10.7,
+      "xlk_pct": 15.3,
       "winner": "XLK"
     },
     {
       "year": 2013,
-      "xlp_pct": 23.1,
-      "xlk_pct": 22.2,
+      "xlp_pct": 26.3,
+      "xlk_pct": 26.2,
       "winner": "XLP"
     },
     {
       "year": 2014,
-      "xlp_pct": 17.2,
-      "xlk_pct": 19.0,
+      "xlp_pct": 15.7,
+      "xlk_pct": 17.8,
       "winner": "XLK"
     },
     {
       "year": 2015,
-      "xlp_pct": 7.2,
-      "xlk_pct": 5.7,
+      "xlp_pct": 6.9,
+      "xlk_pct": 5.5,
       "winner": "XLP"
     },
     {
       "year": 2016,
-      "xlp_pct": 6.3,
-      "xlk_pct": 16.5,
+      "xlp_pct": 5.0,
+      "xlk_pct": 15.0,
       "winner": "XLK"
     },
     {
       "year": 2017,
-      "xlp_pct": 12.6,
-      "xlk_pct": 33.1,
+      "xlp_pct": 13.0,
+      "xlk_pct": 34.3,
       "winner": "XLK"
     },
     {
       "year": 2018,
-      "xlp_pct": -7.5,
-      "xlk_pct": -2.9,
+      "xlp_pct": -8.1,
+      "xlk_pct": -1.7,
       "winner": "XLK"
     },
     {
       "year": 2019,
-      "xlp_pct": 28.2,
-      "xlk_pct": 49.8,
+      "xlp_pct": 27.4,
+      "xlk_pct": 49.9,
       "winner": "XLK"
     },
     {
       "year": 2020,
-      "xlp_pct": 11.0,
-      "xlk_pct": 41.0,
+      "xlp_pct": 10.1,
+      "xlk_pct": 43.6,
       "winner": "XLK"
     },
     {
       "year": 2021,
-      "xlp_pct": 18.5,
-      "xlk_pct": 37.0,
+      "xlp_pct": 17.2,
+      "xlk_pct": 34.7,
       "winner": "XLK"
     },
     {
       "year": 2022,
       "xlp_pct": -0.8,
-      "xlk_pct": -28.4,
+      "xlk_pct": -27.7,
       "winner": "XLP"
     },
     {
       "year": 2023,
-      "xlp_pct": -0.4,
-      "xlk_pct": 57.5,
+      "xlp_pct": -0.8,
+      "xlk_pct": 56.0,
       "winner": "XLK"
     },
     {
       "year": 2024,
-      "xlp_pct": 11.0,
-      "xlk_pct": 24.9,
+      "xlp_pct": 12.2,
+      "xlk_pct": 21.6,
       "winner": "XLK"
     },
     {
       "year": 2025,
-      "xlp_pct": 1.8,
-      "xlk_pct": 24.9,
+      "xlp_pct": 1.5,
+      "xlk_pct": 24.6,
       "winner": "XLK"
     },
     {
       "year": 2026,
       "xlp_pct": 17.1,
-      "xlk_pct": 8.5,
+      "xlk_pct": 8.8,
       "winner": "XLP"
     }
   ],
