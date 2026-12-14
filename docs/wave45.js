@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 45 — PCE sin fines de lucro (NPISH)
+/* Finance Analytics ola 45, PCE sin fines de lucro (NPISH)
    por dentro anual (CLXXXXV, detalle trimestral sí existe
    en FRED: declarado), estructuras alojamiento contra
    salud anual (CLXXXXVI, alojamiento en CLXXXIV y salud
@@ -94,8 +94,8 @@
   $("npf-bucket-table").querySelector("tbody").innerHTML =
     NP.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("npf-era-table").querySelector("tbody").innerHTML =
     NP.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -169,8 +169,8 @@
   $("slh-bucket-table").querySelector("tbody").innerHTML =
     SL.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("slh-era-table").querySelector("tbody").innerHTML =
     SL.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -235,7 +235,7 @@
         `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
         `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
         `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-        `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+        `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
     $(cfg.prefix + "-era-table").querySelector("tbody").innerHTML =
       D.eras.map(e =>
         `<tr><td>${e.era}</td><td class="${cls(e[cfg.aKey + "_pct"])}">${signed(e[cfg.aKey + "_pct"], 0)}%</td>` +

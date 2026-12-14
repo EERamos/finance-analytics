@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Volatility targeting sobre SPY y SOXL (ola 4) — datos reales, sin look-ahead.
+"""Volatility targeting sobre SPY y SOXL (ola 4), datos reales, sin look-ahead.
 
 Regla: peso w_t = min(1, vol_objetivo / RV_{t-1}), donde RV es la
 volatilidad realizada de 21 sesiones (stdev de retornos log diarios,
@@ -10,7 +10,7 @@ diario con coste de 10 pb sobre el cambio de peso |w_t - w_{t-1}|
 inicial equivalente de 10 pb, como en la ola 1.
 
 Objetivos (fijados a priori, no optimizados): SPY 10/15/20% y
-SOXL 30/50/70% — rejilla completa publicada, no solo el ganador.
+SOXL 30/50/70%, rejilla completa publicada, no solo el ganador.
 Datos: caché local de yfinance de la ola 1 (precios ajustados),
 corte verificado al ejecutar. Análisis/educación, no asesoramiento.
 
@@ -38,7 +38,7 @@ def realised_vol(prices: pd.Series, window: int = RV_WINDOW) -> pd.Series:
     """RV anualizada con retornos log de las últimas `window` sesiones.
 
     El valor en la fecha t usa retornos hasta t inclusive; quien lo use
-    para operar en t+1 debe desplazarlo (shift) — ver weights()."""
+    para operar en t+1 debe desplazarlo (shift), ver weights()."""
     logret = np.log(prices / prices.shift(1))
     return logret.rolling(window).std(ddof=1) * np.sqrt(252)
 

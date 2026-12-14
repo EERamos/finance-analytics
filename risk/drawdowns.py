@@ -8,7 +8,7 @@ recuperado, el episodio queda abierto y se dice.
 Ventanas según disponibilidad real: SPY desde 1993, XLP desde 1998
 (no cubre 1990-97), SOXL desde 2010 (no cubre 2008). Precios ajustados:
 la recuperación incluye dividendos reinvertidos, no solo precio.
-Datos: yfinance. Análisis/educación únicamente — no es asesoramiento.
+Datos: yfinance. Análisis/educación únicamente, no es asesoramiento.
 Uso: python risk/drawdowns.py [--refresh]
 """
 from __future__ import annotations

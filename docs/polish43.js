@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 43 (ola 46) — sigue a polish42 sin tocar números:
+/* Polish 43 (ola 46), sigue a polish42 sin tocar números:
    buscador de la tira de edición (filtra por texto, sin
    acentos, con conteo y tecla «/» para enfocar), distintivo
    «nuevo» movido a las 4 secciones de la ola y filtro

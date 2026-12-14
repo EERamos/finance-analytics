@@ -1,4 +1,4 @@
-# Borrador — La universidad se lleva más de la mitad (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, La universidad se lleva más de la mitad (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

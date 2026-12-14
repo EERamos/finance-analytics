@@ -1,4 +1,4 @@
-# Borrador — Cubrir el yen y cobrar yield (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Cubrir el yen y cobrar yield (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

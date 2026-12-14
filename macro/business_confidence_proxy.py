@@ -5,7 +5,7 @@ El optimismo NFIB no está en FRED (verificado 2026-12-13: OPTIMISM,
 NFIB y SBOI devuelven HTML de error) y la confianza CEO de
 Conference Board no tiene fuente gratuita verificada; la OCDE
 (BSCICP03USM665S) termina en 2024-01. Proxy declarado: encuestas
-de actividad general a ejecutivos manufactureros — Filadelfia
+de actividad general a ejecutivos manufactureros, Filadelfia
 (GACDFSA066MSFRBPHI, difusión, desde 1968) y Empire State
 (GACDISA066MSFRBNY, desde 2001), FRED serie a serie. No es la
 pequeña empresa ni el CEO: es la fábrica encuestada. Buckets por

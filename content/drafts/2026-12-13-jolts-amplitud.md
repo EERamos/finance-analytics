@@ -1,4 +1,4 @@
-# Borrador — JOLTS congelado y amplitud de inflación (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, JOLTS congelado y amplitud de inflación (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

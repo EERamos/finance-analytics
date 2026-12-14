@@ -1,4 +1,4 @@
-# Borrador — Seguros con beta y large cap idéntico a sí mismo (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Seguros con beta y large cap idéntico a sí mismo (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

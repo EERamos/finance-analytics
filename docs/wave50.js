@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 50 — seguro neto de salud
+/* Finance Analytics ola 50, seguro neto de salud
    PCE por dentro anual (CCXV, detalle trimestral
    inexistente en FRED: pivote declarado, detalle
    desde 1959), estructuras energía contra
@@ -105,8 +105,8 @@
   $("hsi-bucket-table").querySelector("tbody").innerHTML =
     PC.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("hsi-era-table").querySelector("tbody").innerHTML =
     PC.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -114,7 +114,7 @@
       `<td>${fmt(e.workers_total_median_pct, 1)}%</td>` +
       `<td>${fmt(e.income_total_median_pct, 1)}%</td>` +
       `<td>${fmt(e.total_health_median_pct, 1)}%</td>` +
-      `<td>${e.total_pce_median_pct === null ? "—" : fmt(e.total_pce_median_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${e.total_pce_median_pct === null ? "-" : fmt(e.total_pce_median_pct, 1) + "%"}</td></tr>`).join("");
   $("hsi-facts").textContent =
     `El rubro suma ${fmt(pc.total_bn, 0)} miles de millones: médica ` +
     `${fmt(pc.medical_bn, 0)}, compensación laboral ` +
@@ -192,9 +192,9 @@
   $("spm-bucket-table").querySelector("tbody").innerHTML =
     SM.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
-      `<td>${b.gdp_fwd4_median_pct === null ? "—" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.gdp_fwd4_median_pct === null ? "-" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("spm-era-table").querySelector("tbody").innerHTML =
     SM.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.quarters, 0)}</td>` +
@@ -261,7 +261,7 @@
         `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
         `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
         `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-        `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+        `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
     $(cfg.prefix + "-era-table").querySelector("tbody").innerHTML =
       D.eras.map(e =>
         `<tr><td>${e.era}</td><td class="${cls(e[cfg.aKey + "_pct"])}">${signed(e[cfg.aKey + "_pct"], 0)}%</td>` +

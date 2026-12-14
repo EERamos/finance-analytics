@@ -1,4 +1,4 @@
-# Borrador — PIB/GDPNow y expectativas Michigan (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, PIB/GDPNow y expectativas Michigan (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

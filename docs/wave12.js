@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 12 — prima por plazo (XLV), prima de riesgo
+/* Finance Analytics ola 12, prima por plazo (XLV), prima de riesgo
    CAPE/Gordon (XLVI), small-cap/value en vivo (XLVII) y shock
    petrolero WTI/XLE (XLVIII). Datos reales FRED/Shiller/yfinance;
    escenarios = aritmética o consulta de tabla etiquetada.
@@ -44,7 +44,7 @@
     `La prima es estimación de modelo, no observable. La curva ya no está invertida: 10a−2a ` +
     `<strong>${signed(tc.t10y2y_pp, 2)} pp</strong> y 10a−3m <strong>${signed(tc.t10y3m_pp, 2)} pp</strong> ` +
     `al ${tc.t10y2y_asof}, tras la inversión más larga del 10a−3m (${fmt(lastInv3.months_inverted, 0)} meses ` +
-    `invertido, ${lastInv3.start.slice(0, 7)} → ${lastInv3.end.slice(0, 7)}) — sin recesión NBER en los ` +
+    `invertido, ${lastInv3.start.slice(0, 7)} → ${lastInv3.end.slice(0, 7)}), sin recesión NBER en los ` +
     `24 meses siguientes al inicio: falsa alarma en esa ventana.`;
   numbers("tp-numbers", [
     ["10a−2a", signed(tc.t10y2y_pp, 2) + " pp", cls(tc.t10y2y_pp)],
@@ -88,8 +88,8 @@
     TP.episodes_10y3m.map(e =>
       `<tr${e.false_alarm_24m ? ' class="hl"' : ""}><td>${e.start.slice(0, 7)} → ${e.end.slice(0, 7)}</td>` +
       `<td>${fmt(e.months_inverted, 0)}</td><td>${fmt(e.min_spread_pp, 2)} pp</td>` +
-      `<td>${e.recession_start ? e.recession_start.slice(0, 7) : "— (falsa alarma 24m)"}</td>` +
-      `<td>${e.lead_to_recession_m == null ? "—" : fmt(e.lead_to_recession_m, 0) + " meses"}</td></tr>`).join("");
+      `<td>${e.recession_start ? e.recession_start.slice(0, 7) : "- (falsa alarma 24m)"}</td>` +
+      `<td>${e.lead_to_recession_m == null ? "-" : fmt(e.lead_to_recession_m, 0) + " meses"}</td></tr>`).join("");
   $("tp-facts").textContent =
     `Adelantos honestos: 10a−3m, ${fmt(ts.t10y3m.episodes, 0)} episodios desde 1982, ` +
     `${fmt(ts.t10y3m.with_recession_24m, 0)} con recesión en 24 meses, adelanto mediano ` +
@@ -288,7 +288,7 @@
     `${fmt(OIL.portfolios.spy.cagr_pct, 2)}%, drawdown ${fmt(OIL.portfolios.blend90_10_xle.max_dd_pct, 1)}% ` +
     `vs ${fmt(OIL.portfolios.spy.max_dd_pct, 1)}% (mensual). Segundo spike mayor: ${top.month.slice(0, 7)} ` +
     `con WTI ${signed(top.oil_ret_pct, 0)}%, SPY ${signed(top.spy_ret_pct, 1)}% y XLE ` +
-    `${signed(top.xle_ret_pct, 1)}% — el mes en que la cobertura sí pagó. Spot sin roll de ` +
+    `${signed(top.xle_ret_pct, 1)}%, el mes en que la cobertura sí pagó. Spot sin roll de ` +
     `futuros. Código: macro/oil_shock.py.`;
 
   window.FA_WAVE12 = { implied10y, gordonErp, blendRow, oilBucket };

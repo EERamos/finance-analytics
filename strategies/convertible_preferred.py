@@ -4,7 +4,7 @@ entre acción y bono, contra SPY, AGG e HYG. Datos reales yfinance
 ajustados (retorno total; el cupón/dividendo va dentro del precio).
 
 Periodo común desde CWB: en Yahoo CWB empieza en 2009-04-16, así que
-el periodo común NO incluye el valle de la GFC — se declara y se
+el periodo común NO incluye el valle de la GFC, se declara y se
 añade un bloque largo PFF/HYG/SPY/AGG desde 2007 que sí lo incluye.
 CWB = bonos convertibles (delta de acción + crédito); PFF = acciones
 preferentes (cupón fijo, call del emisor, duración y crédito, con

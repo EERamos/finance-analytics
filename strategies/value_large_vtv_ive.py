@@ -4,9 +4,7 @@
 yfinance ajustado VTV/IVE/IWD/SPY/VUG, bloque común desde
 VTV (2004-01, con GFC), mensual sin mes parcial. Valor
 Russell IWD ya mandó en XXIV/XLVII: aquí IWD es solo contraste
-y la pregunta nueva es si dos definiciones de valor large cap
-— CRSP US Large Cap Value (VTV) contra S&P 500 Value (IVE) —
-se distinguen entre sí o del mercado amplio (SPY), con VUG
+y la pregunta nueva es si dos definiciones de valor large cap, CRSP US Large Cap Value (VTV) contra S&P 500 Value (IVE), se distinguen entre sí o del mercado amplio (SPY), con VUG
 crecimiento de contraste. Distinto de calidad large CXXXII y
 small/value XLVII. Beta/captura contra SPY, exceso rodante 36
 meses VTV/IVE, eras, yield TTM y crecimiento de distribución

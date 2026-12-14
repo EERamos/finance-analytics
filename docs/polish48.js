@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 48 (ola 51) — sigue a polish47 sin tocar números:
+/* Polish 48 (ola 51), sigue a polish47 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola 51,
    barra de la tira con buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 51, conteo en vivo,

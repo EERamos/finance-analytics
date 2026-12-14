@@ -11,7 +11,7 @@ Ejecución: cierre de la siguiente sesión bursátil tras la señal (sin look-ah
 Coste base: 10 pb por operación (comisión+slippage supuestos; ver rejilla).
 SMH = proxy del índice de semiconductores; SPY = S&P 500; SOXL = activo (3x diario).
 Datos: yfinance (precios ajustados); respaldo Stooq; respaldo caché local.
-Análisis/educación únicamente — no es asesoramiento de inversión.
+Análisis/educación únicamente, no es asesoramiento de inversión.
 
 Uso:  python strategies/soxl_timing.py [--cost-bp 10] [--vol-entry 0.05]
 """
@@ -279,7 +279,7 @@ def main() -> int:
         eq = base["_equity_daily"]
         fig, ax = plt.subplots(figsize=(10, 4.5))
         ax.plot(eq.index, eq.values, color="#14532d", lw=1.4, label="Estrategia")
-        ax.set_yscale("log"); ax.legend(); ax.set_title("SOXL 3 señales — equity (log)")
+        ax.set_yscale("log"); ax.legend(); ax.set_title("SOXL 3 señales, equity (log)")
         fig.tight_layout(); fig.savefig(ROOT / "outputs" / "soxl_equity.png", dpi=130)
     except Exception as e:  # noqa: BLE001
         print(f"(sin PNG: {e})", file=sys.stderr)

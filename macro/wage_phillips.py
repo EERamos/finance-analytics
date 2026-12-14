@@ -6,8 +6,7 @@ FRED desde 2001, interanual desde 2002), CES0500000003 mensual
 (salario medio por hora desde 2006-03), UNRATE y CPIAUCSL. Regímenes
 por nivel de paro (<4, 4–5, 5–6, >6%): mediana de ECI/AHE/IPC
 interanuales. Regresión descriptiva salario i.a. ~ paro por era
-(pendiente, correlación): no es una Phillips estructural ni causal
-— mezcla composición (AHE), expectativas y shocks de oferta. Enlace
+(pendiente, correlación): no es una Phillips estructural ni causal, mezcla composición (AHE), expectativas y shocks de oferta. Enlace
 con la amplitud laboral (sección XLIX): allí quits adelantaba al
 salario; aquí el nivel de paro ordena el salario, con pendiente que
 se rompe en AHE tras 2020. Escenario: paro supuesto -> bucket +

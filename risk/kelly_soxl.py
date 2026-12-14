@@ -6,10 +6,10 @@ caché local de yfinance, corte 2026-12-11): r_t es el retorno diario de
 la equity de la estrategia, incluidos los días en efectivo (r=0) y los
 costes en días de ejecución. f = fracción del capital expuesta a la
 estrategia, rebalanceada a diario; el resto en efectivo al 0%.
-f* maximiza E[log(1+f·r)] EN LA MUESTRA — es un óptimo in-sample sobre
+f* maximiza E[log(1+f·r)] EN LA MUESTRA, es un óptimo in-sample sobre
 un solo régimen, no una recomendación de tamaño (ver límites en el sitio).
 Monte Carlo: bootstrap por bloques de 21 sesiones (preserva rachas),
-semilla fija. Análisis/educación — no es asesoramiento de inversión.
+semilla fija. Análisis/educación, no es asesoramiento de inversión.
 
 Uso: python risk/kelly_soxl.py
 """

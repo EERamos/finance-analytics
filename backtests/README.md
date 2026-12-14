@@ -50,4 +50,4 @@ sin `--refresh` se reutiliza.
 - Sin verificación visual en navegador real (igual que el resto del sitio);
   validación por tests, sintaxis JS y revisión de código.
 
-Análisis y educación únicamente — no es asesoramiento de inversión.
+Análisis y educación únicamente, no es asesoramiento de inversión.

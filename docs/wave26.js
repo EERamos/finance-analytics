@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 26 — inventarios como contribución al PIB
+/* Finance Analytics ola 26, inventarios como contribución al PIB
    (CXIV, distinto del ratio de la LXXV), cuota de duraderos en el
    PCE (CXV), nube SKYY/WCLD (CXVI, distinto de ciberseguridad
    CXI y software IGV) y calidad/dividendo emergente QEMM/DGRE

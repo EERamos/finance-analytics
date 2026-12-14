@@ -1,4 +1,4 @@
-# Borrador — Intereses ya pesan más que defensa y las netas restan 3,2 pp (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Intereses ya pesan más que defensa y las netas restan 3,2 pp (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

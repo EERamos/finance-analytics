@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XXVII. Riesgo de secuencia y glidepaths — MODELO etiquetado.
+"""XXVII. Riesgo de secuencia y glidepaths, MODELO etiquetado.
 
 Sin datos de mercado: dos activos lognormales correlacionados
 (acciones μ5%/σ17%, bonos μ1.5%/σ6%, ρ=0.1, todo real) y retiro fijo

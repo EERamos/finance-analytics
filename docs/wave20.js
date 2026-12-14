@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 20 — PIB/GDPNow (LXXXIV), expectativas
+/* Finance Analytics ola 20, PIB/GDPNow (LXXXIV), expectativas
    Michigan (LXXXV), XLF/XLK ante tipos (LXXXVI) y cuota de letras
    del Tesoro + escalera de duración (LXXXVII). Datos reales
    FRED/yfinance; escenarios = consulta de tabla o aritmética
@@ -212,7 +212,7 @@
       `completa (${signed(sr.beta_rel_10, 2)}%/pp) implicaría XLF−XLK ` +
       `${signed(r.rel_implied_beta_pct, 1)}% y la rodante 36 meses ` +
       `(${signed(sr.beta_roll36, 2)}%/pp) ${signed(r.rel_implied_roll_pct, 1)}%: aritmética ` +
-      `beta × cambio, sin alfa — y el alfa histórico fue ${signed(sr.alpha_rel_pct, 2)}% ` +
+      `beta × cambio, sin alfa, y el alfa histórico fue ${signed(sr.alpha_rel_pct, 2)}% ` +
       `mensual. No es una previsión de tipos ni de sectores.`;
     return r.rel_implied_beta_pct;
   }
@@ -249,7 +249,7 @@
       `<td>${fmt(e.corr_rel_d10, 2)}</td><td>${fmt(e.y10_end_pct, 1)}%</td></tr>`).join("");
   $("sr-facts").textContent =
     `Betas por sector a Δ10a: XLF ${signed(sr.beta_xlf_10, 1)}%/pp y XLK ` +
-    `${signed(sr.beta_xlk_10, 1)}%/pp — ambos suben con el tipo en la muestra completa ` +
+    `${signed(sr.beta_xlk_10, 1)}%/pp, ambos suben con el tipo en la muestra completa ` +
     `(régimen de crecimiento), el banco algo más; solo en meses de subida >0,25 pp la ` +
     `mediana tecnológica se aplana. Beta relativo a Δ2a ${signed(sr.beta_rel_2, 1)} ` +
     `y a la pendiente ${signed(sr.beta_rel_curve, 1)}%/pp. Yield de distribución XLF ` +
@@ -262,7 +262,7 @@
   $("bs-intro").innerHTML =
     `El Tesoro se financia corto: letras por <strong>${fmt(bs.bills_tn, 1)} billones USD</strong>, ` +
     `el <strong>${fmt(bs.share_pct, 1)}% de la deuda negociable</strong> ` +
-    `(${fmt(bs.total_tn, 1)} billones) al ${bs.asof.slice(0, 7)} — percentil ` +
+    `(${fmt(bs.total_tn, 1)} billones) al ${bs.asof.slice(0, 7)}, percentil ` +
     `${fmt(bs.share_percentile, 0)} desde 1945, mediana ${fmt(bs.share_median_pct, 1)}%, ` +
     `máximo ${fmt(bs.share_max_pct, 1)}% en ${bs.share_max_date.slice(0, 4)} y mínimo ` +
     `${fmt(bs.share_min_pct, 1)}% en ${bs.share_min_date.slice(0, 4)}. En 4 trimestres las ` +

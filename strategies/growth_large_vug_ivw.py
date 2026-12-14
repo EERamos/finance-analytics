@@ -5,8 +5,8 @@ yfinance ajustado VTV/IVW/IWF/SPY/VUG, bloque común desde
 VTV (2004-01, con GFC), mensual sin mes parcial. Crecimiento
 Russell IWF ya mandó en XXIV: aquí IWF es solo contraste y la
 pregunta nueva es si dos definiciones de crecimiento large
-cap — CRSP US Large Cap Growth (VTV) contra S&P 500 Growth
-(IVW) — se distinguen entre sí o del mercado amplio (SPY),
+cap, CRSP US Large Cap Growth (VTV) contra S&P 500 Growth
+(IVW), se distinguen entre sí o del mercado amplio (SPY),
 con VUG valor de contraste. Distinto de valor large CXXXVII
 y calidad large CXXXII. Beta/captura contra SPY, exceso
 rodante 36 meses VTV/IVW, eras, yield TTM y crecimiento de

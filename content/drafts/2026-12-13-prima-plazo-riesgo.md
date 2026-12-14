@@ -1,4 +1,4 @@
-# Borrador — Prima por plazo y prima de riesgo (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Prima por plazo y prima de riesgo (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 25 — gasto en construcción e inversión
+/* Finance Analytics ola 25, gasto en construcción e inversión
    residencial (CIX), cuota del e-commerce minorista (CX),
    ciberseguridad CIBR/HACK (CXI) y calidad/dividendo
    internacional IQLT/VIGI (CXII, distinto del VYMI de la XCII).

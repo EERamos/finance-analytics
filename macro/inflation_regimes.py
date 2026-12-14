@@ -6,7 +6,7 @@ Fuentes reales:
   un mes se clasifica con la inflación interanual del mes ANTERIOR
   (rezago de publicación: sin look-ahead; el IPC de un mes se conoce
   a mitad del siguiente, así que ni así es operable en tiempo real
-  exacto — es descriptivo, declarado).
+  exacto, es descriptivo, declarado).
 - yfinance ajustado (retorno total): SPY, IEF, TLT, GLD, DBC, BIL,
   TIP. Bloque común desde 2007-06 (lo limita BIL): incluye GFC,
   COVID y el episodio inflacionario 2021-2023, pero NO los setenta:

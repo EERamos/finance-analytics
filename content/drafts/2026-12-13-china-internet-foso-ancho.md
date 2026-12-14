@@ -1,4 +1,4 @@
-# Borrador — Década perdida china y foso con geografía (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Década perdida china y foso con geografía (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

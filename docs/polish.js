@@ -1,5 +1,5 @@
 "use strict";
-/* Polish ola 4 — progreso de lectura, reveal suave y nav activa.
+/* Polish ola 4, progreso de lectura, reveal suave y nav activa.
    Todo progresivo: sin JS (o con prefers-reduced-motion) el contenido
    se ve igual; nada de esto toca los números. */
 (function () {

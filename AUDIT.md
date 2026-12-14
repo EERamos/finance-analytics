@@ -1,4 +1,4 @@
-# AUDIT — finance-analytics
+# AUDIT, finance-analytics
 
 Fecha de construcción: 2026-12-13. Solo trabajo local; sin push a GitHub
 (el coordinador audita y empuja). Sin archivos binarios en el repo:
@@ -90,9 +90,9 @@ python3 -m venv .venv && .venv/bin/pip install pandas numpy matplotlib yfinance
 python3 -m http.server -d docs 8000   # o abrir docs/index.html
 ```
 
-Análisis y educación únicamente — no es asesoramiento de inversión.
+Análisis y educación únicamente, no es asesoramiento de inversión.
 
-## Ola 2 — riesgo (2026-12-13, solo local, sin push)
+## Ola 2, riesgo (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -104,7 +104,7 @@ Análisis y educación únicamente — no es asesoramiento de inversión.
   TLT/IEF 2002-07-30, SOXL 2010-03-11. Por tanto 2008 está cubierto
   para SPY/XLP/SMH/TLT/IEF/VIX, pero NO para SOXL (se dice en el sitio;
   SMH hace de testigo de semiconductores en la GFC).
-- **IV de SOXL:** comprobado 2026-12-13 — yfinance solo expone la cadena
+- **IV de SOXL:** comprobado 2026-12-13, yfinance solo expone la cadena
   de opciones vigente de SOXL (11 vencimientos), sin historia de
   volatilidad implícita. No se inventó: SOXL aparece solo con RV
   realizada y el límite está escrito en la sección IX y en Riesgos.
@@ -184,7 +184,7 @@ VIX 23.2, RV SPY 21s 27.0.
 - Tiempos de recuperación históricos de índices supervivientes: no
   garantizan recuperación futura de ningún activo concreto.
 
-## Ola 3 — DCF, opciones/IV, Kelly (2026-12-13, solo local, sin push)
+## Ola 3, DCF, opciones/IV, Kelly (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -332,7 +332,7 @@ render real desktop + móvil, en especial reveal/nav móvil/print.
   ni ejercicio americano; no son cotizaciones.
 - Concentración: solo pesos, sin correlaciones ni liquidez.
 
-## Ola 5 — momentum, curva, peso/dólar, retiro + polish 2 (2026-12-13, solo local, sin push)
+## Ola 5, momentum, curva, peso/dólar, retiro + polish 2 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -369,7 +369,7 @@ render real desktop + móvil, en especial reveal/nav móvil/print.
   2023-05-04); más profundo −3.73 pp 1980-12-10; más empinada
   +5.41 pp el 1982-08-26. Forward SPY tras episodios ≥60 sesiones
   en era SPY: n=3 (2000: −37.2% a 24m; 2006: −2.0%; 2022: +55.8%;
-  mediana todos los días +27.1% a 24m) — descriptivo, sin claim
+  mediana todos los días +27.1% a 24m), descriptivo, sin claim
   predictivo ni de recesión (sin datos NBER). ^IRX = descuento letra
   13 semanas, no DGS3MO FRED (declarado).
 - **Peso/dólar (XVIII, datos reales, genérico):** SPY×MXN=X,
@@ -400,7 +400,7 @@ Sin gradientes ni dependencias nuevas.
 ### Borradores sociales (NO publicados)
 
 `content/drafts/2026-12-13-momentum-sectorial.md`,
-`2026-12-13-peso-dolar.md`, `2026-12-13-curva-tipos.md` — listos
+`2026-12-13-peso-dolar.md`, `2026-12-13-curva-tipos.md`, listos
 para aprobación de Eduardo, cifras contra outputs/*.json, con
 disclaimer. Nada se publicó.
 
@@ -437,7 +437,7 @@ render real desktop + móvil, en especial hero viz/tira y abanico MC.
 - Retiro: lognormal i.i.d. sin valoración inicial, inflación real,
   impuestos, pensión ni gasto flexible; el éxito es del modelo.
 
-## Ola 6 — dividendos/recompra, oro/BTC, FOMC, TLH, reproducibilidad, polish 3 (2026-12-13, solo local, sin push)
+## Ola 6, dividendos/recompra, oro/BTC, FOMC, TLH, reproducibilidad, polish 3 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -529,7 +529,7 @@ render real desktop + móvil, en especial hero viz/tira y abanico MC.
 ### Borradores sociales (NO publicados)
 
 `content/drafts/2026-12-13-dividendos-recompra.md`,
-`2026-12-13-oro-bitcoin.md`, `2026-12-13-fomc-deriva.md` — listos
+`2026-12-13-oro-bitcoin.md`, `2026-12-13-fomc-deriva.md`, listos
 para aprobación de Eduardo, cifras contra outputs/*.json, con
 disclaimer. Nada se publicó.
 
@@ -565,7 +565,7 @@ render real desktop + móvil, en especial barras FOMC y tira de 8.
 - TLH: aritmética genérica; reglas reales por país no modeladas.
 - Un solo proveedor de precios (Yahoo vía yfinance), como en olas 1–5.
 
-## Ola 7 — factores, escalera/prima realizada, Fed model, secuencia/glidepaths, notebooks, polish 4 (2026-12-13, solo local, sin push)
+## Ola 7, factores, escalera/prima realizada, Fed model, secuencia/glidepaths, notebooks, polish 4 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -654,8 +654,7 @@ render real desktop + móvil, en especial barras FOMC y tira de 8.
   actualizada. Sin gradientes ni dependencias web nuevas.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-factores.md`,
-  `2026-12-13-fed-model.md`, `2026-12-13-secuencia-glidepaths.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-fed-model.md`, `2026-12-13-secuencia-glidepaths.md`, cifras contra outputs/*.json, con disclaimer.
 - Makefile: `make data` regenera también los 4 scripts de la ola 7;
   `make test` incluye test/validate de la ola 7.
   DATA_DICTIONARY y README actualizados (fuente Shiller + campos).
@@ -690,7 +689,7 @@ render real desktop + móvil, en especial tira de 12 y abanico XXVII.
   paralela, crédito, impuestos ni inflación. Prima realizada ex
   post de un periodo de tipos mayormente a la baja hasta 2021;
   no es la prima esperada ni garantiza compensación futura.
-- Fed model: serie Shiller termina 2023-06 (E) — sin earnings yield
+- Fed model: serie Shiller termina 2023-06 (E), sin earnings yield
   actual verificado; E es beneficio reportado suavizado por la
   fuente, GS10 es tipo largo nominal; forward solapado con
   significancia ingenua exagerada; quintiles descriptivos.
@@ -700,7 +699,7 @@ render real desktop + móvil, en especial tira de 12 y abanico XXVII.
 - Un solo proveedor de precios (Yahoo vía yfinance), como en olas
   1–6; Shiller es la segunda fuente, solo para la sección XXVI.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -800,7 +799,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -852,10 +851,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 8 — estacionalidad, REITs/commodities, híbridos, TIPS/breakeven, polish 5 (2026-12-13, solo local, sin push)
+## Ola 8, estacionalidad, REITs/commodities, híbridos, TIPS/breakeven, polish 5 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -955,7 +954,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-estacionalidad.md`,
   `2026-12-13-reit-commodities-hibridos.md`,
-  `2026-12-13-tips-breakeven.md` — cifras contra outputs/*.json,
+  `2026-12-13-tips-breakeven.md`, cifras contra outputs/*.json,
   con disclaimer.
 - Makefile: `make data` regenera también los 4 scripts de la ola 8;
   `make test` incluye test/validate de la ola 8.
@@ -1005,7 +1004,7 @@ render real desktop + móvil, en especial barras mensuales, tira de
   1–7; FRED es la segunda fuente, solo para la sección XXXI
   (Shiller lo fue para la XXVI).
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -1105,7 +1104,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -1157,10 +1156,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 9 — internacional/emergentes, efectivo real, covered call, crédito, polish 6 (2026-12-13, solo local, sin push)
+## Ola 9, internacional/emergentes, efectivo real, covered call, crédito, polish 6 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -1258,8 +1257,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   ni dependencias web nuevas.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-internacional-efectivo.md`,
-  `2026-12-13-covered-call.md`, `2026-12-13-spreads-credito.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-covered-call.md`, `2026-12-13-spreads-credito.md`, cifras contra outputs/*.json, con disclaimer.
 - Makefile: `make data` regenera también los 4 scripts de la ola
   9; `make test` incluye test/validate de la ola 9.
   DATA_DICTIONARY y README actualizados.
@@ -1300,7 +1298,7 @@ en render real desktop + móvil, en especial tira de 20 entradas.
   precio/distribuciones de yfinance (sin separar devolución de
   capital); sin impuestos, que suelen castigar la distribución;
   captura mensual descriptiva.
-- Crédito: OAS ICE BofA solo ~3 años por licencia en FRED — los
+- Crédito: OAS ICE BofA solo ~3 años por licencia en FRED, los
   percentiles OAS son de ventana corta y no comparables con la
   historia Moody's; Baa/Aaa es grado de inversión, no HY.
   Forward por quintiles solapado y solo desde 2007 (meses con
@@ -1309,7 +1307,7 @@ en render real desktop + móvil, en especial tira de 20 entradas.
 - Un solo proveedor de precios (Yahoo vía yfinance), como en olas
   1–8; FRED es la segunda fuente (XXXIII y XXXV).
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -1409,7 +1407,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -1461,10 +1459,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 10 — regímenes de inflación y dólar, prima de volatilidad, convexidad/inmunización, polish 7 (2026-12-13, solo local, sin push)
+## Ola 10, regímenes de inflación y dólar, prima de volatilidad, convexidad/inmunización, polish 7 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -1555,7 +1553,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-inflacion-dolar.md`,
   `2026-12-13-prima-volatilidad.md`,
-  `2026-12-13-convexidad-inmunizacion.md` — cifras contra
+  `2026-12-13-convexidad-inmunizacion.md`, cifras contra
   outputs/*.json, con disclaimer.
 - Makefile: `make data` regenera también los 4 scripts de la ola
   10; `make test` incluye test/validate de la ola 10.
@@ -1599,7 +1597,7 @@ Sin push (instrucción de la ola 10): todo queda en local.
   feb-2018 (−1x→−0.5x, 2x→1.5x) y el peor día SVXY (−83.0% el
   2018-02-06) es según Yahoo ajustado. Sin costes de opciones ni
   de futuros en el escenario.
-- Convexidad/inmunización: MODELO etiquetado — bonos hipotéticos
+- Convexidad/inmunización: MODELO etiquetado, bonos hipotéticos
   par/cero a rendimientos FRED del corte, cupón anual, sin
   impuestos, costes ni rebalanceo; la inmunización clásica solo
   protege ante shocks paralelos y exige rebalancear (la duración
@@ -1607,7 +1605,7 @@ Sin push (instrucción de la ola 10): todo queda en local.
 - Un solo proveedor de precios (Yahoo vía yfinance), como en olas
   1–9; FRED es la segunda fuente (XXXVI, XXXVII, XXXIX).
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -1707,7 +1705,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -1759,10 +1757,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 11 — desempleo/recesión, vivienda, sentimiento, deuda de margen FINRA, polish 8 (2026-12-13, solo local, sin push)
+## Ola 11, desempleo/recesión, vivienda, sentimiento, deuda de margen FINRA, polish 8 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -1837,7 +1835,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   nuevas. Gráficas de una sola unidad por eje.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recesion-vivienda.md`,
-  `2026-12-13-sentimiento-margen.md` — cifras contra
+  `2026-12-13-sentimiento-margen.md`, cifras contra
   outputs/*.json, con disclaimer.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 11; `make test` incluye test/validate de la ola 11.
@@ -1887,11 +1885,11 @@ local. Sin dinero ni publicación social.
   yfinance, caché ola 10); FRED y FINRA son fuentes oficiales
   adicionales.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza
 rentabilidad futura.
 
-## Ola 12 — prima por plazo/curva, prima de riesgo CAPE/Gordon, small/value en vivo, shock petrolero, polish 9 (2026-12-13, solo local, sin push)
+## Ola 12, prima por plazo/curva, prima de riesgo CAPE/Gordon, small/value en vivo, shock petrolero, polish 9 (2026-12-13, solo local, sin push)
 
 ### Datos
 
@@ -1973,7 +1971,7 @@ rentabilidad futura.
   (1/CAPE % y D/P % en XLVI).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-prima-plazo-riesgo.md`,
-  `2026-12-13-small-value-petroleo.md` — cifras contra
+  `2026-12-13-small-value-petroleo.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 12; `make test` incluye test/validate de la ola 12.
@@ -2021,7 +2019,7 @@ Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED y
   Shiller son fuentes adicionales.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -2121,7 +2119,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -2173,10 +2171,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 13 — amplitud laboral, SLOOS, equiponderado, cobre/oro (2026-12-13, solo local, sin push)
+## Ola 13, amplitud laboral, SLOOS, equiponderado, cobre/oro (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -2251,7 +2249,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dependencias nuevas. Gráficas de una sola unidad por eje.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-amplitud-laboral-sloos.md`,
-  `2026-12-13-equiponderado-cobre-oro.md` — cifras contra
+  `2026-12-13-equiponderado-cobre-oro.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 13; `make test` incluye test/validate de la ola 13.
@@ -2297,7 +2295,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -2397,7 +2395,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -2449,10 +2447,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 14 — hogares, manufactura sin ISM, carry del peso, VVIX/SKEW (2026-12-13, solo local, sin push)
+## Ola 14, hogares, manufactura sin ISM, carry del peso, VVIX/SKEW (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -2528,7 +2526,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dependencias nuevas. Gráficas de una sola unidad por eje.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-hogares-manufactura.md`,
-  `2026-12-13-carry-mxn-colas.md` — cifras contra
+  `2026-12-13-carry-mxn-colas.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 14; `make test` incluye test/validate de la ola 14.
@@ -2573,7 +2571,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -2673,7 +2671,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -2725,10 +2723,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 15 — fiscal, comercio/pass-through, energía limpia, bono-acción (2026-12-13, solo local, sin push)
+## Ola 15, fiscal, comercio/pass-through, energía limpia, bono-acción (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -2802,7 +2800,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dependencias nuevas. Gráficas de una sola unidad por eje.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-fiscal-comercio.md`,
-  `2026-12-13-energia-limpia-correlacion.md` — cifras contra
+  `2026-12-13-energia-limpia-correlacion.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 15; `make test` incluye test/validate de la ola 15.
@@ -2848,7 +2846,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -2948,7 +2946,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -3000,10 +2998,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 16 — productividad, liquidez, asequibilidad, rendimientos DE/JP (2026-12-13, solo local, sin push)
+## Ola 16, productividad, liquidez, asequibilidad, rendimientos DE/JP (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -3092,7 +3090,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   (la renumeración lo dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-productividad-liquidez.md`,
-  `2026-12-13-asequibilidad-rendimientos.md` — cifras contra
+  `2026-12-13-asequibilidad-rendimientos.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 16; `make test` incluye test/validate de la ola 16.
@@ -3141,7 +3139,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -3241,7 +3239,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -3293,10 +3291,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 17 — crédito al consumo, beneficios, deuda emergente, bitcoin (2026-12-13, solo local, sin push)
+## Ola 17, crédito al consumo, beneficios, deuda emergente, bitcoin (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -3391,7 +3389,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-credito-beneficios.md`,
-  `2026-12-13-emergente-bitcoin.md` — cifras contra
+  `2026-12-13-emergente-bitcoin.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 17; `make test` incluye test/validate de la ola 17.
@@ -3437,7 +3435,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -3537,7 +3535,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -3589,10 +3587,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 18 — ahorro, inventarios, municipales, high yield vs IG (2026-12-13, solo local, sin push)
+## Ola 18, ahorro, inventarios, municipales, high yield vs IG (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -3671,7 +3669,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-ahorro-inventarios.md`,
-  `2026-12-13-municipales-high-yield.md` — cifras contra
+  `2026-12-13-municipales-high-yield.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 18; `make test` incluye test/validate de la ola 18.
@@ -3717,7 +3715,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -3817,7 +3815,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -3869,10 +3867,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 19 — NFCI, Phillips salarial, mineras de oro, SCHD vs SPY (2026-12-13, solo local, sin push)
+## Ola 19, NFCI, Phillips salarial, mineras de oro, SCHD vs SPY (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -3947,7 +3945,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-condiciones-phillips.md`,
-  `2026-12-13-mineras-schd.md` — cifras contra
+  `2026-12-13-mineras-schd.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 19; `make test` incluye test/validate de la ola 19.
@@ -3994,7 +3992,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -4094,7 +4092,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -4146,10 +4144,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 20 — PIB/GDPNow, Michigan, XLF/XLK ante tipos, cuota de letras (2026-12-13, solo local, sin push)
+## Ola 20, PIB/GDPNow, Michigan, XLF/XLK ante tipos, cuota de letras (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -4160,7 +4158,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   CPILFESL, DGS10/DGS2 (→2026-12-10), FEDFUNDS y USREC responden
   en fredgraph.csv sin clave. Letras: las series de deuda total
   FYGFDPUN/GFDEBTN/FDHBPIN responden pero no separan letras; la
-  Z.1 sí — BOGZ1FL313161110Q (letras negociables) y
+  Z.1 sí, BOGZ1FL313161110Q (letras negociables) y
   BOGZ1FL313161275Q (resto negociable) trimestrales 1945→2026-07,
   cuota = letras/(letras+resto). Sin serie FRED verificada de
   buyback: no se finge, se publica la cuota (pivote parcial a la
@@ -4235,7 +4233,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-pib-michigan.md`,
-  `2026-12-13-bancos-letras.md` — cifras contra
+  `2026-12-13-bancos-letras.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 20; `make test` incluye test/validate de la ola 20.
@@ -4283,7 +4281,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -4383,7 +4381,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -4435,10 +4433,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 21 — Grupo de control/PCE, confianza sin NFIB, XLU ante tipos, VYMI vs VXUS (2026-12-13, solo local, sin push)
+## Ola 21, Grupo de control/PCE, confianza sin NFIB, XLU ante tipos, VYMI vs VXUS (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -4512,7 +4510,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   riesgos se ajustó a XCIII (mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-ventas-confianza.md`,
-  `2026-12-13-utilities-vymi.md` — cifras contra outputs/*.json,
+  `2026-12-13-utilities-vymi.md`, cifras contra outputs/*.json,
   con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 21; `make test` incluye test/validate de la ola 21.
@@ -4561,7 +4559,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -4661,7 +4659,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -4713,10 +4711,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 22 — JOLTS, amplitud IPC, PAVE/IGF, MTUM vs QUAL (2026-12-13, solo local, sin push)
+## Ola 22, JOLTS, amplitud IPC, PAVE/IGF, MTUM vs QUAL (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -4790,7 +4788,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   (la renumeración lo dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-jolts-amplitud.md`,
-  `2026-12-13-infraestructura-momentum-calidad.md` — cifras
+  `2026-12-13-infraestructura-momentum-calidad.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 22; `make test` incluye test/validate de la ola 22.
@@ -4836,7 +4834,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -4936,7 +4934,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -4988,10 +4986,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 23 — capex core, pipeline PPI, defensa ITA/XAR, baja vol USMV/SPLV (2026-12-13, solo local, sin push)
+## Ola 23, capex core, pipeline PPI, defensa ITA/XAR, baja vol USMV/SPLV (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -5076,7 +5074,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-capex-pipeline-ppi.md`,
-  `2026-12-13-defensa-baja-volatilidad.md` — cifras contra
+  `2026-12-13-defensa-baja-volatilidad.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 23; `make test` incluye test/validate de la ola 23.
@@ -5125,7 +5123,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -5225,7 +5223,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -5277,10 +5275,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 24 — términos de intercambio, autos, SMH/SOXX + SOXL, DGRO/VIG (2026-12-13, solo local, sin push)
+## Ola 24, términos de intercambio, autos, SMH/SOXX + SOXL, DGRO/VIG (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -5374,7 +5372,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-terminos-autos.md`,
-  `2026-12-13-semiconductores-dgro.md` — cifras contra
+  `2026-12-13-semiconductores-dgro.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 24; `make test` incluye test/validate de la ola 24.
@@ -5423,7 +5421,7 @@ publicación social.
   fuente adicional.
 
 
-## Ola 25 — construcción, e-commerce, CIBR/HACK, IQLT/VIGI (2026-12-13, solo local, sin push)
+## Ola 25, construcción, e-commerce, CIBR/HACK, IQLT/VIGI (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -5514,7 +5512,7 @@ publicación social.
   destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-construccion-ecommerce.md`,
-  `2026-12-13-ciberseguridad-calidad-internacional.md` — cifras
+  `2026-12-13-ciberseguridad-calidad-internacional.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 25; `make test` incluye test/validate de la ola 25.
@@ -5559,7 +5557,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -5659,7 +5657,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -5711,11 +5709,11 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 
-## Ola 26 — inventarios/PIB, duraderos PCE, SKYY/WCLD, QEMM/DGRE (2026-12-13, solo local, sin push)
+## Ola 26, inventarios/PIB, duraderos PCE, SKYY/WCLD, QEMM/DGRE (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -5819,7 +5817,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-inventarios-duraderos.md`,
-  `2026-12-13-nube-calidad-emergente.md` — cifras contra
+  `2026-12-13-nube-calidad-emergente.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 26; `make test` incluye test/validate de la ola 26.
@@ -5846,7 +5844,7 @@ entradas. Sin push (el coordinador agrupa pushes tras aprobación
 de Eduardo): todo queda en local, en cola. Sin dinero ni
 publicación social.
 
-## Ola 27 — ingreso personal, patrimonio Z.1, ROBO/BOTZ, DGRS/XSHD (2026-12-13, solo local, sin push)
+## Ola 27, ingreso personal, patrimonio Z.1, ROBO/BOTZ, DGRS/XSHD (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -5966,7 +5964,7 @@ publicación social.
   checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-ingreso-patrimonio.md`,
-  `2026-12-13-robotica-small-calidad.md` — cifras contra
+  `2026-12-13-robotica-small-calidad.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 27; `make test` incluye test/validate de la ola 27.
@@ -5993,7 +5991,7 @@ entradas. Sin push (el coordinador agrupa pushes tras aprobación
 de Eduardo): todo queda en local, en cola. Sin dinero ni
 publicación social.
 
-## Ola 28 — margen corporativo, inversión empresarial, ARKG/IDNA, XMHQ/DON (2026-12-13, solo local, sin push)
+## Ola 28, margen corporativo, inversión empresarial, ARKG/IDNA, XMHQ/DON (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -6099,7 +6097,7 @@ publicación social.
   sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-margen-inversion.md`,
-  `2026-12-13-genomica-midcap.md` — cifras contra
+  `2026-12-13-genomica-midcap.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 28; `make test` incluye test/validate de la ola 28.
@@ -6126,7 +6124,7 @@ entradas. Sin push (el coordinador agrupa pushes tras aprobación
 de Eduardo): todo queda en local, en cola. Sin dinero ni
 publicación social.
 
-## Ola 29 — ingresos/gasto público, apertura comercial, UFO/ARKX, QUAL/SPHQ (2026-12-13, solo local, sin push)
+## Ola 29, ingresos/gasto público, apertura comercial, UFO/ARKX, QUAL/SPHQ (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -6244,7 +6242,7 @@ publicación social.
   dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-gobierno-apertura.md`,
-  `2026-12-13-espacio-calidad-large.md` — cifras contra
+  `2026-12-13-espacio-calidad-large.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 29; `make test` incluye test/validate de la ola 29.
@@ -6290,7 +6288,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 30 — impuestos E/L, precios comercio, cannabis, valor large (2026-12-13, solo local, sin push)
+## Ola 30, impuestos E/L, precios comercio, cannabis, valor large (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -6402,7 +6400,7 @@ publicación social.
   de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-impuestos-precios-comercio.md`,
-  `2026-12-13-cannabis-valor-large.md` — cifras contra
+  `2026-12-13-cannabis-valor-large.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 30; `make test` incluye test/validate de la ola 30.
@@ -6449,7 +6447,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -6549,7 +6547,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -6601,10 +6599,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 31 — impuestos federales, volúmenes comercio, apuestas, crecimiento large (2026-12-13, solo local, sin push)
+## Ola 31, impuestos federales, volúmenes comercio, apuestas, crecimiento large (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -6721,7 +6719,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-impuestos-federales-volumenes-comercio.md`,
-  `2026-12-13-apuestas-crecimiento-large.md` — cifras contra
+  `2026-12-13-apuestas-crecimiento-large.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 31; `make test` incluye test/validate de la ola 31.
@@ -6770,7 +6768,7 @@ publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -6870,7 +6868,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -6922,10 +6920,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 32 — gasto federal, exportaciones netas, esports, mercado total (2026-12-13, solo local, sin push)
+## Ola 32, gasto federal, exportaciones netas, esports, mercado total (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -7041,7 +7039,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-gasto-federal-exportaciones-netas.md`,
-  `2026-12-13-esports-mercado-total.md` — cifras contra
+  `2026-12-13-esports-mercado-total.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de la
   ola 32; `make test` incluye test/validate de la ola 32.
@@ -7094,7 +7092,7 @@ cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -7194,7 +7192,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -7246,10 +7244,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 33 — gasto estatal/local, contribuciones domésticas, cuántica, mercado extendido (2026-12-13, solo local, sin push)
+## Ola 33, gasto estatal/local, contribuciones domésticas, cuántica, mercado extendido (2026-12-13, solo local, sin push)
 
 ### Datos y decisiones
 
@@ -7369,7 +7367,7 @@ ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
   dejaba sin destino; mismo nº de checks).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-gasto-estatal-contribuciones-domesticas.md`,
-  `2026-12-13-cuantica-mercado-extendido.md` — cifras
+  `2026-12-13-cuantica-mercado-extendido.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -7423,7 +7421,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -7523,7 +7521,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -7575,10 +7573,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 34 — composición PCE, inventarios/fija, blockchain, small cap (2026-12-13, solo local, sin push)
+## Ola 34, composición PCE, inventarios/fija, blockchain, small cap (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -7666,7 +7664,7 @@ corte mensual 2026-11 (último cierre 2026-12-11).
   pc/ifx/blk/sml (iv/bc/sc ya usados en secciones previas).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-composicion-pce-inventarios-fija.md`,
-  `2026-12-13-blockchain-smallcap.md` — cifras contra
+  `2026-12-13-blockchain-smallcap.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
   la ola 34; `make test` incluye test/validate de la ola
@@ -7716,7 +7714,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -7816,7 +7814,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -7868,10 +7866,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 35 — detalle servicios PCE, residencial/no residencial, fintech, mid cap (2026-12-13, solo local, sin push)
+## Ola 35, detalle servicios PCE, residencial/no residencial, fintech, mid cap (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -7967,7 +7965,7 @@ ajustado con corte mensual 2026-11 (último cierre
   psd/rni/ftx/mdc (mc ya usado en CXXVII).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-servicios-pce-inversion-residencial.md`,
-  `2026-12-13-fintech-midcap.md` — cifras contra
+  `2026-12-13-fintech-midcap.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
   la ola 35; `make test` incluye test/validate de la ola
@@ -8018,7 +8016,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -8118,7 +8116,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -8170,10 +8168,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 36 — detalle bienes PCE, equipo/IP, seguros, large cap (2026-12-13, solo local, sin push)
+## Ola 36, detalle bienes PCE, equipo/IP, seguros, large cap (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -8274,7 +8272,7 @@ ajustado con corte mensual 2026-11 (último cierre
   pgd/eip/ins/lgc.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-bienes-pce-equipo-ip.md`,
-  `2026-12-13-seguros-largecap.md` — cifras contra
+  `2026-12-13-seguros-largecap.md`, cifras contra
   outputs/*.json, con disclaimer. Calendario actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
   la ola 36; `make test` incluye test/validate de la ola
@@ -8323,7 +8321,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-## Ola 37 — recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
+## Ola 37, recreación/transporte PCE, estructuras, bancos regionales, aristócratas (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 (overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push local).
@@ -8423,7 +8421,7 @@ ajustado con corte mensual 2026-11 (último cierre
   CLXV/CLXVI). Prefijos de id nuevos prt/est/rbn/dva.
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-transporte-estructuras.md`,
-  `2026-12-13-bancos-regionales-aristocratas.md` — cifras
+  `2026-12-13-bancos-regionales-aristocratas.md`, cifras
   contra outputs/*.json, con disclaimer. Calendario
   actualizado.
 - Makefile: `make data` regenera también los 4 scripts de
@@ -8475,10 +8473,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance); FRED es
   fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 38 — comida PCE, IP software/I+D, mercados de capitales, alto dividendo (2026-12-13, solo local, sin push)
+## Ola 38, comida PCE, IP software/I+D, mercados de capitales, alto dividendo (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -8585,8 +8583,7 @@ hasta CLXVI, riesgos CLXVII, tira 132, make test 1584 OK.
   >=132 (la ola 38 amplía a 136).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-comida-pce-ip.md`,
-  `2026-12-13-mercados-capitales-alto-dividendo.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-mercados-capitales-alto-dividendo.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (57–58).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 38; `make test` incluye
@@ -8637,10 +8634,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 39 — salud PCE detalle, equipo detalle, REIT hipotecarios, cash cows (2026-12-13, solo local, sin push)
+## Ola 39, salud PCE detalle, equipo detalle, REIT hipotecarios, cash cows (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -8753,8 +8750,7 @@ hasta CLXX, riesgos CLXXI, tira 136, make test 1622 OK.
   pasa a >=136 (la ola 39 amplía a 140).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-salud-pce-equipo-detalle.md`,
-  `2026-12-13-reit-hipotecarios-cash-cows.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-reit-hipotecarios-cash-cows.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (59–60).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 39; `make test` incluye
@@ -8806,7 +8802,7 @@ local, en cola. Sin dinero ni publicación social.
   FRED es fuente adicional.
 
 
-## Ola 40 — vivienda PCE detalle, estructuras energía/minería, madera, shareholder yield (2026-12-13, solo local, sin push)
+## Ola 40, vivienda PCE detalle, estructuras energía/minería, madera, shareholder yield (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -8917,8 +8913,7 @@ hasta CLXXIV, riesgos CLXXV, tira 140, make test 1660 OK.
   >=140 (la ola 40 amplía a 144).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-vivienda-pce-estructuras-energia.md`,
-  `2026-12-13-madera-shareholder-yield.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-madera-shareholder-yield.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (61–62).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 40; `make test` incluye
@@ -8969,10 +8964,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de inversión
+Análisis y educación únicamente, no es asesoramiento de inversión
 ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 41 — transporte PCE detalle, IP originals, agua, momentum cuantitativo (2026-12-13, solo local, sin push)
+## Ola 41, transporte PCE detalle, IP originals, agua, momentum cuantitativo (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 overnight, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -9079,8 +9074,7 @@ hasta CLXXVIII, riesgos CLXXIX, tira 144, make test 1698 OK.
   >=144 (la ola 41 amplía a 148).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-transporte-pce-ip-originals.md`,
-  `2026-12-13-agua-momentum-cuantitativo.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-agua-momentum-cuantitativo.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (63–64).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 41; `make test` incluye
@@ -9133,7 +9127,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-## Ola 42 — recreación PCE detalle, estructuras oficina/alojamiento, energía limpia, multifactor (2026-12-13, solo local, sin push)
+## Ola 42, recreación PCE detalle, estructuras oficina/alojamiento, energía limpia, multifactor (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 continue 90%, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -9242,8 +9236,7 @@ hasta CLXXXII, riesgos CLXXXIII, tira 148, make test 1736 OK.
   amplía a 152).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-recreacion-pce-estructuras-oficina.md`,
-  `2026-12-13-energia-limpia-multifactor.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-energia-limpia-multifactor.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (65–66).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 42; `make test` incluye
@@ -9294,10 +9287,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 43 — finanzas PCE detalle, estructuras salud/educación, China internet, foso ancho (2026-12-13, solo local, sin push)
+## Ola 43, finanzas PCE detalle, estructuras salud/educación, China internet, foso ancho (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 continue 90%, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -9416,8 +9409,7 @@ hasta CLXXXVI, riesgos CLXXXVII, tira 152, make test 1774 OK.
   amplía a 156).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-finanzas-pce-estructuras-salud-educacion.md`,
-  `2026-12-13-china-internet-foso-ancho.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-china-internet-foso-ancho.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (67–68).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 43; `make test` incluye
@@ -9468,10 +9460,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 44 — otros servicios PCE, energía/comunicación, China amplia, dividendo calidad (2026-12-13, solo local, sin push)
+## Ola 44, otros servicios PCE, energía/comunicación, China amplia, dividendo calidad (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 continue 90%, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -9592,8 +9584,7 @@ cifras/fechas/fuentes/disclaimers intactos).
   amplía a 160).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-otros-servicios-pce-estructuras-energia-comunicacion.md`,
-  `2026-12-13-china-amplia-dividendo-calidad.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-china-amplia-dividendo-calidad.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (69–70).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 44; `make test` incluye
@@ -9649,10 +9640,10 @@ dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 45 — PCE sin fines de lucro, alojamiento/salud, India, VIG/VYM (2026-12-13, solo local, sin push)
+## Ola 45, PCE sin fines de lucro, alojamiento/salud, India, VIG/VYM (2026-12-13, solo local, sin push)
 
 Autorización: Eduardo 2026-12-13 continue 90%, sin dinero, sin
 publicación social, sin datos fabricados, sin push (local).
@@ -9773,8 +9764,7 @@ humanizada y lote histórico (29 titulares + 12 intros del
   >=160 (la ola 45 amplía a 164).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-npish-pce-estructuras-alojamiento-salud.md`,
-  `2026-12-13-india-vig-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-india-vig-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (71–72).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 45; `make test` incluye
@@ -9831,10 +9821,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 46 — 2026-12-13 (local, sin push)
+## Ola 46-2026-12-13 (local, sin push)
 
 Estado al empezar: secciones hasta CLXXXXVIII, riesgos
 CLXXXXIX, tira 164, make test 1897 OK, polish 42.
@@ -9963,8 +9953,7 @@ humanizada y lote histórico (24 titulares + 12 intros del
   amplía a 168).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-social-religioso-pce-estructuras-oficina-salud.md`,
-  `2026-12-13-japon-ewj-dxj-hdv-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-japon-ewj-dxj-hdv-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (73–74).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 46; `make test` incluye
@@ -10023,10 +10012,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 47 — 2026-12-13 (local, sin push)
+## Ola 47-2026-12-13 (local, sin push)
 
 Estado al empezar: secciones hasta CCII, riesgos
 CCIII, tira 168, make test 1939 OK, polish 43.
@@ -10162,8 +10151,7 @@ humanizada y lote histórico (24 titulares + 12 intros del
   amplía a 172).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-profesional-pce-estructuras-comercial-otras.md`,
-  `2026-12-13-alemania-ewg-hezu-spyd-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-alemania-ewg-hezu-spyd-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (75–76).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 47; `make test` incluye
@@ -10222,10 +10210,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 48 — 2026-12-13 (local, sin push)
+## Ola 48-2026-12-13 (local, sin push)
 
 Estado al empezar: secciones hasta CCVI, riesgos
 CCVII, tira 172, make test 1982 OK, polish 44.
@@ -10371,8 +10359,7 @@ siempre sin romper URLs.
   amplía a 176).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-comunicacion-pce-estructuras-manufactura-comercial.md`,
-  `2026-12-13-reino-unido-ewu-flgb-div-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-reino-unido-ewu-flgb-div-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (77–78).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 48; `make test` incluye
@@ -10438,10 +10425,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 49 — 2026-12-13 (local, sin push)
+## Ola 49-2026-12-13 (local, sin push)
 
 Autorización: Eduardo, seguir hasta consumir el 90% de
 la reserva de tokens; nada que cueste dinero, sin
@@ -10587,8 +10574,7 @@ CCXI, tira de 176 entradas, polish 45, rutas limpias
   amplía a 180).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-educacion-pce-estructuras-mineria-manufactura.md`,
-  `2026-12-13-australia-ewa-flau-pey-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-australia-ewa-flau-pey-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (79–80).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 49; `make test` incluye
@@ -10652,10 +10638,10 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
-## Ola 50 — 2026-12-13 (local, sin push)
+## Ola 50-2026-12-13 (local, sin push)
 
 Autorización: Eduardo, seguir hasta consumir el 90% de
 la reserva de tokens; nada que cueste dinero, sin
@@ -10808,8 +10794,7 @@ CCXV, tira de 180 entradas, polish 46, rutas limpias
   amplía a 184).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-seguro-salud-pce-estructuras-energia-manufactura.md`,
-  `2026-12-13-canada-ewc-flca-fvd-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-canada-ewc-flca-fvd-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (81–82).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 50; `make test` incluye
@@ -10876,7 +10861,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Ola 51 (2026-12-13): hospitales PCE, alojamiento/manufactura, Taiwán, RDVY/VYM
@@ -11000,8 +10985,7 @@ RDVY/VYM nuevo. Común Taiwán y RDVY/VYM sin GFC.
   amplía a 188).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-hospitales-pce-estructuras-alojamiento-manufactura.md`,
-  `2026-12-13-taiwan-ewt-fltw-rdvy-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-taiwan-ewt-fltw-rdvy-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (83–84).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 51; `make test` incluye
@@ -11068,7 +11052,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Ola 52 (2026-12-13): médicos PCE, salud/manufactura, México, REGL/VYM
@@ -11165,8 +11149,7 @@ push: todo en local.
   tira pasa a >=188 (la ola 52 amplía a 192).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-medicos-pce-estructuras-salud-manufactura.md`,
-  `2026-12-13-mexico-eww-flmx-regl-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-mexico-eww-flmx-regl-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (85–86).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 52; `make test` incluye
@@ -11233,7 +11216,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Ola 53 (2026-12-13): residencias PCE, educación/manufactura, Singapur, SMDV/VYM
@@ -11335,8 +11318,7 @@ push: todo en local.
   amplía a 196).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-residencias-pce-estructuras-educacion-manufactura.md`,
-  `2026-12-13-singapur-ews-asea-smdv-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-singapur-ews-asea-smdv-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (87–88).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 53; `make test` incluye
@@ -11404,7 +11386,7 @@ local, en cola. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Ola 54 (2026-12-13): dental PCE, educación/comercial, Tailandia, SDOG/VYM
@@ -11507,8 +11489,7 @@ explícita (el remoto sigue en la ola 2).
   amplía a 200).
 - Borradores sociales (NO publicados):
   `content/drafts/2026-12-13-dental-pce-estructuras-educacion-comercial.md`,
-  `2026-12-13-tailandia-thd-asea-sdog-vym.md`
-  — cifras contra outputs/*.json, con disclaimer.
+  `2026-12-13-tailandia-thd-asea-sdog-vym.md`, cifras contra outputs/*.json, con disclaimer.
   Calendario actualizado (89–90).
 - Makefile: `make data` regenera también los 4
   scripts de la ola 54; `make test` incluye
@@ -11574,7 +11555,7 @@ local. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Ola 55 (2026-12-13): electricidad PCE, educación/energía, Indonesia, DHS/VYM
@@ -11715,7 +11696,7 @@ local. Sin dinero ni publicación social.
 - Un solo proveedor de precios (Yahoo vía yfinance);
   FRED es fuente adicional.
 
-Análisis y educación únicamente — no es asesoramiento de
+Análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad futura.
 
 ## Cierre wave 3 + secciones + polish (2026-12-13)

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Concentración de cartera (ola 4) — matemática pura sobre pesos.
+"""Concentración de cartera (ola 4), matemática pura sobre pesos.
 
 HHI = suma de pesos^2 (pesos normalizados a 1). Número efectivo de
 posiciones = 1/HHI. Entropía normalizada = H / log(n). El sitio deja
 al lector mover pesos ilustrativos (etiquetados como tales, sin datos
 de ninguna cartera real) y valida su JS contra esta referencia.
 Ignora correlaciones: dos posiciones muy correlacionadas concentran
-más de lo que dice el HHI — límite declarado en el sitio.
+más de lo que dice el HHI, límite declarado en el sitio.
 
 Uso: python risk/concentration.py
 """

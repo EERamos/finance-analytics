@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 24 — términos de intercambio (CIV),
+/* Finance Analytics ola 24, términos de intercambio (CIV),
    ventas de autos vs consumidor (CV), semiconductores SMH/SOXX
    y piezas de SOXL (CVI) y crecimiento de dividendo DGRO/VIG
    (CVII). Datos reales FRED/yfinance; escenarios = consulta de
@@ -93,7 +93,7 @@
       `<tr><td>${b.bucket}</td><td>${fmt(b.months, 0)}</td>` +
       `<td>${fmt(b.cpi_fwd12_median_pct, 1)}%</td>` +
       `<td class="${cls(b.cpi_chg12_median_pp)}">${signed(b.cpi_chg12_median_pp, 1)} pp</td>` +
-      `<td>${b.dollar_fwd12_median_pct === null ? "—" : signed(b.dollar_fwd12_median_pct, 1) + "%"}</td>` +
+      `<td>${b.dollar_fwd12_median_pct === null ? "-" : signed(b.dollar_fwd12_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("tt-era-table").querySelector("tbody").innerHTML =
     TT.eras.map(e =>

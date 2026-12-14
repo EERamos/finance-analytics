@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 41 (ola 44) — interacción editorial sin tocar números:
+/* Polish 41 (ola 44), interacción editorial sin tocar números:
    tema claro/oscuro persistente, ticker con cifras reales de la
    tira de edición (pausable), contadores derivados del DOM,
    count-up del hero, draw-in de gráficas al entrar, descarga
@@ -20,7 +20,7 @@
     return head + "\n" + rows.join("\n") + "\n";
   }
   function tickerItems(stripTexts) {
-    return stripTexts.filter(t => t && t.trim() && t.trim() !== "—");
+    return stripTexts.filter(t => t && t.trim() && t.trim() !== "-");
   }
   function countUpValue(from, to, t) {
     const e = 1 - Math.pow(1 - t, 3);

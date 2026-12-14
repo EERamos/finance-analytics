@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Rotación sectorial XLP (consumo defensivo) vs XLK (tecnología).
 
-Mide —no predice— la fuerza relativa: ratio XLK/XLP, retornos rodantes de
+Mide -no predice- la fuerza relativa: ratio XLK/XLP, retornos rodantes de
 12 meses, correlación rodante, drawdowns y tabla por año calendario.
 Datos: misma caché/fuente que soxl_timing.py (yfinance, ajustados).
-Análisis/educación únicamente — no es asesoramiento de inversión.
+Análisis/educación únicamente, no es asesoramiento de inversión.
 Uso: python strategies/sector_rotation.py
 """
 from __future__ import annotations

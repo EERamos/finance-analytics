@@ -1,4 +1,4 @@
-# Borrador — Robótica con beta y yield small que se paga en precio (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Robótica con beta y yield small que se paga en precio (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

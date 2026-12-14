@@ -1,4 +1,4 @@
-# Borrador — TIPS y breakeven de inflación (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, TIPS y breakeven de inflación (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -11,7 +11,7 @@
 El mercado de bonos, en tres números (10 años, FRED, 2026-12-10):
 
 • Nominal: 4.93%
-• Real (TIPS): 2.80% — percentil 99 desde 2003
+• Real (TIPS): 2.80%, percentil 99 desde 2003
 • Breakeven de inflación: 2.13%
 
 Traducción: si la inflación media de la próxima década supera el

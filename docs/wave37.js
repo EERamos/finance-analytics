@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 37 — recreación/transporte PCE
+/* Finance Analytics ola 37, recreación/transporte PCE
    (CLXIII, salud/vivienda en CLV, bienes en CLIX),
    estructuras manufactura contra comercial (CLXIV,
    equipo/IP en CLX), bancos regionales KRE contra IAT
@@ -95,7 +95,7 @@
   $("prt-bucket-table").querySelector("tbody").innerHTML =
     PR.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("prt-era-table").querySelector("tbody").innerHTML =
     PR.eras.map(e =>
@@ -173,7 +173,7 @@
     ES.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("est-era-table").querySelector("tbody").innerHTML =
     ES.eras.map(e =>
@@ -251,7 +251,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("rbn-era-table").querySelector("tbody").innerHTML =
     RB.eras.map(e =>
       `<tr><td>${e.era}</td>` +
@@ -328,7 +328,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("dva-era-table").querySelector("tbody").innerHTML =
     DV.eras.map(e =>
       `<tr><td>${e.era}</td>` +

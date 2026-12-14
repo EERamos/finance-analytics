@@ -1,4 +1,4 @@
-# Borrador — Defensa ITA/XAR y baja volatilidad USMV/SPLV (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Defensa ITA/XAR y baja volatilidad USMV/SPLV (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

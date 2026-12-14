@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 10 — regímenes de inflación (XXXVI), dólar
+/* Finance Analytics ola 10, regímenes de inflación (XXXVI), dólar
    DXY (XXXVII), prima de volatilidad a fondo (XXXVIII) y convexidad/
    inmunización modelo (XXXIX). Datos reales FRED + yfinance; el modelo
    de bonos se etiqueta como tal. Validado en tests/validate_wave10.js. */
@@ -282,7 +282,7 @@
     `Con VIX en el quintil alto la prima mediana fue mayor (${signed(q5.premium_median_pp, 1)} pp ` +
     `contra ${signed(q1.premium_median_pp, 1)} pp en calma) y SPY rindió después una mediana de ` +
     `${signed(q5.spy_fwd21_median_pct, 1)}% en 21 sesiones: el miedo caro suele ser miedo ` +
-    `exagerado — hasta que no. UVXY convirtió 1 en prácticamente 0 ` +
+    `exagerado, hasta que no. UVXY convirtió 1 en prácticamente 0 ` +
     `(CAGR ${fmt(uvxy.cagr_pct, 0)}%): el decay de futuros paga la prima del otro lado. ` +
     `SVXY subió el ${fmt(svxy.pct_days_up, 0)}% de los días y aun así su drawdown fue ` +
     `${fmt(svxy.max_dd_pct, 0)}%. Frecuencia no es seguridad. ` +
@@ -305,7 +305,7 @@
     `de ceros 2a+30a (misma duración ${fmt(imm.duration_barbell, 0)}, convexidad ` +
     `${fmt(imm.convexity_barbell, 0)} contra ${fmt(imm.convexity_bullet, 0)} del bullet) ` +
     `deja superávit de ${signed(par100.surplus_barbell, 2)} por 100 ante +100 pb ` +
-    `paralelos — pero un empinamiento (2a −100, 30a +100) lo deja en ` +
+    `paralelos, pero un empinamiento (2a −100, 30a +100) lo deja en ` +
     `${fmt(steep.surplus_barbell, 2)}: la inmunización protege del nivel, no de la forma.`;
   $("conv-numbers").innerHTML = [
     ["Tesoro 10a nominal", fmt(CONV.curve.nominal[2].yield_pct, 2) + "%", ""],

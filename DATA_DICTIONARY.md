@@ -1,4 +1,4 @@
-# Diccionario de datos — Finance Analytics
+# Diccionario de datos, Finance Analytics
 
 Qué significa cada campo que publican los scripts. Regla general:
 todo porcentaje va en puntos porcentuales (`cagr_pct: 12.68` = 12.68%),
@@ -134,7 +134,7 @@ script falla en voz alta, nunca inventa datos.
   retorno; JEPI/JEPQ sin GFC.
 - **XXXV Crédito** (`credit_summary.json`): `current`/`stats`
   Moody's BAA10Y/AAA10Y (FRED, desde 1986/1983); `oas` ICE BofA
-  HY/IG/BBB/CCC — solo ~3 años en FRED por licencia, percentiles
+  HY/IG/BBB/CCC, solo ~3 años en FRED por licencia, percentiles
   sobre esa ventana; `forward_*_by_baa_quintile` retorno forward
   mediano/media por quintil del spread Baa en meses con datos
   ETF (solapado); `grid_hyg` HYG 0–40% en la pata de bonos;
@@ -162,7 +162,7 @@ script falla en voz alta, nunca inventa datos.
   SVXY/UVXY/SPY (SVXY −1x hasta feb-2018, −0.5x después);
   `scenario_grid` prima según RV supuesta (aritmética).
 - **XXXIX Convexidad/inmunización** (`convexity_summary.json`):
-  MODELO etiquetado — `curve` rendimientos reales FRED
+  MODELO etiquetado, `curve` rendimientos reales FRED
   DGS2/5/10/30 y DFII5/10/30 al corte; `bonds` par hipotéticos
   (duración Macaulay/modificada, convexidad, DV01);
   `shock_grid` precio exacto vs duración vs duración+convexidad

@@ -1,4 +1,4 @@
-# Borrador — Lo médico se lleva 85 de cada 100 (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Lo médico se lleva 85 de cada 100 (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

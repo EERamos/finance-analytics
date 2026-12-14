@@ -1,4 +1,4 @@
-# Borrador — Grupo de control/PCE y confianza empresarial (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Grupo de control/PCE y confianza empresarial (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

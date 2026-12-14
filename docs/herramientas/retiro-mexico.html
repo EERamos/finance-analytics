@@ -192,10 +192,10 @@ function pintar(){
   return '<div class="bar-row"><span>'+e.nombre.split(" (")[0]+'</span><div class="bar"><i class="'+e.id+'" style="width:'+(100*e.netoReal/max).toFixed(1)+'%"></i></div><span>'+fmt(e.netoReal)+'</span></div>';}).join("");
  $("tabla").innerHTML="<caption>Detalle por escenario, con tus supuestos</caption><thead><tr><th></th>"+
   r.escenarios.map(function(e){return "<th>"+e.nombre+"</th>"}).join("")+"</tr></thead><tbody>"+
-  [["Tope deducible el primer año",function(e){return e.topeAnio1?fmt(e.topeAnio1):"—"}],
-   ["Deducible el primer año",function(e){return e.deducibleAnio1?fmt(e.deducibleAnio1):"—"}],
-   ["ISR ahorrado el primer año",function(e){return e.beneficioAnio1?fmt(e.beneficioAnio1):"—"}],
-   ["ISR ahorrado acumulado (suma nominal)",function(e){return e.beneficioTotal?fmt(e.beneficioTotal):"—"}],
+  [["Tope deducible el primer año",function(e){return e.topeAnio1?fmt(e.topeAnio1):"-"}],
+   ["Deducible el primer año",function(e){return e.deducibleAnio1?fmt(e.deducibleAnio1):"-"}],
+   ["ISR ahorrado el primer año",function(e){return e.beneficioAnio1?fmt(e.beneficioAnio1):"-"}],
+   ["ISR ahorrado acumulado (suma nominal)",function(e){return e.beneficioTotal?fmt(e.beneficioTotal):"-"}],
    ["Aportado de tu bolsillo",function(e){return fmt(e.aportado)}],
    ["Saldo a los 65, nominal",function(e){return fmt(e.saldoNominal)}],
    ["Impuesto estimado a la salida",function(e){return fmt(e.impuestoSalida)}],

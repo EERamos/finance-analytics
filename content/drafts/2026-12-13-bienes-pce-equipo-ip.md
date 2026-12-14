@@ -1,4 +1,4 @@
-# Borrador — Alimentos en mínimo e IP casi alcanza al equipo (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Alimentos en mínimo e IP casi alcanza al equipo (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

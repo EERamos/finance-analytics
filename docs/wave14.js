@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 14 — balance de hogares (LIV), ciclo
+/* Finance Analytics ola 14, balance de hogares (LIV), ciclo
    manufacturero sin ISM (LV), carry del peso (LVI) y VVIX/SKEW
    (LVII). Datos reales FRED/yfinance; escenarios = consulta de
    tabla o aritmética etiquetada. Validado en tests/validate_wave14.js. */
@@ -47,7 +47,7 @@
     `al ${hc.card_delinq.asof.slice(0, 7)} (percentiles ${fmt(hc.mort_delinq.percentile, 0)} y ` +
     `${fmt(hc.card_delinq.percentile, 0)}). Pero ojo con el timing: en las recesiones desde 1991 ` +
     `la morosidad hipotecaria tocó techo <em>después</em> del inicio en ` +
-    `${fmt(hc.mort_peak_after_start, 0)} de ${fmt(hc.recessions_since_1991, 0)} casos — confirma ` +
+    `${fmt(hc.mort_peak_after_start, 0)} de ${fmt(hc.recessions_since_1991, 0)} casos, confirma ` +
     `el daño, no lo anticipa con reloj.`;
   numbers("hh-numbers", [
     ["TDSP", fmt(hc.tdsp.current_pct, 1) + "% ingreso", ""],
@@ -105,7 +105,7 @@
   const mc = MF.current;
   const leadBest = MF.lead_lag.reduce((a, b) => b.corr > a.corr ? b : a);
   $("mf-intro").innerHTML =
-    `El ISM manufacturero (NAPM) ya no está en FRED — serie retirada, verificado — así que ` +
+    `El ISM manufacturero (NAPM) ya no está en FRED, serie retirada, verificado, así que ` +
     `esto usa proxies sin disfraz: producción manufacturera (IPMAN) ` +
     `<strong>${signed(mc.ipman_yoy_pct, 1)}% interanual</strong> al ${mc.ipman_asof.slice(0, 7)} ` +
     `(percentil ${fmt(mc.ipman_yoy_percentile, 0)}), utilización de capacidad ` +
@@ -113,7 +113,7 @@
     `${fmt(mc.tcu_median_pct, 0)}%) y pedidos de duraderos ${signed(mc.dgorder_yoy_pct, 1)}% ` +
     `interanual (media 3m, nominal y volátil). Fábrica tibia, no en contracción. Y el forward ` +
     `desmiente el relato simple: la correlación IPMAN–SPY es ${fmt(mc.corr_ip_yoy_spy_same12, 2)} ` +
-    `contemporánea a 12 meses pero ${fmt(mc.corr_ip_yoy_spy_fwd12, 2)} hacia adelante — el ` +
+    `contemporánea a 12 meses pero ${fmt(mc.corr_ip_yoy_spy_fwd12, 2)} hacia adelante, el ` +
     `mercado se mueve <em>antes</em> que la fábrica (corr. máxima con rezago de ` +
     `${fmt(leadBest.lag_months, 0)} meses, es decir, SPY adelantando).`;
   numbers("mf-numbers", [
@@ -227,7 +227,7 @@
       `<td>${fmt(e.pct_months_positive, 0)}%</td></tr>`).join("");
   $("carry-facts").textContent =
     `Enlace con SPY en MXN (sección XVIII): corr(carry mensual, SPY) ` +
-    `${fmt(cc.corr_carry_spy, 2)} — el carry cae cuando cae la bolsa (carry mediano ` +
+    `${fmt(cc.corr_carry_spy, 2)}, el carry cae cuando cae la bolsa (carry mediano ` +
     `${fmt(cc.carry_median_spy_down_pct, 2)}% en meses negativos de SPY y ` +
     `${fmt(cc.carry_median_spy_worst_decile_pct, 2)}% en su peor decil): no diversifica el ` +
     `riesgo que duele. En ${fmt(cc.months_fx_loss_gt_carry, 0)} de ${fmt(cc.months, 0)} meses la ` +

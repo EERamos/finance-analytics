@@ -46,9 +46,9 @@ vs su media de 200 días · movimiento diario medio
 <a href="earnings-semis.html">Radar de earnings</a></p></div>
 <div class="card"><h2>Metas (por definir contigo)</h2>
 <table><tr><th>Meta</th><th>Objetivo</th><th>Avance</th></tr>
-<tr><td><i>Placeholder</i> — ej. fondo de emergencia</td><td>—</td><td>—</td></tr>
-<tr><td><i>Placeholder</i> — ej. aportación mensual GBM</td><td>—</td><td>—</td></tr>
-<tr><td><i>Placeholder</i> — ej. publicar 1 video/semana</td><td>—</td><td>—</td></tr></table>
+<tr><td><i>Placeholder</i>, ej. fondo de emergencia</td><td>-</td><td>-</td></tr>
+<tr><td><i>Placeholder</i>, ej. aportación mensual GBM</td><td>-</td><td>-</td></tr>
+<tr><td><i>Placeholder</i>, ej. publicar 1 video/semana</td><td>-</td><td>-</td></tr></table>
 <p><small>Espacios reservados, sin cifras inventadas. Dime tus metas y los lleno.</small></p></div>"""
 (DOCS / "tablero.html").write_text(page("Mi tablero", body))
 
@@ -77,8 +77,8 @@ eventos.sort(key=lambda e: e["fecha"])
      "eventos": eventos}, indent=2, ensure_ascii=False))
 erows = "".join(
     f"<tr><td><b>{e['fecha']}</b></td><td>{e['ticker']} · {e['nombre']}</td>"
-    f"<td>{('EPS cons. $%.2f' % e['eps_consenso']) if e['eps_consenso'] else '—'}</td>"
-    f"<td>{('Ingresos cons. $%.1f mil M' % (e['ingresos_consenso_usd']/1e9)) if e['ingresos_consenso_usd'] else '—'}</td></tr>"
+    f"<td>{('EPS cons. $%.2f' % e['eps_consenso']) if e['eps_consenso'] else '-'}</td>"
+    f"<td>{('Ingresos cons. $%.1f mil M' % (e['ingresos_consenso_usd']/1e9)) if e['ingresos_consenso_usd'] else '-'}</td></tr>"
     for e in eventos)
 body = f"""<h1>Radar de earnings: semiconductores</h1>
 <p>Las próximas fechas que mueven a SOXL, en un solo lugar. Corte de consulta:

@@ -44,7 +44,7 @@ const D=window.FIBRAS_DATA;
 const names={...D.labels,EW_FIBRAS:'Canasta 4 FIBRAs (EW)'};
 const order=['EW_FIBRAS','FIBRAPL14.MX','FUNO11.MX','FMTY14.MX','DANHOS13.MX','NAFTRACISHRS.MX'];
 document.getElementById('tabla').innerHTML='<table><thead><tr><th>Serie</th><th>Múltiplo</th><th>CAGR</th><th>Volatilidad</th><th>Peor caída</th><th>Sharpe (rf=0)</th><th>Corr. vs IPC</th></tr></thead><tbody>'+
- order.map(k=>{const s=D.stats[k];const c=k==='EW_FIBRAS'?D.corr_ew_naf:(D.corr_with_naf[k]??'—');
+ order.map(k=>{const s=D.stats[k];const c=k==='EW_FIBRAS'?D.corr_ew_naf:(D.corr_with_naf[k]??'-');
  return `<tr><td>${names[k]}</td><td>${s.multiple}×</td><td>${s.cagr_pct}%</td><td>${s.vol_pct}%</td><td>${s.max_dd_pct}%</td><td>${s.sharpe0}</td><td>${c}</td></tr>`}).join('')+'</tbody></table>';
 const c=document.getElementById('chart'),x=c.getContext('2d'),W=c.width,H=c.height,p=56;
 const all=order.flatMap(k=>D.series[k]),ymax=Math.max(...all)*1.05;

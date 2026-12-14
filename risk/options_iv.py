@@ -2,11 +2,11 @@
 """Estructura temporal del VIX + payoffs de opciones (matemática pura).
 
 Datos reales: yfinance (Yahoo Finance), niveles de cierre de ^VIX9D (9d),
-^VIX (30d), ^VIX3M (3m) y ^VIX6M (6m) — volatilidad implícita del S&P 500
+^VIX (30d), ^VIX3M (3m) y ^VIX6M (6m), volatilidad implícita del S&P 500
 a distintos plazos. Caché gitignored data/cache_vix_term.csv; --refresh
 fuerza descarga. Los payoffs (call/put/straddle largos) no usan datos:
 son la fórmula de vencimiento, validada aquí contra docs/wave3.js.
-Análisis/educación — no es asesoramiento de inversión.
+Análisis/educación, no es asesoramiento de inversión.
 
 Uso: python risk/options_iv.py [--refresh]
 """

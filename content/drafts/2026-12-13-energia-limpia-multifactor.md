@@ -1,4 +1,4 @@
-# Borrador — Beta limpia sin retorno y beta con tilts (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Beta limpia sin retorno y beta con tilts (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

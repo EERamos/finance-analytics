@@ -1,4 +1,4 @@
-# Borrador — Desempleo/Sahm y vivienda (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Desempleo/Sahm y vivienda (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -16,7 +16,7 @@ laboral. Pero las nóminas crecen 47k/mes (media 3m) frente a
 
 La regla de Sahm marcó 14 episodios desde 1959; 12 coincidieron
 con recesión NBER. Las falsas alarmas: 1976 y 2024. Útil, no
-oráculo — y la NBER fecha ex post.
+oráculo, y la NBER fecha ex post.
 
 Vivienda: inicios 1,309k SAAR (+2.8% i.a.) pero permisos
 1,297k (−8.5% i.a.). El máximo histórico de inicios no es 2006:

@@ -1,4 +1,4 @@
-# Borrador — REITs/commodities e híbridos en un 60/40 (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, REITs/commodities e híbridos en un 60/40 (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -15,7 +15,7 @@ Meter «diversificadores» en un 60/40, medido (2006 → 2026):
 • +10% DBC (commodities): 4.54×, 7.53%, Sharpe 0.71, DD −35.1%
 
 VNQ solo: beta 1.11, DD −73.1%, y en la GFC −69.3% (SPY −55.2%).
-DBC solo: CAGR 1.96% — el roll de futuros se come el spot. Su único
+DBC solo: CAGR 1.96%, el roll de futuros se come el spot. Su único
 trabajo claro: 2021–2022, +68.7% contra AGG −14.6%.
 
 ¿Y los híbridos? CWB (convertibles) CAGR 10.44% desde 2009 con

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Momentum sectorial mensual (ola 5) — datos reales, costes y fragilidad.
+"""Momentum sectorial mensual (ola 5), datos reales, costes y fragilidad.
 
 Universo: los 11 ETF sectoriales SPDR. Nueve existen desde 1998-12-22;
 XLRE (2015) y XLC (2018) se incorporan solo cuando acumulan la historia

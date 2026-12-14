@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 2 — drawdowns, correlaciones en crisis, prima de
+/* Finance Analytics ola 2, drawdowns, correlaciones en crisis, prima de
    volatilidad. Todos los números vienen de drawdown-data.js,
    correlation-data.js y vol-data.js (Python: risk/*.py). */
 (function () {
@@ -28,7 +28,7 @@
     `${fmt(spy.longest_episode.years_underwater)} años con una caída de ${fmt(spy.longest_episode.depth_pct)}%. ` +
     `XLP, el «defensivo», cayó ${fmt(xlp.max_drawdown_pct)}% en su peor episodio. Y SOXL: ` +
     `<strong>${fmt(soxl.max_drawdown_pct)}%</strong> (${soxlWorst.peak_date} → ${soxlWorst.trough_date}), ` +
-    `recuperado el ${soxlWorst.recovery_date} tras ${fmt(soxlWorst.years_underwater)} años — desde el valle ` +
+    `recuperado el ${soxlWorst.recovery_date} tras ${fmt(soxlWorst.years_underwater)} años, desde el valle ` +
     `hacía falta subir <strong>+${fmt(soxlWorst.gain_needed_from_trough_pct, 0)}%</strong> solo para empatar. ` +
     `Al corte (${DD.cutoff}) SPY está ${fmt(spy.current_dd_pct)}% bajo su máximo y SOXL ${fmt(soxl.current_dd_pct)}%.`;
 
@@ -152,11 +152,11 @@
     `el VIX mediano fue <strong>${fmt(VO.vix.median)}</strong> y la volatilidad realizada de SPY en las ` +
     `21 sesiones siguientes quedó por debajo el <strong>${fmt(prem.pct_time_positive, 0)}%</strong> de los días: ` +
     `prima ex post mediana de <strong>+${fmt(prem.median)} puntos</strong> (media +${fmt(prem.mean)}). ` +
-    `Esa prima es el «sueldo» de quien vende volatilidad — y se paga con colas: la peor lectura fue ` +
+    `Esa prima es el «sueldo» de quien vende volatilidad, y se paga con colas: la peor lectura fue ` +
     `<strong>${fmt(prem.min)} puntos el ${prem.min_date}</strong> (VIX ${fmt(VO.worst_premium_days[0].vix)} ` +
     `antes del desplome COVID; la RV siguiente fue ${fmt(VO.worst_premium_days[0].rv_fwd)}). ` +
     `Al corte (${VO.cutoff}): VIX ${fmt(VO.vix_now)} vs RV pasada ${fmt(VO.rv_now)}. ` +
-    `Ojo: el VIX es del S&amp;P 500, <strong>no de SOXL</strong> — no hay historia gratuita de IV de SOXL ` +
+    `Ojo: el VIX es del S&amp;P 500, <strong>no de SOXL</strong>, no hay historia gratuita de IV de SOXL ` +
     `(yfinance solo da la cadena vigente), así que SOXL entra solo con su RV realizada: mediana ` +
     `${fmt(VO.soxl_rv.median)}% frente a ${fmt(VO.spy_rv_same_window_median)}% de SPY en el mismo periodo.`;
 

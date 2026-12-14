@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 44 (ola 47) — sigue a polish43 sin tocar números:
+/* Polish 44 (ola 47), sigue a polish43 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola,
    barra de la tira rehecha (buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 47, conteo en vivo y

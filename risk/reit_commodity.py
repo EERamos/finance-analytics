@@ -4,7 +4,7 @@ un 60/40 SPY/AGG. Datos reales yfinance ajustados (retorno total).
 
 Periodo común desde DBC (2006 en Yahoo). VNQ son REIT cotizados:
 renta inmobiliaria listada, pero con beta de bolsa y sensibilidad a
-tipos — no es ladrillo ilíquido tasado. DBC es un ETF de futuros de
+tipos, no es ladrillo ilíquido tasado. DBC es un ETF de futuros de
 materias primas: su retorno mezcla spot, roll yield y colateral, no
 es «el precio de las commodities». Carteras con rebalanceo anual y
 coste 10 pb sobre turnover; sin impuestos (DBC puede tener

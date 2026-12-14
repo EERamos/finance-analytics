@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics — gráficas canvas + controles sobre rejilla precalculada.
+/* Finance Analytics, gráficas canvas + controles sobre rejilla precalculada.
    Todos los números vienen de soxl-data.js / sector-data.js (Python). */
 const D = window.SOXL_DATA, S = window.SECTOR_DATA;
 const $ = (id) => document.getElementById(id);
@@ -193,11 +193,11 @@ function renderHero() {
   $("mast-cutoff").textContent = "Datos hasta " + D.meta.cutoff;
   $("hero-range").textContent = base.start + " → " + base.end;
   $("hero-lede").innerHTML =
-    `Tres filtros —tendencia, liderazgo y calma— revisados cada semana durante ` +
+    `Tres filtros -tendencia, liderazgo y calma- revisados cada semana durante ` +
     `<strong>${fmt((new Date(base.end) - new Date(base.start)) / 31557600000, 1)} años</strong>. ` +
     `La estrategia multiplicó el capital por <strong>${fmt(s.final_multiple, 1)}×</strong> ` +
     `(CAGR ${fmt(s.cagr_pct)}%) frente a ${fmt(b.final_multiple, 1)}× de comprar SOXL y aguantar ` +
-    `y ${fmt(p.final_multiple, 1)}× del S&amp;P 500 — con coste de 10 pb por operación. ` +
+    `y ${fmt(p.final_multiple, 1)}× del S&amp;P 500, con coste de 10 pb por operación. ` +
     `La letra pequeña está justo debajo, en números grandes.`;
   $("verdict-text").innerHTML =
     `El timing <strong>mejoró el múltiplo final</strong> y recortó el peor drawdown ` +
@@ -239,7 +239,7 @@ function renderStats() {
   $("trades-table").querySelector("tbody").innerHTML = c.trades.map((t, i) =>
     `<tr><td>${i + 1}</td><td>${t.signal_date}</td><td>${t.entry_date}</td>` +
     `<td>${fmt(t.entry_price, 2)}</td><td>${t.exit_date || "abierta"}</td>` +
-    `<td>${t.exit_price ? fmt(t.exit_price, 2) : "—"}</td>` +
+    `<td>${t.exit_price ? fmt(t.exit_price, 2) : "-"}</td>` +
     `<td class="${t.return_pct >= 0 ? "pos" : "neg"}">${pct(t.return_pct)}</td></tr>`).join("");
 }
 

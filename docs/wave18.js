@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 18 — ahorro personal (LXXIV), inventarios
+/* Finance Analytics ola 18, ahorro personal (LXXIV), inventarios
    (LXXV), municipales MUB vs AGG (LXXVI) y high yield vs IG
    (LXXVII). Datos reales FRED/yfinance; escenarios = consulta de
    tabla o aritmética etiquetada (base 2019, tramo supuesto, beta).
@@ -46,7 +46,7 @@
     `como aritmética contra la tasa media de 2019 (${fmt(sav.rate_2019_mean_pct, 1)}%), ` +
     `llegó a ${fmt(sav.excess_peak_trn, 1)} billones USD en ` +
     `${sav.excess_peak_date.slice(0, 7)} y hoy queda en ~${fmt(sav.excess_now_trn, 1)}: ` +
-    `con esa base, el colchón se agotó. Otra base, otro titular — por eso se declara.`;
+    `con esa base, el colchón se agotó. Otra base, otro titular, por eso se declara.`;
   numbers("sav-numbers", [
     ["Tasa de ahorro", fmt(sav.rate_pct, 1) + "%", ""],
     ["Mediana desde 1959", fmt(sav.rate_median_pct, 1) + "%", ""],
@@ -102,7 +102,7 @@
     `La tasa baja no anuncia ingreso débil: corr. tasa con ingreso real +12 meses ` +
     `${fmt(sav.corr_rate_rdpi_fwd12, 2)} (${fmt(sav.months, 0)} meses) y el bucket <4% ` +
     `tuvo ingreso real positivo el ${fmt(SAV.buckets[0].rdpi_fwd12_pct_positive, 0)}% de ` +
-    `las veces — ahorrar poco suele ser síntoma de confianza o de precios, no causa. ` +
+    `las veces, ahorrar poco suele ser síntoma de confianza o de precios, no causa. ` +
     `Ahorro en dólares ${fmt(sav.psave_bn_saar, 0)} mil M SAAR sobre ingreso nominal ` +
     `${signed(sav.dspi_yoy_pct, 1)}% i.a. El excedente acumulado desde 2020-03 contra ` +
     `2019 se dibujó ${fmt(sav.excess_drawn_trn, 1)} billones desde su pico: la marea ` +
@@ -210,8 +210,8 @@
       `de MUB (${fmt(mu.mub_dist_yield_pct, 1)}%, exento federal) equivale a un gravable ` +
       `del ${fmt(r.tey_pct, 1)}% (aritmética yield/(1−tramo)), mientras AGG ` +
       `(${fmt(mu.agg_dist_yield_pct, 1)}%) deja ${fmt(r.agg_after_tax_pct, 1)}% tras ` +
-      `impuesto. Ignora impuesto estatal — AGG lleva Tesoros exentos estatales y MUB ` +
-      `puede tributar en tu estado —, AMT y NIIT. No es asesoramiento fiscal.`;
+      `impuesto. Ignora impuesto estatal, AGG lleva Tesoros exentos estatales y MUB ` +
+      `puede tributar en tu estado -, AMT y NIIT. No es asesoramiento fiscal.`;
     return r.tey_pct;
   }
   $("muni-scenario").addEventListener("input", renderMuniScenario);
@@ -262,7 +262,7 @@
     `${signed(hy.hyg.carry_ann_pct, 1)}% anual y precio ${signed(hy.hyg.price_ann_pct, 1)}%; ` +
     `LQD carry ${signed(hy.lqd.carry_ann_pct, 1)}% y precio ` +
     `${signed(hy.lqd.price_ann_pct, 1)}%. Y no es solo crédito: beta a IEF de ` +
-    `${fmt(hy.lqd.beta_ief, 1)} en LQD contra ${fmt(hy.hyg.beta_ief, 1)} en HYG — el IG ` +
+    `${fmt(hy.lqd.beta_ief, 1)} en LQD contra ${fmt(hy.hyg.beta_ief, 1)} en HYG, el IG ` +
     `es duración con spread, el HY es bolsa con cupón (corr. SPY ` +
     `${fmt(hy.hyg.corr_spy, 2)} vs ${fmt(hy.lqd.corr_spy, 2)}).`;
   numbers("hyq-numbers", [

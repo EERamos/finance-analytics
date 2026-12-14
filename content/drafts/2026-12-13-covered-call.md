@@ -1,4 +1,4 @@
-# Borrador — Covered call honesto (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Covered call honesto (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -14,7 +14,7 @@ La distribución no es retorno. QYLD reparte un yield de 13.82%
 volviendo.
 
 Retorno total desde 2013-12-12: QYLD 2.66× (CAGR 7.81%) contra
-QQQ 8.37× (17.76%). Captura mensual: ↑50% / ↓56% — renuncia a más
+QQQ 8.37× (17.76%). Captura mensual: ↑50% / ↓56%, renuncia a más
 subida de la que evita de bajada. Nunca batió a QQQ en ventanas
 de 3 años (0.0%).
 

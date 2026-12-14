@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 32 — gasto federal por función
+/* Finance Analytics ola 32, gasto federal por función
    (CXLIII, flujos ya en CXXIX, impuestos en CXXXIX),
    contribución de exportaciones netas al PIB real (CXLIV,
    apertura CXXX, precios CXXXV, volúmenes CXL), esports
@@ -98,7 +98,7 @@
     FE.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("fe-era-table").querySelector("tbody").innerHTML =
     FE.eras.map(e =>
@@ -178,7 +178,7 @@
     NX.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("nx-era-table").querySelector("tbody").innerHTML =
     NX.eras.map(e =>
@@ -257,7 +257,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("gm-era-table").querySelector("tbody").innerHTML =
     GM.eras.map(e =>
       `<tr><td>${e.era}</td>` +
@@ -331,7 +331,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("tm-era-table").querySelector("tbody").innerHTML =
     TM.eras.map(e =>
       `<tr><td>${e.era}</td>` +

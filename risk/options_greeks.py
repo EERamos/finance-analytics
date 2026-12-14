@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Griegas Black-Scholes (ola 4) — matemática pura, modelo etiquetado.
+"""Griegas Black-Scholes (ola 4), matemática pura, modelo etiquetado.
 
 Sin datos de mercado: precios teóricos de opciones europeas sin
 dividendos bajo Black-Scholes (volatilidad constante, sin fricciones).

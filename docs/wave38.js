@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 38 — comida fuera contra en casa PCE
+/* Finance Analytics ola 38, comida fuera contra en casa PCE
    (CLXVII, en casa ya en CLIX, recreación en CLXIII), IP
    software contra I+D (CLXVIII, equipo/IP en CLX), mercados
    de capitales KCE contra IAI (CLXIX, ninguno en el repo,
@@ -97,8 +97,8 @@
   $("pfd-bucket-table").querySelector("tbody").innerHTML =
     PR.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("pfd-era-table").querySelector("tbody").innerHTML =
     PR.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.quarters, 0)}</td>` +
@@ -173,9 +173,9 @@
   $("ipd-bucket-table").querySelector("tbody").innerHTML =
     ES.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
-      `<td>${b.gdp_fwd4_median_pct === null ? "—" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.gdp_fwd4_median_pct === null ? "-" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("ipd-era-table").querySelector("tbody").innerHTML =
     ES.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.quarters, 0)}</td>` +
@@ -245,7 +245,7 @@
       `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
       `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("cap-era-table").querySelector("tbody").innerHTML =
     RB.eras.map(e =>
       `<tr><td>${e.era}</td><td class="${cls(e.kce_pct)}">${signed(e.kce_pct, 0)}%</td>` +
@@ -269,7 +269,7 @@
     `<strong>${fmt(dv.hdv.multiple, 1)}×, CAGR ${fmt(dv.hdv.cagr_pct, 1)}%</strong> con ` +
     `vol ${fmt(dv.hdv.vol_pct, 1)}%; SPHD (alto dividendo y baja vol) ` +
     `${fmt(dv.sphd.multiple, 1)}×, ${fmt(dv.sphd.cagr_pct, 1)}% con vol ` +
-    `${fmt(dv.sphd.vol_pct, 1)}% — más vol que HDV pese al nombre; SPY (contraste) ` +
+    `${fmt(dv.sphd.vol_pct, 1)}%, más vol que HDV pese al nombre; SPY (contraste) ` +
     `${fmt(dv.spy.cagr_pct, 1)}%. Betas a SPY ${fmt(dv.beta_sphd_spy, 2)}/` +
     `${fmt(dv.beta_hdv_spy, 2)}, corr. SPHD-HDV ${fmt(dv.corr_sphd_hdv, 2)}. Comisiones ` +
     `declaradas SPHD 0,30% y HDV 0,08%; yield de distribución ` +
@@ -317,7 +317,7 @@
       `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
       `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("sph-era-table").querySelector("tbody").innerHTML =
     DV.eras.map(e =>
       `<tr><td>${e.era}</td><td class="${cls(e.sphd_pct)}">${signed(e.sphd_pct, 0)}%</td>` +

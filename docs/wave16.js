@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 16 — productividad y coste laboral (LXIV),
+/* Finance Analytics ola 16, productividad y coste laboral (LXIV),
    dinero y liquidez (LXV), asequibilidad de la vivienda (LXVI) y
    rendimientos internacionales DE/JP vs EE. UU. (LXVII). Datos
    reales FRED/yfinance; escenarios = consulta de tabla o aritmética
@@ -103,7 +103,7 @@
     `trimestres de rezago (${fmt(pc.common_quarters, 0)} trimestres): coincide más que adelanta, ` +
     `y el interanual suaviza ambas. La identidad cierra con residuo de ` +
     `${signed(pc.identity_residual_pp, 1)} pp al corte. Brecha: ratio ` +
-    `${fmt(pc.gap_ratio_2000, 0)} en 2000 y ${fmt(pc.gap_ratio_2019, 0)} en 2019 — parte es ` +
+    `${fmt(pc.gap_ratio_2000, 0)} en 2000 y ${fmt(pc.gap_ratio_2019, 0)} en 2019, parte es ` +
     `deflactor (IPC vs producción) y parte reparto real; no es una cifra de «robo salarial» ` +
     `ni de lo contrario. Código: macro/productivity_unit_labor.py.`;
 

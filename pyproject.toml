@@ -1,6 +1,6 @@
 [project]
 name = "finance-analytics"
 version = "0.1.0"
-description = "Quant finance analytics by **Eduardo Ramos, CFA** — backtests, risk,"
+description = "Quant finance analytics by **Eduardo Ramos, CFA**, backtests, risk,"
 requires-python = ">=3.10"
 dependencies = ["pandas","numpy","matplotlib","seaborn","scipy","scikit-learn","jupyter","yfinance"]

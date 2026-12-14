@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 41 — transporte PCE vehículo
+/* Finance Analytics ola 41, transporte PCE vehículo
    contra público anual (CLXXIX, detalle trimestral
    inexistente en FRED: pivote declarado, total en
    CLXIII), IP originals de entretenimiento directo
@@ -96,14 +96,14 @@
   $("trn-bucket-table").querySelector("tbody").innerHTML =
     TR.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("trn-era-table").querySelector("tbody").innerHTML =
     TR.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
       `<td>${fmt(e.vehicle_median_pct, 1)}%</td><td>${fmt(e.public_median_pct, 1)}%</td>` +
       `<td>${fmt(e.maint_median_pct, 1)}%</td><td>${fmt(e.air_median_pct, 1)}%</td>` +
-      `<td>${e.total_pce_median_pct === null ? "—" : fmt(e.total_pce_median_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${e.total_pce_median_pct === null ? "-" : fmt(e.total_pce_median_pct, 1) + "%"}</td></tr>`).join("");
   $("trn-facts").textContent =
     `Vehículo ${fmt(tr.vehicle_bn, 0)} miles M (mantenimiento ` +
     `${fmt(tr.maint_bn, 0)} + otros ${fmt(tr.other_v_bn, 0)} = ` +
@@ -169,9 +169,9 @@
   $("ipo-bucket-table").querySelector("tbody").innerHTML =
     IO.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
-      `<td>${b.gdp_fwd4_median_pct === null ? "—" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.gdp_fwd4_median_pct === null ? "-" : signed(b.gdp_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("ipo-era-table").querySelector("tbody").innerHTML =
     IO.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.quarters, 0)}</td>` +
@@ -242,7 +242,7 @@
       `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
       `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("wat-era-table").querySelector("tbody").innerHTML =
     WA.eras.map(e =>
       `<tr><td>${e.era}</td><td class="${cls(e.pho_pct)}">${signed(e.pho_pct, 0)}%</td>` +
@@ -315,7 +315,7 @@
       `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
       `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("mmq-era-table").querySelector("tbody").innerHTML =
     MM.eras.map(e =>
       `<tr><td>${e.era}</td><td class="${cls(e.qmom_pct)}">${signed(e.qmom_pct, 0)}%</td>` +

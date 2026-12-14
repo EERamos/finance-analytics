@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 4 — volatility targeting (XIII, datos reales),
+/* Finance Analytics ola 4, volatility targeting (XIII, datos reales),
    griegas Black-Scholes (XIV, modelo) y concentración (XV, pesos del
    lector). Validado contra Python en tests/validate_wave4.js. */
 (function () {
@@ -30,7 +30,7 @@
     `la historia es otra: objetivo 50% dio <strong>${fmt(sox50.final_multiple, 1)}× ` +
     `frente a ${fmt(soxBh.final_multiple, 1)}×</strong> de buy &amp; hold, con drawdown ` +
     `${fmt(sox50.max_drawdown_pct)}% vs ${fmt(soxBh.max_drawdown_pct)}% y peso medio ` +
-    `${fmt(sox50.mean_weight, 2)} — en un activo con vol de ${fmt(soxBh.vol_pct, 0)}%, ` +
+    `${fmt(sox50.mean_weight, 2)}, en un activo con vol de ${fmt(soxBh.vol_pct, 0)}%, ` +
     `recortar exposición en las tormentas evitó parte del decay. A objetivo 30% el ` +
     `drawdown bajó a ${fmt(sox30.max_drawdown_pct)}% con ${fmt(sox30.final_multiple, 1)}×. ` +
     `Mismo mecanismo, dos veredictos: depende del activo y del régimen, no es magia.`;

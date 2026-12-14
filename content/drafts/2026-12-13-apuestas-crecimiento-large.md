@@ -1,4 +1,4 @@
-# Borrador — BETZ no pagó el nicho y VUG/IVW son el mismo beta de crecimiento (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, BETZ no pagó el nicho y VUG/IVW son el mismo beta de crecimiento (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

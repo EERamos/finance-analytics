@@ -5,7 +5,7 @@ Fuente: yfinance (Yahoo Finance), precios ajustados (auto_adjust=True);
 ^VIX es un índice (nivel en puntos de volatilidad anualizada %), no un
 precio negociable: no tiene dividendos ni ajuste aplicable.
 Caché local gitignored: data/cache_risk.csv. Sin red se usa la caché y
-se etiqueta como tal. Análisis/educación — no es asesoramiento.
+se etiqueta como tal. Análisis/educación, no es asesoramiento.
 """
 from __future__ import annotations
 from pathlib import Path

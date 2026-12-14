@@ -1,4 +1,4 @@
-# Borrador — Ahorro e inventarios (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Ahorro e inventarios (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -14,7 +14,7 @@ El hogar de EE. UU. ahorra 4,1% de su ingreso disponible
 creciendo 1,6% interanual. El «ahorro excedente» pandémico,
 medido contra la tasa media de 2019, llegó a 2,22 billones USD
 en 2021 y hoy queda en ~0: con esa base, el colchón se agotó.
-Otra base, otro titular — por eso hay que declarar la base.
+Otra base, otro titular, por eso hay que declarar la base.
 
 Inventarios: 1,33 meses de ventas, −6,3% interanual. El nivel
 del ratio apenas difiere entre recesión (1,39) y expansión

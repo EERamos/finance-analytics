@@ -11,7 +11,7 @@ bonos cotizados concretos y se etiqueta como modelo en el sitio.
 - Inmunización clásica: pasivo único a 10 años (PV=100). Bullet =
   cero a 10a; barbell = ceros 2a+30a con igual PV y duración
   (Macaulay) que el pasivo. Shocks paralelos y giros (twist):
-  el barbell tiene más convexidad — gana en paralelo grande, pero
+  el barbell tiene más convexidad, gana en paralelo grande, pero
   un giro puede romper la inmunización. Aritmética exacta.
 Uso: .venv/bin/python macro/bond_convexity_immunization.py [--refresh]
 """

@@ -1,4 +1,4 @@
-# Borrador — XLF/XLK ante tipos y cuota de letras (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, XLF/XLK ante tipos y cuota de letras (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

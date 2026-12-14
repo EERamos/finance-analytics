@@ -6,4 +6,4 @@ Pendiente para el push del cierre: enlazar fibras.html desde el índice principa
 # FIBRAs: valor justo (explainer + calculadora)
 Página: docs/fibras-valor-justo.html · Datos: docs/fibras-valor-justo-data.js · Builder: mexico-fibras/build_valor_justo.py
 Precios/distribuciones yfinance (corte 2026-12-11); yield 12m = proxy de cap rate implícito (no cap rate de inmuebles).
-Ocupación 3T26 verificada a mano por nombre con fuente/fecha en el builder — re-verificar cada trimestre. NAV no incluido.
+Ocupación 3T26 verificada a mano por nombre con fuente/fecha en el builder, re-verificar cada trimestre. NAV no incluido.

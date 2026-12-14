@@ -9,7 +9,7 @@
     (lo que el VIX intentaba anticipar; solo calculable ex post).
 Prima (ex post) = VIX_t − RV_futura_t. Si suele ser positiva, quien
 vende opciones/volatilidad cobró de media más de lo que luego se movió
-el mercado — a cambio de asumir las colas (2020, 2008).
+el mercado, a cambio de asumir las colas (2020, 2008).
 Límites, sin maquillaje:
   - El VIX es del S&P 500, NO de SOXL. No hay historia gratuita de
     volatilidad implícita de SOXL: yfinance solo expone la cadena de
@@ -21,7 +21,7 @@ Límites, sin maquillaje:
   - La prima media esconde la asimetría: meses de calma ganando poco,
     crisis perdiendo mucho (ver peores lecturas).
 Datos: yfinance (^VIX desde 1990; SPY desde 1993; la comparación arranca
-con SPY). Análisis/educación únicamente — no es asesoramiento.
+con SPY). Análisis/educación únicamente, no es asesoramiento.
 Uso: python risk/vol_premium.py [--refresh]
 """
 from __future__ import annotations

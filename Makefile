@@ -1,4 +1,4 @@
-# Finance Analytics — reproducibilidad. Uso: make help
+# Finance Analytics, reproducibilidad. Uso: make help
 PY := .venv/bin/python
 
 .PHONY: help setup data site test audit clean-cache

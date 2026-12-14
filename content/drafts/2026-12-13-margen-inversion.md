@@ -1,4 +1,4 @@
-# Borrador — Margen corporativo en percentil 99,7 e IP en récord (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Margen corporativo en percentil 99,7 e IP en récord (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -9,8 +9,8 @@
 
 ## Texto propuesto
 
-El margen corporativo no financiero de EE. UU. —beneficio tras
-impuestos sobre valor añadido, no sobre ventas— está en 15,2%
+El margen corporativo no financiero de EE. UU. -beneficio tras
+impuestos sobre valor añadido, no sobre ventas- está en 15,2%
 (percentil 99,7 desde 1947; máximo 15,5% en 2021), con la
 compensación en 54,0% del valor añadido. La cuota CPATAX/GDI
 era 12,1%: otro denominador, otra pregunta. Margen alto no

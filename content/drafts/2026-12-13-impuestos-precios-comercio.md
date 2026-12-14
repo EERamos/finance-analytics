@@ -1,4 +1,4 @@
-# Borrador — Propiedad manda en impuestos locales y bienes encarecen el comercio (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Propiedad manda en impuestos locales y bienes encarecen el comercio (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 42 (ola 45) — sigue a polish41 sin tocar números:
+/* Polish 42 (ola 45), sigue a polish41 sin tocar números:
    botón para copiar el enlace de cada sección, tira de
    edición con la sección activa marcada y distintivo
    «nuevo» en las 4 secciones de la ola. Todo progresivo:

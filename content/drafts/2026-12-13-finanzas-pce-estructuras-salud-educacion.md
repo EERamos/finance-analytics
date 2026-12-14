@@ -1,4 +1,4 @@
-# Borrador — Seguros en mínimo y salud manda (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Seguros en mínimo y salud manda (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -13,7 +13,7 @@ Finanzas PCE por dentro, anual 2025 (el detalle
 trimestral no existe en FRED, declarado): seguros
 32,88% del total, mínimo histórico (ratio 0,49×
 sobre el resto, percentil 1 desde 1929), contra
-imputados sin pago —depositario y otros— 34,93%
+imputados sin pago -depositario y otros- 34,93%
 y cargos y comisiones 32,19%. El total es 7,90%
 del PCE. Forward SPY 0,15: composición, no señal.
 

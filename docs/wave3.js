@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 3 — DCF ilustrativo (X), opciones/IV (XI),
+/* Finance Analytics ola 3, DCF ilustrativo (X), opciones/IV (XI),
    Kelly sobre SOXL (XII). Números de dcf-data.js, vix-term-data.js y
    kelly-data.js (Python); DCF y payoff se recalculan en el navegador con
    la misma fórmula validada contra Python en tests/validate_wave3.js. */
@@ -89,7 +89,7 @@
 
   const dflt = DC.defaults, base = DC.base, sh = DC.shocks;
   $("dcf-intro").innerHTML =
-    `Un DCF suma los flujos futuros descontados — y casi todo el peso está en los supuestos. ` +
+    `Un DCF suma los flujos futuros descontados, y casi todo el peso está en los supuestos. ` +
     `Con los valores base (FCF<sub>0</sub>=${fmt(dflt.fcf0, 0)}, crecimiento ${fmt(dflt.growth * 100, 0)}% ` +
     `durante ${dflt.years} años, WACC ${fmt(dflt.wacc * 100, 0)}%, crecimiento terminal ` +
     `${fmt(dflt.terminal_growth * 100)}%) la empresa ficticia vale ` +
@@ -143,9 +143,9 @@
   const st = VX.stats, lat = VX.latest.values;
   $("vix-intro").innerHTML =
     `La volatilidad implícita tiene plazo: el mercado cotiza miedo a 9 días, 30 días, ` +
-    `3 y 6 meses. Al corte (${VX.meta.cutoff}) la curva está casi plana en el frente — ` +
+    `3 y 6 meses. Al corte (${VX.meta.cutoff}) la curva está casi plana en el frente, ` +
     `VIX9D <strong>${fmt(lat.VIX9D, 2)}</strong>, VIX <strong>${fmt(lat.VIX, 2)}</strong>, ` +
-    `VIX3M ${fmt(lat.VIX3M, 2)}, VIX6M ${fmt(lat.VIX6M, 2)} — con pendiente ` +
+    `VIX3M ${fmt(lat.VIX3M, 2)}, VIX6M ${fmt(lat.VIX6M, 2)}, con pendiente ` +
     `VIX3M−VIX de ${fmt(st.slope_vix3m_minus_vix_now, 2)} puntos (percentil ` +
     `${fmt(st.slope_percentile_now, 0)} de su historia; mediana ${fmt(st.slope_median, 2)}). ` +
     `Lo normal es contango: pendiente positiva el ${fmt(st.pct_days_contango_slope_pos)}% de ` +

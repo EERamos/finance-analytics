@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 43 — finanzas PCE por dentro
+/* Finance Analytics ola 43, finanzas PCE por dentro
    seguros contra imputados/depositario y otros sin
    pago y cargos anual (CLXXXVII, detalle trimestral
    inexistente en FRED: pivote declarado, total en
@@ -48,7 +48,7 @@
     `<strong>${fmt(pf.ins_fin_pct, 1)}% del total, mínimo histórico ` +
     `(ratio ${fmt(pf.ratio_ins_other, 2)}× sobre el resto, percentil ` +
     `${fmt(pf.ins_percentile, 0)} desde 1929)</strong> contra imputados sin ` +
-    `pago —depositario y otros— ${fmt(pf.imp_fin_pct, 1)}% y cargos y ` +
+    `pago -depositario y otros- ${fmt(pf.imp_fin_pct, 1)}% y cargos y ` +
     `comisiones ${fmt(pf.chg_fin_pct, 1)}%. El total es ` +
     `${fmt(pf.fin_pce_pct, 1)}% del PCE y ${fmt(pf.fin_serv_pct, 1)}% de ` +
     `servicios. I.a. seguros ${signed(pf.ins_yoy_pct, 1)}%, imputados ` +
@@ -94,14 +94,14 @@
   $("pfn-bucket-table").querySelector("tbody").innerHTML =
     PF.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("pfn-era-table").querySelector("tbody").innerHTML =
     PF.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
       `<td>${fmt(e.ins_median_pct, 1)}%</td><td>${fmt(e.imp_median_pct, 1)}%</td>` +
       `<td>${fmt(e.chg_median_pct, 1)}%</td>` +
-      `<td>${e.fin_pce_median_pct === null ? "—" : fmt(e.fin_pce_median_pct, 1) + "%"}</td>` +
+      `<td>${e.fin_pce_median_pct === null ? "-" : fmt(e.fin_pce_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(e.ratio_median, 2)}×</td></tr>`).join("");
   $("pfn-facts").textContent =
     `Seguros ${fmt(pf.ins_bn, 0)} miles M + imputados ${fmt(pf.imp_bn, 0)} + ` +
@@ -170,8 +170,8 @@
   $("hde-bucket-table").querySelector("tbody").innerHTML =
     HD.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("hde-era-table").querySelector("tbody").innerHTML =
     HD.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -236,7 +236,7 @@
         `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
         `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
         `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-        `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+        `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
     $(cfg.prefix + "-era-table").querySelector("tbody").innerHTML =
       D.eras.map(e =>
         `<tr><td>${e.era}</td><td class="${cls(e[cfg.aKey + "_pct"])}">${signed(e[cfg.aKey + "_pct"], 0)}%</td>` +

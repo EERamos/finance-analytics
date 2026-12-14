@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 8 — estacionalidad (XXVIII), REITs/commodities
+/* Finance Analytics ola 8, estacionalidad (XXVIII), REITs/commodities
    (XXIX), convertibles/preferentes (XXX) y TIPS/breakeven (XXXI).
    Datos reales yfinance + FRED. Validado en tests/validate_wave8.js. */
 (function () {
@@ -38,7 +38,7 @@
     `de SPY (${SEA.meta.monthly_first.slice(0, 7)} → ${SEA.meta.monthly_last.slice(0, 7)}, ` +
     `retorno total) nov–abr rindió de media <strong>${fmt(SEA.halves.nov_abr.mean_pct, 2)}% ` +
     `mensual</strong> contra ${fmt(SEA.halves.may_oct.mean_pct, 2)}% de may–oct: diferencia ` +
-    `de ${fmt(SEA.halves.diff_mean_pp, 2)} pp con t de Welch ${fmt(SEA.halves.welch_t, 2)} — ` +
+    `de ${fmt(SEA.halves.diff_mean_pp, 2)} pp con t de Welch ${fmt(SEA.halves.welch_t, 2)}, ` +
     `lejos de significativa, y menor en 2010–corte (t ${fmt(SEA.subperiods[1].welch_t, 2)}) que ` +
     `en 1993–2009 (t ${fmt(SEA.subperiods[0].welch_t, 2)}). El mejor mes medio es noviembre ` +
     `(${signed(nov.mean_pct, 2)}%, t ${fmt(nov.t, 2)}, el único que supera el listón de ` +
@@ -106,7 +106,7 @@
     `en SPY desde 1993 no hay efecto enero. Cambio de mes: ${signed(tom.tom_days.mean_bp, 1)} pb ` +
     `diarios en el ${fmt(tom.share_days_pct, 0)}% de sesiones contra ` +
     `${signed(tom.rest_days.mean_bp, 1)} pb el resto (t de Welch ${fmt(tom.welch_t, 2)}), el ` +
-    `efecto más persistente de la tabla — y aun así son pb diarios que pagan spread e ` +
+    `efecto más persistente de la tabla, y aun así son pb diarios que pagan spread e ` +
     `impuestos al operarlos. Solo nov–abr batió a buy &amp; hold en ` +
     `${SEA.year_wins.beat_bh_years} de ${SEA.year_wins.years} años naturales completos. ` +
     `Código: strategies/seasonality.py.`;
@@ -124,7 +124,7 @@
     `(${fmt(reiReit.vol_pct, 1)}% vs ${fmt(reiBase.vol_pct, 1)}%) y peor DD ` +
     `(${fmt(reiReit.max_dd_pct, 0)}%); 10% de DBC (futuros de materias primas) bajó el CAGR a ` +
     `${fmt(reiDbc.cagr_pct, 2)}%. VNQ solo: CAGR ${fmt(vnq.cagr_pct, 1)}% con vol ` +
-    `${fmt(vnq.vol_pct, 0)}%, beta ${fmt(vnq.beta_vs_spy, 2)} y DD ${fmt(vnq.max_dd_pct, 0)}% — ` +
+    `${fmt(vnq.vol_pct, 0)}%, beta ${fmt(vnq.beta_vs_spy, 2)} y DD ${fmt(vnq.max_dd_pct, 0)}%, ` +
     `es bolsa con otro nombre. DBC solo: ${fmt(dbc.cagr_pct, 1)}% anual con DD ` +
     `${fmt(dbc.max_dd_pct, 0)}%: el roll de futuros se come el spot.`;
   function renderReiGrid() {
@@ -177,8 +177,8 @@
   $("rei-solo-table").querySelector("tbody").innerHTML = REI.solo.map(r =>
     `<tr><td>${r.label}</td><td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.beta_vs_spy == null ? "—" : fmt(r.beta_vs_spy, 2)}</td>` +
-    `<td>${r.corr_vs_spy == null ? "—" : fmt(r.corr_vs_spy, 2)}</td>` +
+    `<td>${r.beta_vs_spy == null ? "-" : fmt(r.beta_vs_spy, 2)}</td>` +
+    `<td>${r.corr_vs_spy == null ? "-" : fmt(r.corr_vs_spy, 2)}</td>` +
     `<td>${fmt(r.corr_vs_agg, 2)}</td></tr>`).join("");
   $("rei-window-table").querySelector("tbody").innerHTML = REI.windows.map(w =>
     `<tr><td>${w.window}</td>` + ["SPY", "AGG", "VNQ", "DBC"].map(t =>
@@ -255,10 +255,10 @@
     `<tr><td>${r.label}</td><td>${fmt(r.final_multiple, 2)}×</td>` +
     `<td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.beta_vs_spy == null ? "—" : fmt(r.beta_vs_spy, 2)}</td>` +
-    `<td>${r.up_capture_pct == null ? "—" :
+    `<td>${r.beta_vs_spy == null ? "-" : fmt(r.beta_vs_spy, 2)}</td>` +
+    `<td>${r.up_capture_pct == null ? "-" :
       fmt(r.up_capture_pct, 0) + "%/" + fmt(r.down_capture_pct, 0) + "%"}</td>` +
-    `<td>${r.rolling_3y_vs_agg == null ? "—" :
+    `<td>${r.rolling_3y_vs_agg == null ? "-" :
       fmt(r.rolling_3y_vs_agg.win_pct, 1) + "%"}</td></tr>`).join("");
   $("con-table").querySelector("tbody").innerHTML = CON.rows.map(r =>
     `<tr${r.key === "base6040" ? ' class="hl"' : ""}><td>${r.label}</td>` +
@@ -271,7 +271,7 @@
         `<td class="${w[t] < 0 ? "neg" : "pos"}">${signed(w[t], 1)}%</td>`).join("") + `</tr>`
     ).join("") +
     CON.long_windows.map(w =>
-      `<tr><td>${w.window} (largo)</td><td>—</td>` +
+      `<tr><td>${w.window} (largo)</td><td>-</td>` +
       ["PFF", "SPY", "AGG", "HYG"].map(t =>
         `<td class="${w[t] < 0 ? "neg" : "pos"}">${signed(w[t], 1)}%</td>`).join("") + `</tr>`
     ).join("");
@@ -292,7 +292,7 @@
   $("tip-intro").innerHTML =
     `Al ${TIP.meta.asof} (FRED) el bono nominal a 10 años paga ` +
     `<strong>${fmt(cur.nominal10_pct, 2)}%</strong>, el TIPS a 10 años un rendimiento real de ` +
-    `<strong>${fmt(cur.real10_pct, 2)}%</strong> y la diferencia — el breakeven — es ` +
+    `<strong>${fmt(cur.real10_pct, 2)}%</strong> y la diferencia, el breakeven, es ` +
     `<strong>${fmt(cur.breakeven10_pct, 2)}%</strong> anual (a 5 años: nominal ` +
     `${fmt(cur.nominal5_pct, 2)}%, real ${fmt(cur.real5_pct, 2)}%, breakeven ` +
     `${fmt(cur.breakeven5_pct, 2)}%). Traducción: si la inflación media de la próxima década ` +
@@ -352,7 +352,7 @@
     `<tr><td>${r.ticker}</td><td>${fmt(r.final_multiple, 2)}×</td>` +
     `<td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.corr_vs_spy == null ? "—" : fmt(r.corr_vs_spy, 2)}</td></tr>`).join("");
+    `<td>${r.corr_vs_spy == null ? "-" : fmt(r.corr_vs_spy, 2)}</td></tr>`).join("");
   $("tip-window-table").querySelector("tbody").innerHTML = TIP.windows.map(w =>
     `<tr><td>${w.window}</td>` + ["TIP", "IEF", "SPY"].map(t =>
       `<td class="${w[t] < 0 ? "neg" : "pos"}">${signed(w[t], 1)}%</td>`).join("") + `</tr>`
@@ -363,7 +363,7 @@
     `10 años fue de media ${fmt(rvb.mean_realized_pct, 2)}% contra breakeven de hace una ` +
     `década de ${fmt(rvb.mean_breakeven_then_pct, 2)}%: error medio ` +
     `${signed(rvb.mean_error_pp, 2)} pp, pero error absoluto medio ${fmt(rvb.mae_pp, 2)} pp ` +
-    `y correlación ${fmt(rvb.corr, 2)} — nivel razonable, timing pobre, como debe ser si ` +
+    `y correlación ${fmt(rvb.corr, 2)}, nivel razonable, timing pobre, como debe ser si ` +
     `mezcla prima de riesgo y liquidez. Cotizado: TIP CAGR ${fmt(tipEtf.cagr_pct, 2)}% vs ` +
     `IEF ${fmt(ief.cagr_pct, 2)}% desde ${TIP.meta.etf_start}, con DD ` +
     `${fmt(tipEtf.max_dd_pct, 0)}% vs ${fmt(ief.max_dd_pct, 0)}%; en 2021–2022 TIP ` +

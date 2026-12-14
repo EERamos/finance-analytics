@@ -1,5 +1,5 @@
 "use strict";
-/* Polish 52 (ola 55) — sigue a polish51 sin tocar números:
+/* Polish 52 (ola 55), sigue a polish51 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola 55,
    barra de la tira con buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 55, conteo en vivo,
@@ -15,7 +15,7 @@
                    "estructuras-educacion-energia",
                    "indonesia-eido-asea", "dhs-vym"];
 
-  /* Polish 52 (ola 55) — sigue a polish51 sin tocar números:
+  /* Polish 52 (ola 55), sigue a polish51 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola 55,
    barra de la tira con buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 55, conteo en vivo,
@@ -69,7 +69,7 @@
     strip.querySelectorAll("a"));
   if (!links.length) return;
 
-  /* Polish 52 (ola 55) — sigue a polish51 sin tocar números:
+  /* Polish 52 (ola 55), sigue a polish51 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola 55,
    barra de la tira con buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 55, conteo en vivo,
@@ -99,7 +99,7 @@
   if (!strip.parentNode ||
       typeof document.createTextNode !== "function") return;
 
-  /* Polish 52 (ola 55) — sigue a polish51 sin tocar números:
+  /* Polish 52 (ola 55), sigue a polish51 sin tocar números:
    distintivo «nuevo» movido a las 4 secciones de la ola 55,
    barra de la tira con buscador sin acentos, filtro
    «solo nuevas» ya con las de la ola 55, conteo en vivo,

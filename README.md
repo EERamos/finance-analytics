@@ -1,6 +1,6 @@
 # Finance Analytics
 
-Quant finance analytics by **Eduardo Ramos, CFA** — backtests, risk,
+Quant finance analytics by **Eduardo Ramos, CFA**, backtests, risk,
 volatility, sector rotation and macro, with reproducible code.
 
 Every analysis shows its data source, assumptions, costs and cut-off date.
@@ -64,12 +64,12 @@ Secciones X–XII del sitio (`valuation/dcf_sensitivity.py`,
   calor WACC×gT recalculados en el navegador (misma fórmula que Python).
 - **Estructura temporal del VIX + payoffs:** ^VIX9D/^VIX/^VIX3M/^VIX6M
   (yfinance), periodo común 2011-01-04 → 2026-12-11 (4,009 días).
-  Al corte: 23.29 / 23.25 / 24.22 / 24.89 — frente plano, pendiente
+  Al corte: 23.29 / 23.25 / 24.22 / 24.89, frente plano, pendiente
   VIX3M−VIX +0.97 (percentil 19; mediana +2.07). Contango el 92.2% de
   los días; inversión el 7.7%. El 2020-03-16: VIX9D 106.66 vs VIX6M
   55.40. Payoffs interactivos call/put/straddle largos (matemática pura).
 - **Kelly sobre la estrategia SOXL:** f* in-sample ≈ 0.99 sobre 4,190
-  retornos diarios (ola 1, coste 10 pb) — pero a f=1 el drawdown
+  retornos diarios (ola 1, coste 10 pb), pero a f=1 el drawdown
   histórico fue −80.5% y en Monte Carlo (bootstrap por bloques de 21
   sesiones, 4,000 trayectorias a 5 años, semilla 42) el 30.9% sufre
   drawdown >80% y el 3.8% cae bajo el 10% del capital inicial.
@@ -327,7 +327,7 @@ node tests/validate_wave14.js                               # validación web ol
 make test                                                   # todo lo anterior + olas 1-13
 ```
 
-**Aviso:** análisis y educación únicamente — no es asesoramiento de
+**Aviso:** análisis y educación únicamente, no es asesoramiento de
 inversión ni recomendación de compra o venta. Rentabilidad pasada no
 garantiza rentabilidad futura. SOXL es un ETF apalancado 3x diario;
 aplica el decay de los ETF apalancados.
@@ -508,8 +508,7 @@ FRED + yfinance consultados 2026-12-13. Solo local, sin push:
   (percentil 9 desde 1959; mediana 8,2%; máximo 31,8% en
   2020-04), ingreso disponible real +1,6% i.a. (mediana 3,2%).
   «Excedente» como aritmética etiquetada contra la tasa media de
-  2019 (7,3%): pico 2,22 billones USD en 2021-09, hoy ~0,01 —
-  con esa base el colchón se agotó. Corr. tasa con ingreso real
+  2019 (7,3%): pico 2,22 billones USD en 2021-09, hoy ~0,01, con esa base el colchón se agotó. Corr. tasa con ingreso real
   +12m −0,06: ahorrar poco no anuncia ingreso débil.
 - **Inventarios (LXXV, FRED):** ISRATIO 1,33 meses de ventas al
   2026-09 (percentil 34 desde 1992; −6,3% i.a.), manufactura
@@ -622,7 +621,7 @@ FRED + yfinance consultados 2026-12-13. Solo local, sin push:
   revisado: MAE 1,38 pp en 61 trimestres (1,27 sin 2020T1–T3,
   sesgo +0,25 pp). Regímenes con rezago 1T: SPY +4T mediano
   +15,5% tras contracción (7 trimestres era SPY), +16,0% débil,
-  +14,9% normal y +11,4% fuerte — corr. −0,14: el dato llega
+  +14,9% normal y +11,4% fuerte, corr. −0,14: el dato llega
   tarde a la bolsa.
 - **Expectativas Michigan (LXXXV, FRED MICH):** espera 4,7% a un
   año al 2026-10 (percentil 86,9 desde 1978, mediana 3,1%) contra
@@ -3303,7 +3302,7 @@ retiro, que es modelo etiquetado:
 
 - **Momentum sectorial 12-1 top 3 (2000→2026, 324 meses, coste 10 pb
   sobre turnover):** 8.77×, CAGR 8.37%, Sharpe 0.61, DD mensual
-  −41.4% — bate a SPY (7.68×, 7.84%) pero pierde contra equiponderar
+  −41.4%, bate a SPY (7.68×, 7.84%) pero pierde contra equiponderar
   los sectores elegibles (8.99×, 8.48%, turnover 0.35×/año vs 5.44×).
   A coste cero el momentum daría CAGR 8.96%; a 25 pb, 7.50%. La señal
   bruta existe; el peaje se la come. Rejilla lookback×top completa.
@@ -3404,9 +3403,9 @@ make test                                                     # todo lo anterior
 | `strategies/dividend_vs_buyback.py` · `risk/gold_bitcoin_diversification.py` · `macro/fomc_event_study.py` · `risk/tax_loss_harvesting.py` | XX–XXIII | `docs/dividend/goldbtc/fomc/tlh-data.js` |
 | `strategies/factor_proxies.py` · `macro/bond_ladder.py` · `valuation/fed_model.py` · `risk/sequence_glidepath.py` | XXIV–XXVII | `docs/factor/ladder/fedmodel/glidepath-data.js` |
 | `strategies/seasonality.py` · `risk/reit_commodity.py` · `strategies/convertible_preferred.py` · `macro/tips_breakeven.py` | XXVIII–XXXI | `docs/seasonality/reitcommodity/convertible/tips-data.js` |
-| `common/market_data.py` · `common/finance_stats.py` | descarga/caché y estadísticas compartidas | — |
+| `common/market_data.py` · `common/finance_stats.py` | descarga/caché y estadísticas compartidas |, |
 
-**Aviso:** análisis y educación únicamente — no es asesoramiento de
+**Aviso:** análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad
 futura. Verifica cada cifra en el código abierto del repositorio.
 
@@ -3466,7 +3465,7 @@ node tests/validate_wave7.js                             # validación web ola 7
 make test                                                # todo lo anterior + olas 1-6
 ```
 
-**Aviso:** análisis y educación únicamente — no es asesoramiento de
+**Aviso:** análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad
 futura. Verifica cada cifra en el código abierto del repositorio.
 
@@ -3496,7 +3495,7 @@ Secciones XXVIII–XXXI del sitio, corte 2026-12-11 (FRED al
   beta 0.64, captura 73%/73%); PFF 2.98× (6.38%, 11.7%, −34.1%,
   captura 46%/46%); SPY 11.13× (14.62%); AGG 1.58× (2.63%).
   60/20/20 con CWB en bonos: CAGR 11.55% pero DD −27.1% vs 60/40
-  9.98%/−20.9% — más beta disfrazada. PFF en la GFC (largo): −63.7%.
+  9.98%/−20.9%, más beta disfrazada. PFF en la GFC (largo): −63.7%.
 - **TIPS y breakeven (XXXI, FRED + datos reales):** al 2026-12-10
   nominal 10a 4.93%, real 2.80% (percentil 99 desde 2003; mediana
   1.08%, negativo 15.9% del tiempo), breakeven 2.13% (5a: 2.14%).
@@ -3559,7 +3558,7 @@ Secciones XXXII–XXXV del sitio, corte 2026-12-11 (FRED al
 - **Spreads de crédito (XXXV, FRED + datos reales):** al
   2026-12-10 Baa−Tesoro 10a 1.56 pp (percentil 10 desde 1986,
   mediana 2.13, máx. 6.16 en 2008-12-04), Aaa 1.09 pp; OAS ICE
-  BofA HY 3.76 pp, IG 0.97, BBB 1.21, CCC 13.81 — solo ~3 años
+  BofA HY 3.76 pp, IG 0.97, BBB 1.21, CCC 13.81, solo ~3 años
   en FRED por licencia (desde 2023-12-12, declarado; la historia
   larga es Moody's grado de inversión). HYG desde 2007 CAGR
   4.71%, DD −34.2%, corr. SPY 0.68; LQD 3.90%/−25.0%; IEF 3.15%.
@@ -3597,7 +3596,7 @@ Secciones XXXVI–XXXIX del sitio, corte 2026-12-11 (FRED al
   2026-11 (232 meses, régimen con IPC rezagado un mes): con
   inflación baja (<2%, 97 meses) SPY rindió +21.7% anualizado en
   real (media mensual ×12); con inflación muy alta (>6%, solo
-  16 meses de 2021–2023 — los ETF no existían en los setenta,
+  16 meses de 2021–2023, los ETF no existían en los setenta,
   declarado) SPY −13.8% real, TLT −30.4%, TIP −14.3% y solo DBC
   aguantó (+3.9% real). Forward 12m tras >6%: SPY mediano +11.5%
   (el castigo ya había ocurrido), TLT −10.5%.
@@ -3671,6 +3670,6 @@ make test                                                        # todo lo anter
   $2,634,362. Matemática en `docs/herramientas/retiro-mexico.js`, tests
   en `tests/test_retiro_mexico.js`, reglas en `mexico-retiro/README.md`.
 
-**Aviso:** análisis y educación únicamente — no es asesoramiento de
+**Aviso:** análisis y educación únicamente, no es asesoramiento de
 inversión ni fiscal. Rentabilidad pasada no garantiza rentabilidad
 futura. Verifica cada cifra en el código abierto del repositorio.

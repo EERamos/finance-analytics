@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 9 — internacional/emergentes (XXXII),
+/* Finance Analytics ola 9, internacional/emergentes (XXXII),
    efectivo/letras reales (XXXIII), covered call JEPI/QYLD (XXXIV)
    y spreads de crédito (XXXV). Datos reales yfinance + FRED.
    Validado en tests/validate_wave9.js. */
@@ -93,9 +93,9 @@
   $("int-solo-table").querySelector("tbody").innerHTML = INT.solo.map(r =>
     `<tr><td>${r.label}</td><td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.beta_vs_spy == null ? "—" : fmt(r.beta_vs_spy, 2)}</td>` +
-    `<td>${r.corr_vs_spy == null ? "—" : fmt(r.corr_vs_spy, 2)}</td>` +
-    `<td>${r.rolling_vs_spy == null ? "—" : fmt(r.rolling_vs_spy["10y"].win_pct, 1) + "%"}</td></tr>`
+    `<td>${r.beta_vs_spy == null ? "-" : fmt(r.beta_vs_spy, 2)}</td>` +
+    `<td>${r.corr_vs_spy == null ? "-" : fmt(r.corr_vs_spy, 2)}</td>` +
+    `<td>${r.rolling_vs_spy == null ? "-" : fmt(r.rolling_vs_spy["10y"].win_pct, 1) + "%"}</td></tr>`
   ).join("");
   $("int-window-table").querySelector("tbody").innerHTML = INT.windows.map(w =>
     `<tr><td>${w.window}</td>` + ["SPY", "EFA", "EEM", "AGG"].map(t =>
@@ -191,7 +191,7 @@
     `anual, negativo el ${fmt(r10.pct_negative, 0)}% de los meses (peor ${fmt(r10.min_pct, 2)}% ` +
     `anual hasta ${r10.min_end.slice(0, 7)}; hoy ${signed(r10.current_pct, 2)}%). Cotizado: BIL ` +
     `CAGR ${fmt(bil.cagr_pct, 2)}% nominal desde ${CASH.meta.etf_start} con DD ` +
-    `${fmt(bil.max_dd_pct, 1)}% — estabilidad nominal, no real. El efectivo es liquidez y ` +
+    `${fmt(bil.max_dd_pct, 1)}%, estabilidad nominal, no real. El efectivo es liquidez y ` +
     `opcionalidad, no una inversión de largo plazo. Código: macro/cash_real_yields.py.`;
 
   /* ================= XXXIV. Covered call ================= */
@@ -210,7 +210,7 @@
     `${fmt(jepi.rolling_vs_bench["3y"].win_pct, 0)}% de ventanas de 3 años. QYLD desde ` +
     `${CC.qyld_block.start} es el aviso largo: CAGR ${fmt(qyld.cagr_pct, 2)}% contra QQQ ` +
     `${fmt(qqq.cagr_pct, 2)}%, captura ↑${fmt(qyld.up_capture_pct, 0)}%/` +
-    `↓${fmt(qyld.down_capture_pct, 0)}% — renuncia a más subida de la que evita de bajada.`;
+    `↓${fmt(qyld.down_capture_pct, 0)}%, renuncia a más subida de la que evita de bajada.`;
   function renderCcGrid() {
     const pct = Number($("cc-pct").value);
     const g = CC.grids.spy_jepi.find(x => x.cc_pct === pct) || CC.grids.spy_jepi[0];
@@ -253,9 +253,9 @@
     `<tr><td>${r.label}</td><td>${fmt(r.final_multiple, 2)}×</td>` +
     `<td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.up_capture_pct == null ? "—" :
+    `<td>${r.up_capture_pct == null ? "-" :
       fmt(r.up_capture_pct, 0) + "%/" + fmt(r.down_capture_pct, 0) + "%"}</td>` +
-    `<td>${r.rolling_vs_bench == null ? "—" :
+    `<td>${r.rolling_vs_bench == null ? "-" :
       fmt(r.rolling_vs_bench["3y"].win_pct, 1) + "%"}</td></tr>`).join("");
   $("cc-decomp-table").querySelector("tbody").innerHTML =
     ["JEPI", "QYLD", "JEPQ", "SPY", "QQQ"].map(t => {
@@ -268,7 +268,7 @@
     }).join("");
   $("cc-window-table").querySelector("tbody").innerHTML = CC.windows.map(w =>
     `<tr><td>${w.window}</td>` + ["SPY", "JEPI", "QQQ", "QYLD"].map(t =>
-      w[t] == null ? `<td>—</td>` :
+      w[t] == null ? `<td>-</td>` :
       `<td class="${w[t] < 0 ? "neg" : "pos"}">${signed(w[t], 1)}%</td>`).join("") + `</tr>`
   ).join("");
   $("cc-facts").textContent =
@@ -277,7 +277,7 @@
     `${fmt(decQ.price_first, 2)} a ${fmt(decQ.price_last, 2)} (${signed(decQ.price_change_pct, 0)}%): ` +
     `buena parte de la «renta» es tu propio capital volviendo. JEPI reparte ` +
     `${fmt(decJ.trailing12m_yield_pct, 1)}% con precio ${signed(decJ.price_change_pct, 0)}% desde ` +
-    `2020 — mejor diseño, misma aritmética: en 2023–corte JEPI ${signed(CC.windows[2].JEPI, 0)}% ` +
+    `2020, mejor diseño, misma aritmética: en 2023–corte JEPI ${signed(CC.windows[2].JEPI, 0)}% ` +
     `contra SPY ${signed(CC.windows[2].SPY, 0)}%. Sin impuestos, que además suelen castigar la ` +
     `distribución. Código: strategies/covered_call.py.`;
 
@@ -290,9 +290,9 @@
   $("cred-intro").innerHTML =
     `El spread es el precio del miedo a impagar, y hoy pagan poco por él. Al ` +
     `${CRED.current.asof} (FRED) el Baa de Moody's rinde <strong>${fmt(CRED.current.baa10y_pp, 2)} pp</strong> ` +
-    `sobre el Tesoro 10a — percentil ${fmt(baaStats.percentile, 0)} desde 1986 (mediana ` +
+    `sobre el Tesoro 10a, percentil ${fmt(baaStats.percentile, 0)} desde 1986 (mediana ` +
     `${fmt(baaStats.median_pct, 2)} pp, máximo ${fmt(baaStats.max_pct, 2)} pp el ` +
-    `${baaStats.max_date}) — y el OAS high yield ICE BofA está en ` +
+    `${baaStats.max_date}), y el OAS high yield ICE BofA está en ` +
     `<strong>${fmt(CRED.hy_oas_current_pp, 2)} pp</strong> (solo ~3 años en FRED por licencia, ` +
     `desde ${CRED.meta.oas_start}: declarado, no se finge historia HY larga). Cotizado desde ` +
     `${CRED.meta.etf_start}: HYG CAGR ${fmt(hyg.cagr_pct, 2)}% con DD ${fmt(hyg.max_dd_pct, 0)}% y ` +
@@ -351,7 +351,7 @@
     `<td>${fmt(r.corr_vs_spy, 2)}</td><td>${fmt(r.corr_vs_ief, 2)}</td></tr>`).join("");
   $("cred-fwd-caption").textContent =
     `Retorno forward mediano por quintil del spread Baa al inicio (meses con datos ETF ` +
-    `desde 2007, ventanas solapadas: descriptivo). Spread ancho pagó después — porque ` +
+    `desde 2007, ventanas solapadas: descriptivo). Spread ancho pagó después, porque ` +
     `era el precio del pánico ya ocurrido.`;
   $("cred-fwd-table").querySelector("tbody").innerHTML =
     CRED.forward_1y_by_baa_quintile.map((q, i) => {

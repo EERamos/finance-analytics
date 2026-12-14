@@ -1,4 +1,4 @@
-# Borrador — Peso/dólar (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Peso/dólar (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: LinkedIn o X (hilo corto).

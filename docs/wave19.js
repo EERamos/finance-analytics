@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 19 — condiciones NFCI (LXXIX), Phillips
+/* Finance Analytics ola 19, condiciones NFCI (LXXIX), Phillips
    salarial (LXXX), mineras de oro GDX (LXXXI) y SCHD vs SPY
    (LXXXII). Datos reales FRED/yfinance; escenarios = consulta de
    tabla o aritmética etiquetada (regresión, beta, mezcla).
@@ -42,7 +42,7 @@
     `ciclo en ${fmt(nf.anfci, 2)}. Solo el ${fmt(nf.share_tight_pct, 0)}% de los meses desde 1971 ` +
     `fueron restrictivos. El tipo real TIPS ya se cubrió en la sección XXXI; el NFCI es más ancho ` +
     `(crédito, apalancamiento, riesgo) y puede estar flojo con tipos reales altos. Como señal de ` +
-    `bolsa es débil — corr. con SPY +12 meses ${fmt(nf.corr_nfci_spy_fwd12, 2)} — pero ordena la ` +
+    `bolsa es débil, corr. con SPY +12 meses ${fmt(nf.corr_nfci_spy_fwd12, 2)}, pero ordena la ` +
     `recesión: con NFCI &gt;0,5 hubo recesión en los 12 meses siguientes el ` +
     `${fmt(NF.buckets[3].recession_next12_share_pct, 0)}% de los meses, contra ` +
     `${fmt(NF.buckets[0].recession_next12_share_pct, 0)}% con NFCI &lt;−0,5.`;
@@ -204,7 +204,7 @@
       `Si el oro (GLD) se moviera ${signed(r.gold_move_pct, 0)}% en un mes, la beta completa ` +
       `(${fmt(gm.beta_gld, 2)}) implicaría GDX ${signed(r.gdx_implied_beta_pct, 1)}% y la ` +
       `rodante 36 meses (${fmt(gm.beta_roll36, 2)}) ${signed(r.gdx_implied_roll_pct, 1)}%: ` +
-      `aritmética beta × movimiento, sin alfa — y el alfa histórico fue el problema ` +
+      `aritmética beta × movimiento, sin alfa, y el alfa histórico fue el problema ` +
       `(CAGR ${fmt(gm.gdx.cagr_pct, 1)}% contra ${fmt(gm.gld.cagr_pct, 1)}% del oro). ` +
       `No es una previsión del oro.`;
     return r.gdx_implied_beta_pct;
@@ -244,7 +244,7 @@
   $("gdx-facts").textContent =
     `Captura mediana: en meses de oro alcista GDX ${signed(gm.capture_up_median_pct, 1)}% ` +
     `contra GLD ${signed(gm.gld_up_median_pct, 1)}%; en bajistas ` +
-    `${signed(gm.capture_down_median_pct, 1)}% contra ${signed(gm.gld_down_median_pct, 1)}% — ` +
+    `${signed(gm.capture_down_median_pct, 1)}% contra ${signed(gm.gld_down_median_pct, 1)}%, ` +
     `amplifica más la caída que la subida. Ganó al oro solo el ${fmt(gm.win_months_pct, 0)}% ` +
     `de los meses; corr. con GLD ${fmt(gm.corr_gld, 2)} y con SPY ${fmt(gm.corr_spy, 2)}; ` +
     `beta contra GC=F ${fmt(gm.beta_gc, 2)} (robustez). Yield de distribución GDX ` +
@@ -324,7 +324,7 @@
   $("schd-facts").textContent =
     `Captura mediana: meses SPY alcistas SCHD ${signed(dg.capture_up_median_pct, 1)}% contra ` +
     `${signed(dg.spy_up_median_pct, 1)}%; bajistas ${signed(dg.capture_down_median_pct, 1)}% ` +
-    `contra ${signed(dg.spy_down_median_pct, 1)}% — amortigua poco en la mediana, más en el ` +
+    `contra ${signed(dg.spy_down_median_pct, 1)}%, amortigua poco en la mediana, más en el ` +
     `drawdown. Ganó a SPY el ${fmt(dg.win_months_pct, 0)}% de los meses y en ventanas de 36 ` +
     `meses solo el ${fmt(dg.excess36_win_pct, 0)}% (exceso actual ` +
     `${signed(dg.excess36_current_pct, 1)}% acumulado). Ratio SCHD/SPY en ` +

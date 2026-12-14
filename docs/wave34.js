@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 34 — composición del PCE duraderos/no
+/* Finance Analytics ola 34, composición del PCE duraderos/no
    duraderos/servicios (CLI, duraderos ya en CXV), inventarios
    contra inversión fija dentro de I (CLII, inventarios/PIB ya
    en CXIV, C/I/G en CXLVIII), blockchain BLOK contra BKCH
@@ -97,7 +97,7 @@
   $("pc-bucket-table").querySelector("tbody").innerHTML =
     PC.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.months, 0)}</td>` +
-      `<td>${b.spy_fwd12_median_pct === null ? "—" : signed(b.spy_fwd12_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd12_median_pct === null ? "-" : signed(b.spy_fwd12_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("pc-era-table").querySelector("tbody").innerHTML =
     PC.eras.map(e =>
@@ -177,7 +177,7 @@
     IV.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("ifx-era-table").querySelector("tbody").innerHTML =
     IV.eras.map(e =>
@@ -259,7 +259,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("blk-era-table").querySelector("tbody").innerHTML =
     BC.eras.map(e =>
       `<tr><td>${e.era}</td>` +
@@ -337,7 +337,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("sml-era-table").querySelector("tbody").innerHTML =
     SC.eras.map(e =>
       `<tr><td>${e.era}</td>` +

@@ -1,4 +1,4 @@
-# Borrador — Spreads de crédito (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Spreads de crédito (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -9,7 +9,7 @@
 ## Texto propuesto
 
 El spread es el precio del miedo a impagar, y hoy pagan poco por
-él: Baa de Moody's en 1.56 pp sobre el Tesoro 10a — percentil 10
+él: Baa de Moody's en 1.56 pp sobre el Tesoro 10a, percentil 10
 desde 1986 (mediana 2.13 pp, máximo 6.16 pp en diciembre de
 2008). El OAS high yield ICE está en 3.76 pp.
 

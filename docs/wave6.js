@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 6 — dividendos vs recompra (XX, datos reales),
+/* Finance Analytics ola 6, dividendos vs recompra (XX, datos reales),
    oro/bitcoin (XXI, datos reales), eventos FOMC (XXII, datos reales +
    fechas oficiales Fed) y tax-loss harvesting (XXIII, modelo).
    Validado en tests/validate_wave6.js. */
@@ -74,8 +74,8 @@
     `<td>${fmt(r.final_multiple, 2)}×</td><td>${fmt(r.cagr_pct, 2)}%</td>` +
     `<td>${fmt(r.vol_pct, 1)}%</td><td>${fmt(r.sharpe, 2)}</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.ticker === "SPY" ? "—" : fmt(DIV.corr_vs_spy[r.ticker], 2)}</td>` +
-    `<td>${r.ticker === "SPY" ? "—" : fmt(DIV.rolling_3y[r.ticker].win_pct, 1) + "%"}</td></tr>`
+    `<td>${r.ticker === "SPY" ? "-" : fmt(DIV.corr_vs_spy[r.ticker], 2)}</td>` +
+    `<td>${r.ticker === "SPY" ? "-" : fmt(DIV.rolling_3y[r.ticker].win_pct, 1) + "%"}</td></tr>`
   ).join("");
   $("div-windows-table").querySelector("tbody").innerHTML = DIV.windows.map(w =>
     `<tr><td>${w.window}<span class="sub">${w.start} → ${w.end}</span></td>` +
@@ -211,7 +211,7 @@
     `<tr><td>${e.date}</td><td>${signed(e.spy_pre_pct, 2)}%</td>` +
     `<td class="${e.spy_day_pct < 0 ? "neg" : "pos"}">${signed(e.spy_day_pct, 2)}%</td>` +
     `<td>${signed(e.spy_post5_pct, 2)}%</td>` +
-    `<td>${e.vix_day_change == null ? "—" : signed(e.vix_day_change, 2)}</td></tr>`).join("");
+    `<td>${e.vix_day_change == null ? "-" : signed(e.vix_day_change, 2)}</td></tr>`).join("");
   const worst = FOMC.events_list.reduce((a, b) => b.spy_day_pct < a.spy_day_pct ? b : a);
   const best = FOMC.events_list.reduce((a, b) => b.spy_day_pct > a.spy_day_pct ? b : a);
   $("fomc-facts").textContent =

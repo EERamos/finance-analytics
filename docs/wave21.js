@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 21 — ventas grupo de control vs PCE
+/* Finance Analytics ola 21, ventas grupo de control vs PCE
    (LXXXIX), confianza empresarial Filadelfia/Empire State sin NFIB
    (XC), utilities XLU como proxy de bono (XCI) y dividendo
    internacional VYMI vs VXUS (XCII). Datos reales FRED/yfinance;
@@ -208,7 +208,7 @@
       `completa (${signed(ut.beta_xlu_10, 2)}%/pp) implicaría XLU ` +
       `${signed(r.xlu_implied_beta_pct, 1)}% y la rodante 36 meses ` +
       `(${signed(ut.beta_roll36, 2)}%/pp) ${signed(r.xlu_implied_roll_pct, 1)}%: aritmética ` +
-      `beta × cambio, sin alfa — y el alfa histórico fue ${signed(ut.alpha_xlu_pct, 2)}% ` +
+      `beta × cambio, sin alfa, y el alfa histórico fue ${signed(ut.alpha_xlu_pct, 2)}% ` +
       `mensual. No es duración publicada ni previsión de tipos.`;
     return r.xlu_implied_beta_pct;
   }
@@ -246,7 +246,7 @@
       `<td>${fmt(b.xlu_win_spy_pct, 0)}%</td></tr>`).join("");
   $("ut-facts").textContent =
     `Betas por era (XLU a Δ10a): ${UT.eras.map(e =>
-      `${e.era} ${signed(e.beta_xlu_10, 1)}`).join("; ")} — la era reciente triplica la ` +
+      `${e.era} ${signed(e.beta_xlu_10, 1)}`).join("; ")}, la era reciente triplica la ` +
     `completa. Corr. XLU-TLT ${fmt(ut.corr_xlu_tlt, 2)} contra XLU-SPY ` +
     `${fmt(ut.corr_xlu_spy, 2)} (beta a SPY ${fmt(ut.beta_xlu_spy, 2)}): defensiva bursátil ` +
     `con sesgo a tipos, no sustituto del bono. Yield de distribución TTM, no SEC. ` +

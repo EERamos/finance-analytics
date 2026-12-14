@@ -18,7 +18,7 @@ def check(name, cond):
     assert cond, name
     ok += 1
 
-# DCF: caso cerrado conocido — FCF constante 100, g=0, WACC=10%, gT=0:
+# DCF: caso cerrado conocido, FCF constante 100, g=0, WACC=10%, gT=0:
 # perpetuidad pura => EV = 100/0.10 = 1000 exacto
 r = dcf(100, 0.0, 0.10, 0.0)
 check("DCF perpetuidad EV=1000", abs(r["enterprise_value"] - 1000) < 1e-9)

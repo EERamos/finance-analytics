@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 7 — factores (XXIV, datos reales), escalera de
+/* Finance Analytics ola 7, factores (XXIV, datos reales), escalera de
    bonos + prima realizada (XXV, datos reales + simulador), Fed model
    (XXVI, datos Shiller hasta 2023-06 + TNX actual) y secuencia/
    glidepaths (XXVII, modelo). Validado en tests/validate_wave7.js. */
@@ -41,7 +41,7 @@
     `en los últimos 10 años IWF hizo ${signed(last10.IWF, 0)}% contra ${signed(last10.IWD, 0)}% ` +
     `de IWD, y el ratio valor/crecimiento está ${fmt(FAC.ratios.iwd_iwf.pct_from_max, 0)}% ` +
     `bajo su máximo de ${FAC.ratios.iwd_iwf.max_date}. Una prima que tarda décadas en ` +
-    `aparecer — si aparece — es indistinguible de no tenerla para quien la cobra.`;
+    `aparecer, si aparece, es indistinguible de no tenerla para quien la cobra.`;
   $("fac-note").textContent = `${FAC.meta.common_start} → ${FAC.meta.cutoff} · retorno total ajustado`;
   const facChart = makeChart($("fac-chart"), $("fac-tip"), $("fac-readout"), () => {
     const series = [];
@@ -68,9 +68,9 @@
     `<td>${fmt(r.final_multiple, 2)}×</td><td>${fmt(r.cagr_pct, 2)}%</td>` +
     `<td>${fmt(r.vol_pct, 1)}%</td><td>${fmt(r.sharpe, 2)}</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${r.beta_vs_spy == null ? "—" : fmt(r.beta_vs_spy, 2)}</td>` +
-    `<td>${r.alpha_ann_pct == null ? "—" : signed(r.alpha_ann_pct, 2) + "%"}</td>` +
-    `<td>${r.ticker === "SPY" ? "—" : fmt(FAC.rolling[r.ticker]["10y"].win_pct, 1) + "%"}</td></tr>`
+    `<td>${r.beta_vs_spy == null ? "-" : fmt(r.beta_vs_spy, 2)}</td>` +
+    `<td>${r.alpha_ann_pct == null ? "-" : signed(r.alpha_ann_pct, 2) + "%"}</td>` +
+    `<td>${r.ticker === "SPY" ? "-" : fmt(FAC.rolling[r.ticker]["10y"].win_pct, 1) + "%"}</td></tr>`
   ).join("");
   const eraRows = FAC.eras.map(e => ({ name: e.era, ...e }))
     .concat(FAC.windows.slice(0, 3).map(w => ({ name: w.window, ...w })));
@@ -101,7 +101,7 @@
     `vale <strong>${signed(ladP1.ladder_change_pct, 1)}%</strong> menos, parecido al bono ` +
     `único a 10 años (${signed(ladP1.bullet10_change_pct, 1)}%). La escalera ordena ` +
     `vencimientos y reinversión; no es un escudo. Y la prima por plazo realizada desde ` +
-    `2002 — exceso rodante de 3 años sobre SHY — fue mediana +${fmt(rpI.median_excess_ann_pct, 1)}% ` +
+    `2002, exceso rodante de 3 años sobre SHY, fue mediana +${fmt(rpI.median_excess_ann_pct, 1)}% ` +
     `anual en IEF y +${fmt(rpT.median_excess_ann_pct, 1)}% en TLT, pero hoy va ` +
     `${signed(rpT.current_pct, 1)}% en TLT: cobrar plazo fue rentable en media y brutal ` +
     `en el tramo 2022–2023.`;
@@ -177,9 +177,9 @@
     `<tr><td>${r.label}</td><td>${fmt(r.final_multiple, 2)}×</td>` +
     `<td>${fmt(r.cagr_pct, 2)}%</td><td>${fmt(r.vol_pct, 1)}%</td>` +
     `<td class="neg">${fmt(r.max_dd_pct, 1)}%</td>` +
-    `<td>${LAD.corr_vs_spy[r.ticker] == null ? "—" : fmt(LAD.corr_vs_spy[r.ticker], 2)}</td>` +
+    `<td>${LAD.corr_vs_spy[r.ticker] == null ? "-" : fmt(LAD.corr_vs_spy[r.ticker], 2)}</td>` +
     `<td>${LAD.realized_term_premium[r.ticker] ?
-      signed(LAD.realized_term_premium[r.ticker].median_excess_ann_pct, 2) + "%/año" : "—"}</td></tr>`
+      signed(LAD.realized_term_premium[r.ticker].median_excess_ann_pct, 2) + "%/año" : "-"}</td></tr>`
   ).join("");
   $("lad-facts").textContent =
     `Desde 2002: SHY ${fmt(shy.final_multiple, 2)}× (DD ${fmt(shy.max_dd_pct, 1)}%), IEF ` +
@@ -200,8 +200,8 @@
     `termina ahí y no se inventa el E/P actual) el gap E/P − GS10 fue positivo el ` +
     `${fmt(FED.gap_stats.positive_pct, 0)}% de los meses, con mediana ` +
     `${signed(FED.gap_stats.median_pp, 2)} pp. Pero en 1982–1999 fue positivo solo el ` +
-    `${fmt(era82.gap_positive_pct, 1)}% del tiempo — «caro» durante 18 años de mercado ` +
-    `alcista — y el quintil de gap más bajo aun así entregó ${fmt(q1.fwd_real_ann_pct, 1)}% ` +
+    `${fmt(era82.gap_positive_pct, 1)}% del tiempo, «caro» durante 18 años de mercado ` +
+    `alcista, y el quintil de gap más bajo aun así entregó ${fmt(q1.fwd_real_ann_pct, 1)}% ` +
     `real anual a 10 años, contra ${fmt(q5.fwd_real_ann_pct, 1)}% del quintil más alto. ` +
     `El gap ordena algo (corr. ${fmt(FED.forward_corr["10y"].corr, 2)} con el retorno real ` +
     `a 10 años); como regla binaria de asignación, es una trampa: compara un flujo real ` +
@@ -244,7 +244,7 @@
     `quintiles y el «gap justo» depende de inflación y crecimiento esperados, que el modelo ` +
     `no contiene. Hoy el bono paga ${fmt(FED.current_bond.tnx_pct, 2)}%: para igualarlo, el ` +
     `mercado necesitaría E/P de ${fmt(FED.current_bond.ey_needed_pct, 2)}% (P/E ` +
-    `${fmt(FED.current_bond.implied_pe_to_match, 1)}×) — aritmética, no veredicto. ` +
+    `${fmt(FED.current_bond.implied_pe_to_match, 1)}×), aritmética, no veredicto. ` +
     `Código: valuation/fed_model.py.`;
 
   /* ================= XXVII. Secuencia y glidepaths (modelo) ================= */
@@ -254,7 +254,7 @@
     `el estático 60/40 acierta el <strong>${fmt(GLI.base.eq60.success_pct, 1)}%</strong> de ` +
     `las trayectorias, el decreciente 80→40 el ${fmt(GLI.base.down.success_pct, 1)}%, el ` +
     `creciente 40→80 el ${fmt(GLI.base.up.success_pct, 1)}% y el 100% acciones solo el ` +
-    `${fmt(GLI.base.eq100.success_pct, 1)}% — aunque su mediana final ` +
+    `${fmt(GLI.base.eq100.success_pct, 1)}%, aunque su mediana final ` +
     `(${fmt(GLI.base.eq100.median_final, 0)}) supera a la del 60/40 ` +
     `(${fmt(GLI.base.eq60.median_final, 0)}). Éxito y riqueza mediana tiran en direcciones ` +
     `opuestas. Y la secuencia manda: el mismo conjunto de retornos (−30%, −20%, +8%×28) ` +
@@ -369,7 +369,7 @@
   const g5 = GLI.grid.find(g => g.key === "eq60" && g.withdrawal_rate_pct === 5);
   $("gli-facts").textContent =
     `Sensibilidad: 60/40 con retiro 3% acierta ${fmt(g3.success_pct, 1)}% y con 5% ` +
-    `${fmt(g5.success_pct, 1)}% — el gasto domina al glidepath. El creciente 40→80 ` +
+    `${fmt(g5.success_pct, 1)}%, el gasto domina al glidepath. El creciente 40→80 ` +
     `protege la secuencia temprana (menos acciones cuando el saldo es mayor) a cambio ` +
     `de mediana menor que el decreciente. Sin valoración inicial, inflación separada, ` +
     `impuestos, pensión ni ajuste de gasto: aritmética de secuencia, no un plan. ` +

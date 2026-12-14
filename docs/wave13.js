@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 13 — amplitud laboral (XLIX), SLOOS (L),
+/* Finance Analytics ola 13, amplitud laboral (XLIX), SLOOS (L),
    equiponderado RSP/SPY (LI) y ratio cobre/oro (LII). Datos reales
    FRED/yfinance; escenarios = consulta de tabla etiquetada.
    Validado en tests/validate_wave13.js. */
@@ -146,8 +146,8 @@
     SLO.episodes.map(e =>
       `<tr${e.recession_within_8q ? "" : ' class="hl"'}><td>${e.start.slice(0, 7)} → ${e.end.slice(0, 7)}</td>` +
       `<td>${fmt(e.quarters_above, 0)}</td><td>${fmt(e.peak_pct, 0)}%</td>` +
-      `<td>${e.recession_start ? e.recession_start.slice(0, 7) : "— (sin recesión en 8T)"}</td>` +
-      `<td>${e.loan_yoy_fwd4q_pct == null ? "—" : signed(e.loan_yoy_fwd4q_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${e.recession_start ? e.recession_start.slice(0, 7) : "- (sin recesión en 8T)"}</td>` +
+      `<td>${e.loan_yoy_fwd4q_pct == null ? "-" : signed(e.loan_yoy_fwd4q_pct, 1) + "%"}</td></tr>`).join("");
   $("slo-facts").textContent =
     `Donde sí manda la encuesta es en el crédito: corr(endurecimiento, crédito i.a.) ` +
     `${fmt(sc.corr_sloos_loan_same, 2)} contemporánea y ${fmt(sc.corr_sloos_loan_fwd4q, 2)} ` +
@@ -209,7 +209,7 @@
     `<td>${fmt(b.fwd12_pct_positive, 0)}%</td></tr>`).join("");
   $("ew-facts").textContent =
     `Sin reversión explotable en esta muestra: corr(exceso 12m pasado, forward) ` +
-    `${fmt(ec.corr_past12_fwd12_excess, 2)} — que RSP venga rezagado no predice que rebote; ` +
+    `${fmt(ec.corr_past12_fwd12_excess, 2)}, que RSP venga rezagado no predice que rebote; ` +
     `el cuartil líder siguió ganando más a menudo que el rezagado. Drawdown relativo máximo ` +
     `${fmt(ec.max_rel_dd_pct, 1)}% (valle ${ec.max_rel_dd_date.slice(0, 7)}). ` +
     `Código: strategies/equal_weight_concentration.py.`;
@@ -220,7 +220,7 @@
   $("cu-intro").innerHTML =
     `El relato dice que el cobre (industria) sobre el oro (refugio) anticipa el rendimiento ` +
     `a 10 años. El ratio está en percentil <strong>${fmt(cc.ratio_percentile, 0)}</strong> ` +
-    `desde ${cc.start_month.slice(0, 7)} — el oro ha corrido mucho más que el cobre — aunque ` +
+    `desde ${cc.start_month.slice(0, 7)}, el oro ha corrido mucho más que el cobre, aunque ` +
     `sube ${signed(cc.ratio_chg12_pct, 0)}% en 12 meses, con el 10a en ${fmt(cc.y10_pct, 2)}% ` +
     `(media mensual, ${signed(cc.y_chg12_pp, 2)} pp en el año). La correlación de cambios a ` +
     `12 meses es ${fmt(cc.corr_changes12, 2)} contemporánea, pero forward se deshace: los ` +

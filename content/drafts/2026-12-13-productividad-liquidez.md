@@ -1,4 +1,4 @@
-# Borrador — Productividad y liquidez (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Productividad y liquidez (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -13,7 +13,7 @@ La productividad es el antiinflacionario sin coste: +2,39%
 interanual en 2026Q3, con coste laboral unitario +1,77% y
 compensación real +0,73%. Desde 1947 la productividad se
 multiplicó por 5,5 y la compensación real por 3,2 (ratio 58,5;
-en 1973 era 94,4) — con la letra pequeña de que cada serie usa
+en 1973 era 94,4), con la letra pequeña de que cada serie usa
 su deflactor. Y el coste unitario coincide con el IPC
 (corr. 0,81 contemporánea), no lo adelanta.
 

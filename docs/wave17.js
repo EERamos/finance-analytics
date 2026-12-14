@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 17 — crédito al consumo (LXIX), beneficios
+/* Finance Analytics ola 17, crédito al consumo (LXIX), beneficios
    corporativos y cuota de beneficio (LXX), deuda emergente EMB vs
    EMLC (LXXI) y bitcoin: vol/correlación/recuperación (LXXII).
    Datos reales FRED/yfinance; escenarios = consulta de tabla o
@@ -123,7 +123,7 @@
     `antes de impuestos ${fmt(cp.cp_trn, 1)} billones USD SAAR, ` +
     `${signed(cp.cp_yoy_pct, 0)}% interanual contra PIB ${signed(cp.gdp_yoy_pct, 0)}%: ` +
     `el pastel crece y la porción corporativa también. No es el margen neto del ` +
-    `S&amp;P 500 — es toda la economía corporativa — y CP lleva ajustes IVA/CCAdj que ` +
+    `S&amp;P 500, es toda la economía corporativa, y CP lleva ajustes IVA/CCAdj que ` +
     `CPATAX no replica, así que su diferencia no es «el impuesto».`;
   numbers("cp-numbers", [
     ["Cuota CPATAX/GDI", fmt(cp.share_pct, 1) + "%", ""],
@@ -191,7 +191,7 @@
     `Mismo emisor, distinta divisa, otro activo: desde ${em.start.slice(0, 4)} EMB ` +
     `(deuda emergente en dólares) rindió <strong>CAGR ${fmt(em.emb.cagr_pct, 1)}%</strong> ` +
     `con vol ${fmt(em.emb.vol_pct, 0)}%, y EMLC (moneda local) ` +
-    `<strong>${fmt(em.emlc.cagr_pct, 1)}%</strong> con vol ${fmt(em.emlc.vol_pct, 0)}% — ` +
+    `<strong>${fmt(em.emlc.cagr_pct, 1)}%</strong> con vol ${fmt(em.emlc.vol_pct, 0)}%, ` +
     `${fmt(Math.abs(em.emlc_minus_emb_cagr_pp), 1)} pp al año menos asumiendo más ` +
     `riesgo. La diferencia es el dólar: beta mensual a UUP de ` +
     `${fmt(em.emlc.beta_uup, 1)} en EMLC (corr. ${fmt(em.emlc.corr_uup, 2)}) contra ` +
@@ -249,7 +249,7 @@
       `<td class="${cls(a.cagr_pct)}">${signed(a.cagr_pct, 1)}%</td>` +
       `<td>${fmt(a.vol_pct, 1)}%</td>` +
       `<td class="neg">${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
-      `<td>${a.beta_uup === null ? "—" : fmt(a.beta_uup, 2)}</td></tr>`).join("");
+      `<td>${a.beta_uup === null ? "-" : fmt(a.beta_uup, 2)}</td></tr>`).join("");
   $("em-bucket-table").querySelector("tbody").innerHTML =
     EM.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.months, 0)}</td>` +

@@ -1,4 +1,4 @@
-# Borrador — Esports no pagaron el nicho y VTI/ITOT son el mismo mercado (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Esports no pagaron el nicho y VTI/ITOT son el mismo mercado (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

@@ -1,4 +1,4 @@
-# Borrador — Riesgo de secuencia y glidepaths (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Riesgo de secuencia y glidepaths (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

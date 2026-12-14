@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 15 — sostenibilidad fiscal (LIX), comercio y
+/* Finance Analytics ola 15, sostenibilidad fiscal (LIX), comercio y
    pass-through de importación (LX), energía limpia vs XLE (LXI) y
    correlación bono-acción por régimen (LXII). Datos reales
    FRED/yfinance; escenarios = consulta de tabla o aritmética
@@ -93,7 +93,7 @@
       `<td>${fmt(d.interest_revenue_mean_pct, 1)}%</td></tr>`).join("");
   $("fs-facts").textContent =
     `Contexto: intereses/ingresos tocó ${fmt(fc.interest_revenue.max, 1)}% en ` +
-    `${fc.interest_revenue.max_date.slice(0, 7)} con deuda mucho menor — tipos altos duelen ` +
+    `${fc.interest_revenue.max_date.slice(0, 7)} con deuda mucho menor, tipos altos duelen ` +
     `más con el stock actual. Ingresos ${fmt(fc.receipts_gdp.current, 1)}% del PIB; superávit ` +
     `solo el ${fmt(fc.pct_years_surplus, 0)}% de los años desde 1929 y déficit >3% del PIB el ` +
     `${fmt(fc.pct_years_deficit_above_3, 0)}%. Deuda total (incluye intra-gobierno y Fed), no ` +
@@ -305,7 +305,7 @@
   $("be-facts").textContent =
     `Paradoja forward: tras correlación rodante >+0,3 el 60/40 forward 12m mediano fue ` +
     `${signed(BE.corr_buckets[3].p6040_fwd12_median_pct, 1)}% (${fmt(BE.corr_buckets[3].months, 0)} ` +
-    `meses solapados, rebote post-2022) — correlación alta marcó daño ya hecho, no daño ` +
+    `meses solapados, rebote post-2022), correlación alta marcó daño ya hecho, no daño ` +
     `futuro. Ambos negativos el ${fmt(bc.pct_months_both_negative, 0)}% de los meses; IEF ` +
     `mediano ${signed(bc.ief_median_spy_worst_decile_pct, 1)}% en el peor decil de SPY. ` +
     `Robustez: corr. rodante SPY-TLT ${signed(bc.roll36_tlt_current, 2)} y SPY-AGG ` +

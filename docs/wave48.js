@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 48 — comunicación PCE por
+/* Finance Analytics ola 48, comunicación PCE por
    dentro anual (CCVII, detalle trimestral inexistente
    en FRED: pivote declarado, internet desde 1987),
    estructuras manufactura contra comercial anual
@@ -101,8 +101,8 @@
   $("pcd-bucket-table").querySelector("tbody").innerHTML =
     PC.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("pcd-era-table").querySelector("tbody").innerHTML =
     PC.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -110,7 +110,7 @@
       `<td>${fmt(e.internet_comm_median_pct, 1)}%</td>` +
       `<td>${fmt(e.postal_comm_median_pct, 1)}%</td>` +
       `<td>${fmt(e.comm_other_median_pct, 1)}%</td>` +
-      `<td>${e.comm_pce_median_pct === null ? "—" : fmt(e.comm_pce_median_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${e.comm_pce_median_pct === null ? "-" : fmt(e.comm_pce_median_pct, 1) + "%"}</td></tr>`).join("");
   $("pcd-facts").textContent =
     `El rubro suma ${fmt(pc.comm_bn, 0)} miles de millones: telecomunicación ` +
     `${fmt(pc.telecom_bn, 0)}, internet ${fmt(pc.internet_bn, 0)} y postal ` +
@@ -179,8 +179,8 @@
   $("smc-bucket-table").querySelector("tbody").innerHTML =
     SM.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("smc-era-table").querySelector("tbody").innerHTML =
     SM.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -243,7 +243,7 @@
         `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
         `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
         `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-        `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+        `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
     $(cfg.prefix + "-era-table").querySelector("tbody").innerHTML =
       D.eras.map(e =>
         `<tr><td>${e.era}</td><td class="${cls(e[cfg.aKey + "_pct"])}">${signed(e[cfg.aKey + "_pct"], 0)}%</td>` +

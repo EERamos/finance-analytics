@@ -1,4 +1,4 @@
-# Borrador — Regímenes de inflación y dólar (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Regímenes de inflación y dólar (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).
@@ -18,7 +18,7 @@ Con inflación baja (<2%) fue al revés: SPY +21.7% real
 anualizado. El activo «defensivo» depende del régimen.
 
 El dólar manda parecido: DXY en 105.51, percentil 79 desde
-1971, pero el dólar amplio de la Fed en percentil 97 — no
+1971, pero el dólar amplio de la Fed en percentil 97, no
 cuentan lo mismo (el DXY es 57.6% euro).
 
 Beta mensual frente al DXY: emergentes −1.77, desarrollados

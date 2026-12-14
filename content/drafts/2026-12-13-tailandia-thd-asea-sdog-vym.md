@@ -1,4 +1,4 @@
-# Borrador — Tailandia THD/ASEA y SDOG/VYM (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Tailandia THD/ASEA y SDOG/VYM (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

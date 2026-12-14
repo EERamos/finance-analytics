@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 46 — PCE social y religioso anual
+/* Finance Analytics ola 46, PCE social y religioso anual
    (CLXXXXIX, trimestral DSOC inexistente en FRED y reparto
    religioso/bienestar no es serie PCE: pivote declarado con
    detalle NPISH por tipo), estructuras oficina contra salud
@@ -97,17 +97,17 @@
   $("psr-bucket-table").querySelector("tbody").innerHTML =
     PS.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("psr-era-table").querySelector("tbody").innerHTML =
     PS.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
       `<td>${fmt(e.soc_other_median_pct, 1)}%</td>` +
-      `<td>${e.soc_pce_median_pct === null ? "—" : fmt(e.soc_pce_median_pct, 1) + "%"}</td>` +
-      `<td>${e.rel_pair_median_pct === null ? "—" : fmt(e.rel_pair_median_pct, 0) + "%"}</td>` +
-      `<td>${e.ss_pair_median_pct === null ? "—" : fmt(e.ss_pair_median_pct, 0) + "%"}</td>` +
-      `<td>${e.rel_rec_gross_median_pct === null ? "—" : fmt(e.rel_rec_gross_median_pct, 1) + "%"}</td>` +
-      `<td>${e.ss_rec_gross_median_pct === null ? "—" : fmt(e.ss_rec_gross_median_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${e.soc_pce_median_pct === null ? "-" : fmt(e.soc_pce_median_pct, 1) + "%"}</td>` +
+      `<td>${e.rel_pair_median_pct === null ? "-" : fmt(e.rel_pair_median_pct, 0) + "%"}</td>` +
+      `<td>${e.ss_pair_median_pct === null ? "-" : fmt(e.ss_pair_median_pct, 0) + "%"}</td>` +
+      `<td>${e.rel_rec_gross_median_pct === null ? "-" : fmt(e.rel_rec_gross_median_pct, 1) + "%"}</td>` +
+      `<td>${e.ss_rec_gross_median_pct === null ? "-" : fmt(e.ss_rec_gross_median_pct, 0) + "%"}</td></tr>`).join("");
   $("psr-facts").textContent =
     `El rubro PCE suma ${fmt(ps.soc_bn, 0)} miles de millones sobre otros ` +
     `servicios de ${fmt(ps.other_bn, 0)}; su cuota era ${fmt(ps.soc_min_pct, 1)}% ` +
@@ -178,8 +178,8 @@
   $("soh-bucket-table").querySelector("tbody").innerHTML =
     SO.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.years, 0)}</td>` +
-      `<td>${b.spy_fwd1_median_pct === null ? "—" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
-      `<td>${b.recession_share_pct === null ? "—" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
+      `<td>${b.spy_fwd1_median_pct === null ? "-" : signed(b.spy_fwd1_median_pct, 1) + "%"}</td>` +
+      `<td>${b.recession_share_pct === null ? "-" : fmt(b.recession_share_pct, 0) + "%"}</td></tr>`).join("");
   $("soh-era-table").querySelector("tbody").innerHTML =
     SO.eras.map(e =>
       `<tr><td>${e.era}</td><td>${fmt(e.years, 0)}</td>` +
@@ -244,7 +244,7 @@
         `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
         `<td>${fmt(a.beta_spy, 2)}</td><td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
         `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-        `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+        `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
     $(cfg.prefix + "-era-table").querySelector("tbody").innerHTML =
       D.eras.map(e =>
         `<tr><td>${e.era}</td><td class="${cls(e[cfg.aKey + "_pct"])}">${signed(e[cfg.aKey + "_pct"], 0)}%</td>` +

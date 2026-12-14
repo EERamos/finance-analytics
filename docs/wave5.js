@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 5 — momentum sectorial (XVI, datos reales),
+/* Finance Analytics ola 5, momentum sectorial (XVI, datos reales),
    curva de tipos (XVII, datos reales), peso/dólar (XVIII, datos
    reales) y retiro Monte Carlo (XIX, modelo con semilla compartida
    con Python). Validado en tests/validate_wave5.js. */
@@ -156,7 +156,7 @@
     `Subperiodos (CAGR momentum vs SPY): ` +
     MOM.subperiods.map(s => `${s.label} ${fmt(s.momentum_cagr_pct)}% vs ${fmt(s.spy_cagr_pct)}%`).join(" · ") +
     `. Fragilidad: la rejilla lookback×top da CAGR entre ${fmt(Math.min(...fragCagrs), 2)}% y ` +
-    `${fmt(Math.max(...fragCagrs), 2)}% — ninguna celda rescata la ventaja tras costes frente a ` +
+    `${fmt(Math.max(...fragCagrs), 2)}%, ninguna celda rescata la ventaja tras costes frente a ` +
     `equiponderar. Drawdown sobre cierres mensuales (el intra-mes fue más profundo). ` +
     `${MOM.meta.universe_note}. Sin impuestos. Fuente: ${MOM.meta.source}. ` +
     `Código: strategies/sector_momentum.py.`;
@@ -255,7 +255,7 @@
   $("yc-forward-table").querySelector("tbody").innerHTML = fwd.map(r =>
     `<tr><td>${r.episode_start}</td>` +
     [r.spy_fwd_6m_pct, r.spy_fwd_12m_pct, r.spy_fwd_24m_pct].map(v =>
-      v === null ? "<td>—</td>" :
+      v === null ? "<td>-</td>" :
       `<td class="${v >= 0 ? "pos" : "neg"}">${signed(v)}%</td>`).join("") +
     "</tr>").join("");
   $("yc-facts").textContent =
@@ -274,7 +274,7 @@
     `anual en pesos</strong> sin cobertura. Y con menos susto del esperado: vol ` +
     `${fmt(MXN.meta.vol_mxn_pct)}% en MXN vs ${fmt(MXN.meta.vol_usd_pct)}% en USD, y peor ` +
     `drawdown ${fmt(MXN.meta.max_dd_mxn_pct)}% vs ${fmt(MXN.meta.max_dd_usd_pct)}%. La razón: ` +
-    `correlación diaria activo-divisa de ${fmt(MXN.meta.corr_daily_asset_fx, 2)} — cuando la ` +
+    `correlación diaria activo-divisa de ${fmt(MXN.meta.corr_daily_asset_fx, 2)}, cuando la ` +
     `bolsa cae, el peso suele depreciarse y amortigua. En la GFC: SPY ${fmt(gfc.spy_usd_pct)}% ` +
     `en USD pero ${fmt(gfc.spy_mxn_pct)}% en MXN; en el COVID, ${fmt(covid.spy_usd_pct)}% → ` +
     `${fmt(covid.spy_mxn_pct)}%. No siempre: en 2022 el peso se apreció y empeoró el golpe ` +
@@ -425,7 +425,7 @@
     WD.sensitivity.map(s => `μ ${fmt(s.mu_pct, 0)}%/σ ${fmt(s.sigma_pct, 0)}% → ${fmt(s.success_pct)}%`).join(" · ") +
     `. El orden de los retornos importa más que la media: una mala primera década con retiros ` +
     `fijos deja poco capital para recuperarse. Sin impuestos, comisiones, pensión, vivienda ni ` +
-    `recorte de gasto en años malos — todo eso movería el resultado. Código: risk/withdrawal_mc.py.`;
+    `recorte de gasto en años malos, todo eso movería el resultado. Código: risk/withdrawal_mc.py.`;
 
   /* ---------- polish 2: volver arriba + redibujo hero ---------- */
   const toTop = $("to-top");

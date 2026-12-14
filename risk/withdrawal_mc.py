@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monte Carlo de retiro (ola 5) — MODELO etiquetado, sin datos de mercado.
+"""Monte Carlo de retiro (ola 5), MODELO etiquetado, sin datos de mercado.
 
 Todo en términos reales (la inflación ya está descontada de los
 retornos): capital inicial genérico 100, retiro anual fijo W = tasa ×

@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 23 — pedidos core de capex (XCIX),
+/* Finance Analytics ola 23, pedidos core de capex (XCIX),
    pipeline PPI hacia el IPC (C), aeroespacial/defensa ITA/XAR
    ante tipos (CI) y baja volatilidad USMV/SPLV en vivo (CII).
    Datos reales FRED/yfinance; escenarios = consulta de tabla,

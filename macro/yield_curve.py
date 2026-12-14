@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Curva de tipos EE. UU. e inversión 10a-3m (ola 5) — datos reales.
+"""Curva de tipos EE. UU. e inversión 10a-3m (ola 5), datos reales.
 
 Series yfinance (rendimientos en %): ^IRX (letras 13 semanas, desde
 1960), ^FVX (5 años, 1962), ^TNX (10 años, 1962), ^TYX (30 años, 1977).

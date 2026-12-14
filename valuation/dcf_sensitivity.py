@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DCF de sensibilidad — modelo ILUSTRATIVO, sin empresa real.
+"""DCF de sensibilidad, modelo ILUSTRATIVO, sin empresa real.
 
 No se usan cifras reportadas de ninguna compañía: no hay en el repo una
 fuente gratuita verificada de estados financieros con fecha de corte, así
@@ -9,7 +9,7 @@ ficticia: FCF inicial = 100 unidades monetarias, crecimiento constante
 g durante 10 años, valor terminal de Gordon con gT, descuento WACC.
 La misma fórmula corre en Python (aquí, rejilla de referencia) y en JS
 (docs/wave3.js); tests/test_wave3.py + tests/validate_wave3.js comprueban
-que coinciden. Análisis/educación — no es asesoramiento de inversión.
+que coinciden. Análisis/educación, no es asesoramiento de inversión.
 
 Uso: python valuation/dcf_sensitivity.py
 """

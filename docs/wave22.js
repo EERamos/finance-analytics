@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 22 — rotación laboral JOLTS (XCIV),
+/* Finance Analytics ola 22, rotación laboral JOLTS (XCIV),
    amplitud de la inflación por componentes (XCV), infraestructura
    PAVE/IGF ante tipos (XCVI) y momentum MTUM contra calidad QUAL
    (XCVII). Datos reales FRED/yfinance; escenarios = consulta de
@@ -177,8 +177,8 @@
     `Energía lidera (${signed(IB.components[0].yoy_pct, 0)}% interanual) y medicina es el ` +
     `freno (${signed(IB.components[IB.components.length - 1].yoy_pct, 1)}%, percentil ` +
     `${fmt(IB.components[IB.components.length - 1].percentile, 0)}); dispersión entre ` +
-    `componentes (IQR) ${fmt(ib.iqr_pp, 1)} pp. Los ocho componentes se solapan —energía vive ` +
-    `dentro de transporte y vivienda— y no llevan pesos de gasto: amplitud proxy, no ` +
+    `componentes (IQR) ${fmt(ib.iqr_pp, 1)} pp. Los ocho componentes se solapan -energía vive ` +
+    `dentro de transporte y vivienda- y no llevan pesos de gasto: amplitud proxy, no ` +
     `partición oficial. Código: macro/inflation_breadth.py.`;
 
   /* ================= XCVI. Infraestructura PAVE/IGF ================= */

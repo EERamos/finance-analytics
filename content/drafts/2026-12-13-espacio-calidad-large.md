@@ -1,4 +1,4 @@
-# Borrador — Espacio tras ROKT y calidad large con beta plena (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Espacio tras ROKT y calidad large con beta plena (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

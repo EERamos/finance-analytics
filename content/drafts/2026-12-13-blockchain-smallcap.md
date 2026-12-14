@@ -1,4 +1,4 @@
-# Borrador — Blockchain es beta cripto y small cap empata consigo mismo (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Blockchain es beta cripto y small cap empata consigo mismo (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

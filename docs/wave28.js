@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 28 — margen corporativo no financiero
+/* Finance Analytics ola 28, margen corporativo no financiero
    sobre valor añadido (CXXIV, distinto de la cuota CPATAX/GDI
    de la LXX), inversión empresarial equipo/estructuras/IP
    (CXXV, distinto de pedidos core XCIX), genómica ARKG/IDNA
@@ -97,7 +97,7 @@
     CM.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("cm-era-table").querySelector("tbody").innerHTML =
     CM.eras.map(e =>
@@ -174,7 +174,7 @@
     BI.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("bi-era-table").querySelector("tbody").innerHTML =
     BI.eras.map(e =>

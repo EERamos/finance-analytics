@@ -5,8 +5,8 @@ yfinance ajustado QUAL/SPHQ/MTUM/SPY/QQQ, bloque común desde
 QUAL (2013-07), mensual sin mes parcial. MTUM vs QUAL ya
 mandó en la XCVII (ola 22): aquí MTUM es solo contraste en la
 misma tabla y la pregunta nueva es si dos definiciones de
-calidad large cap — MSCI USA Quality (QUAL) contra S&P 500
-Quality (SPHQ) — se distinguen entre sí o del mercado amplio
+calidad large cap, MSCI USA Quality (QUAL) contra S&P 500
+Quality (SPHQ), se distinguen entre sí o del mercado amplio
 (SPY), o es el mismo beta large con otra etiqueta. Distinto
 del small calidad CXXII, mid calidad CXXVII y SCHD LXXXII.
 Beta/captura contra SPY, exceso rodante 36 meses QUAL/SPHQ,

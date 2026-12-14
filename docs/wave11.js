@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 11 — desempleo/Sahm (XLI), vivienda (XLII),
+/* Finance Analytics ola 11, desempleo/Sahm (XLI), vivienda (XLII),
    sentimiento Michigan (XLIII) y deuda de margen FINRA (XLIV).
    Datos reales FRED + FINRA; escenarios = aritmética etiquetada.
    Validado en tests/validate_wave11.js. */
@@ -43,7 +43,7 @@
     `de alerta de 0,50. Solicitudes semanales (media 4s) ${fmt(rc.claims_4w_avg_k, 0)}k, percentil ` +
     `${fmt(rc.claims_4w_percentile, 0)}: sin despidos masivos. Pero las nóminas crecen solo ` +
     `${fmt(rc.payroll_chg_3m_avg_k, 0)}k/mes (media 3m) frente a ${fmt(rc.payroll_chg_12m_avg_k, 0)}k ` +
-    `(12m): enfriamiento, no recesión — la última terminó en ${rc.last_recession_end.slice(0, 7)} ` +
+    `(12m): enfriamiento, no recesión, la última terminó en ${rc.last_recession_end.slice(0, 7)} ` +
     `según la NBER, que fecha ex post.`;
   $("rec-numbers").innerHTML = [
     ["Paro", fmt(rc.unrate_pct, 1) + "%", ""],
@@ -161,7 +161,7 @@
     `El consumidor dice una cosa y el paro otra. Michigan marca <strong>${fmt(sc.level, 1)}</strong> ` +
     `al ${sc.asof_month.slice(0, 7)} (percentil ${fmt(sc.percentile_since_1978, 1)} desde 1978; mediana ` +
     `${fmt(sc.median_since_1978, 1)}; mínimo ${fmt(sc.min_level, 1)} en ${sc.min_date.slice(0, 7)}), con ` +
-    `${fmt(sc.months_below_60_streak, 0)} meses seguidos bajo 60 — y sin embargo el paro es ` +
+    `${fmt(sc.months_below_60_streak, 0)} meses seguidos bajo 60, y sin embargo el paro es ` +
     `${fmt(REC.current.unrate_pct, 1)}%. Históricamente ese pesimismo fue contrarian para la bolsa: ` +
     `con sentimiento &lt;60, SPY rindió después una mediana de ${signed(senLow.spy_fwd_median_pct, 1)}% ` +
     `a 12 meses (${fmt(senLow.months, 0)} meses, solapados) frente a ${signed(senHigh.spy_fwd_median_pct, 1)}% ` +

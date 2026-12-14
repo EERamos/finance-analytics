@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 31 — impuestos federales
+/* Finance Analytics ola 31, impuestos federales
    (CXXXIX, flujos de gobierno ya en CXXIX, E/L en CXXXIV),
    volúmenes de comercio bienes contra servicios BEA (CXL,
    apertura CXXX, precios CXXXV), apuestas BETZ/PEJ (CXLI,
@@ -96,7 +96,7 @@
     FT.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("ft-era-table").querySelector("tbody").innerHTML =
     FT.eras.map(e =>
@@ -104,8 +104,8 @@
       `<td>${fmt(e.tax_gdp_median_pct, 1)}%</td>` +
       `<td>${fmt(e.tax_gdp_end_pct, 1)}%</td>` +
       `<td>${fmt(e.pers_median_pct, 1)}%</td>` +
-      `<td>${e.corp_median_pct === null ? "—" : fmt(e.corp_median_pct, 1) + "%"}</td>` +
-      `<td>${e.customs_median_pct === null ? "—" : fmt(e.customs_median_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${e.corp_median_pct === null ? "-" : fmt(e.corp_median_pct, 1) + "%"}</td>` +
+      `<td>${e.customs_median_pct === null ? "-" : fmt(e.customs_median_pct, 1) + "%"}</td></tr>`).join("");
   $("ft-facts").textContent =
     `Producción e importaciones ${fmt(ft.prod_share_pct, 1)}% del total; otros de ` +
     `producción (residuo) ${fmt(ft.other_prod_share_pct, 1)}%. Crecimiento interanual: ` +
@@ -175,7 +175,7 @@
     TV.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("tv-era-table").querySelector("tbody").innerHTML =
     TV.eras.map(e =>
@@ -251,7 +251,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("bt-era-table").querySelector("tbody").innerHTML =
     BT.eras.map(e =>
       `<tr><td>${e.era}</td>` +
@@ -324,7 +324,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("gg-era-table").querySelector("tbody").innerHTML =
     GG.eras.map(e =>
       `<tr><td>${e.era}</td>` +

@@ -1,4 +1,4 @@
-# Borrador — Banca regional con sustos y aristócratas sin escudo (NO PUBLICAR sin aprobación de Eduardo)
+# Borrador, Banca regional con sustos y aristócratas sin escudo (NO PUBLICAR sin aprobación de Eduardo)
 
 - Estado: borrador listo para revisión. No publicado.
 - Canal sugerido: X (hilo corto) o LinkedIn (mismo texto, un bloque).

@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 29 — ingresos/gasto público como cuota
+/* Finance Analytics ola 29, ingresos/gasto público como cuota
    del PIB (CXXIX, distinto de deuda/déficit LIX), apertura
    comercial bruta (CXXX, balanza LX y términos CIV), espacio
    UFO/ARKX (CXXXI, ROKT contraste, defensa CI) y calidad
@@ -97,7 +97,7 @@
     GV.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("gv-era-table").querySelector("tbody").innerHTML =
     GV.eras.map(e =>
@@ -178,7 +178,7 @@
     OP.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.quarters, 0)}</td>` +
       `<td class="${cls(b.gdp_fwd4_median_pct)}">${signed(b.gdp_fwd4_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd4_median_pct === null ? "—" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd4_median_pct === null ? "-" : signed(b.spy_fwd4_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("op-era-table").querySelector("tbody").innerHTML =
     OP.eras.map(e =>
@@ -254,7 +254,7 @@
       `<td>${fmt(a.beta_rokt, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("uf-era-table").querySelector("tbody").innerHTML =
     UF.eras.map(e =>
       `<tr><td>${e.era}</td>` +
@@ -330,7 +330,7 @@
       `<td>${fmt(a.beta_spy, 2)}</td>` +
       `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
       `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "—" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
+      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
   $("lq-era-table").querySelector("tbody").innerHTML =
     LQ.eras.map(e =>
       `<tr><td>${e.era}</td>` +

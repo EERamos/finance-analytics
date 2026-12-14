@@ -1,5 +1,5 @@
 "use strict";
-/* Finance Analytics ola 27 — composición del ingreso personal
+/* Finance Analytics ola 27, composición del ingreso personal
    (CXIX, distinto del ahorro LXXIV), patrimonio neto Z.1 y
    efecto riqueza (CXX, distinto de deuda/morosidad LIV),
    robótica ROBO/BOTZ (CXXI, distinto de nube CXVI) y small cap
@@ -96,7 +96,7 @@
     PI.buckets.map(b =>
       `<tr><td>${b.bucket}</td><td>${fmt(b.months, 0)}</td>` +
       `<td class="${cls(b.rdpi_fwd12_median_pct)}">${signed(b.rdpi_fwd12_median_pct, 1)}%</td>` +
-      `<td>${b.spy_fwd12_median_pct === null ? "—" : signed(b.spy_fwd12_median_pct, 1) + "%"}</td>` +
+      `<td>${b.spy_fwd12_median_pct === null ? "-" : signed(b.spy_fwd12_median_pct, 1) + "%"}</td>` +
       `<td>${fmt(b.recession_share_pct, 0)}%</td></tr>`).join("");
   $("pin-era-table").querySelector("tbody").innerHTML =
     PI.eras.map(e =>
