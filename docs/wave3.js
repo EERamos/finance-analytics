@@ -315,7 +315,7 @@
       `g(media Kelly) = ${fmt(half.growth_annualised_pct, 2)}% · g(cuarto) = ` +
       `${fmt(quarter.growth_annualised_pct, 2)}% · a f=2 el crecimiento ya cae a ` +
       `${fmt(KE.growth_curve.annualised_growth_pct[KE.growth_curve.f.indexOf(2)], 1)}%: ` +
-      `doblar la apuesta óptima no dobla nada, destruye.`;
+      `doblar la posición óptima no dobla nada, destruye.`;
   }
   renderGrowth();
 
