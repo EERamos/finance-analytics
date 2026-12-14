@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Construye: dashboard personal, radar de earnings semiconductores y
-mapa de correlaciones. Datos yfinance (Yahoo Finance), corte estampado.
+"""Construye: radar de earnings semiconductores y mapa de correlaciones. Datos yfinance (Yahoo Finance), corte estampado.
 Uso: .venv/bin/python tools/build_herramientas.py
 Análisis educativo, no recomendación de inversión."""
 from __future__ import annotations
@@ -23,34 +22,6 @@ def page(title, body):
             f'<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{title} · Eduardo Ramos, CFA</title><style>{CSS}</style>'
             f'<p>| Eduardo Ramos, CFA</p>{body}</html>')
-
-# ---------- 1. Dashboard personal ----------
-gbm = json.loads((ROOT / "outputs/gbm_snapshot.json").read_text())
-soxl = json.loads((ROOT / "outputs/soxl_weekly_check.json").read_text())
-rows = "".join(f"<tr><td><b>{p['ticker']}</b></td><td>${p['mxn']:,.2f}</td>"
-               f"<td>{p['peso_pct']}%</td></tr>" for p in gbm["posiciones"])
-body = f"""<h1>Mi tablero, en una página</h1>
-<p><small>Página personal de seguimiento. Sin acceso en vivo a ninguna cuenta:
-lo de GBM es la foto del {gbm['snapshot']} y lo de SOXL es la señal de la
-regla con corte {soxl['corte']}. Nada aquí es saldo actual ni recomendación.</small></p>
-<div class="card"><h2>GBM (foto {gbm['snapshot']})</h2>
-<p class="big">${gbm['total_mxn']:,.0f} MXN</p><table>{rows}</table>
-<p><small>{gbm['nota']}</small></p></div>
-<div class="card"><h2>SOXL según tus 3 reglas</h2>
-<p class="big">{soxl['estado_segun_reglas']}</p>
-<p>SOXL ${soxl['precios']['SOXL']} · SMH {soxl['distancia_mm200_pct']['SMH']}%
-vs su media de 200 días · movimiento diario medio
-{soxl['soxl_mov_diario_medio_21s_pct']}%. Corte {soxl['corte']}.</p>
-<p><a href="soxl-senal.html">Detalle de la señal</a> ·
-<a href="correlaciones.html">Mapa de correlaciones</a> ·
-<a href="earnings-semis.html">Radar de earnings</a></p></div>
-<div class="card"><h2>Metas (por definir contigo)</h2>
-<table><tr><th>Meta</th><th>Objetivo</th><th>Avance</th></tr>
-<tr><td><i>Placeholder</i>, ej. fondo de emergencia</td><td>-</td><td>-</td></tr>
-<tr><td><i>Placeholder</i>, ej. aportación mensual GBM</td><td>-</td><td>-</td></tr>
-<tr><td><i>Placeholder</i>, ej. publicar 1 video/semana</td><td>-</td><td>-</td></tr></table>
-<p><small>Espacios reservados, sin cifras inventadas. Dime tus metas y los lleno.</small></p></div>"""
-(DOCS / "tablero.html").write_text(page("Mi tablero", body))
 
 # ---------- 2. Radar de earnings semiconductores ----------
 TICKERS = {"NVDA":"NVIDIA","AMD":"AMD","AVGO":"Broadcom","MU":"Micron",
