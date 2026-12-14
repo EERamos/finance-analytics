@@ -349,6 +349,8 @@ test:
 	node tests/test_herramientas_personales.js
 	node tools/test_tools_a.mjs
 	node tools/test_tools_b.mjs
+	node tools/test_herramientas_nuevas.mjs
+	$(PY) tests/test_market_refresh.py
 	$(PY) tests/audit_accessibility.py
 
 audit:
