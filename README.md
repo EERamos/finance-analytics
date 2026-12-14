@@ -41,7 +41,7 @@ Secciones VII–IX del sitio, datos yfinance, corte 2026-12-11
   SOXL no cubre 2008 (desde 2010) y XLP no cubre los noventa (desde 1998).
 - **Correlaciones en crisis:** TLT cubrió en la GFC (+14.2% con SPY
   −36.6%, corr −0.44) y en el COVID (+14.2% vs SPY −33.7%), pero en
-  2022 cayó −29.4% junto a SPY (−18.6%): la cobertura de bonos depende
+  2022 cayó −31.2% junto a SPY (−18.2%): la cobertura de bonos depende
   del tipo de crisis. XLP no cubre, amortigua (corr 0.92 en el COVID,
   −24.2%). Correlación rodante 63/252 sesiones con crisis sombreadas.
 - **Prima de volatilidad:** desde 1993, VIX mediano 17.7 y prima ex
@@ -3315,7 +3315,7 @@ retiro, que es modelo etiquetado:
 - **Peso/dólar (SPY en MXN, 2003→2026):** CAGR 10.50% en USD +
   depreciación del peso 2.49% anual = 13.25% en MXN, con vol menor
   (18.2% vs 18.6%) y DD −36.5% vs −55.2% (corr diaria −0.37). GFC:
-  −36.6% USD → −13.3% MXN; 2022 al revés: −18.6% → −22.7%. Genérico
+  −36.6% USD → −13.3% MXN; 2022 al revés: −18.2% → −22.2%. Genérico
   y educativo, spot Yahoo (no FIX), sin datos personales.
 - **Retiro Monte Carlo (modelo):** capital 100 real, lognormal,
   4,000 trayectorias con semilla compartida Python/JS. μ 5%, σ 15%,

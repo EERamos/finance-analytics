@@ -34,6 +34,10 @@ WINDOWS = {
     "y2022": ("2022: inflación y tasas", "2022-01-01", "2022-12-31"),
     "calm":  ("2017: año en calma", "2017-01-01", "2017-12-31"),
 }
+# Las ventanas de año calendario miden el rendimiento desde el último cierre
+# del año anterior, como cualquier rendimiento anual publicado. Las de crisis
+# miden de cierre a cierre dentro de la ventana (pico a valle en COVID).
+CALENDAR_YEAR = {"y2022", "calm"}
 
 
 def rolling_corr(rets: pd.DataFrame, other: str, window: int) -> pd.Series:
@@ -41,14 +45,20 @@ def rolling_corr(rets: pd.DataFrame, other: str, window: int) -> pd.Series:
 
 
 def window_stats(px: pd.DataFrame, rets: pd.DataFrame,
-                 start: str, end: str) -> dict:
+                 start: str, end: str, from_prev_close: bool = False) -> dict:
     out = {}
     for a in ["SPY"] + PAIRS:
         p = px[a].loc[start:end].dropna()
         if len(p) < 10:  # activo no existía en la ventana
             out[a] = None
             continue
-        entry = {"return_pct": round(float(p.iloc[-1] / p.iloc[0] - 1) * 100, 1),
+        base = p.iloc[0]
+        if from_prev_close:
+            prev = px[a].loc[:start].dropna()
+            prev = prev[prev.index < pd.Timestamp(start)]
+            if len(prev):
+                base = prev.iloc[-1]
+        entry = {"return_pct": round(float(p.iloc[-1] / base - 1) * 100, 1),
                  "n_sessions": int(len(p))}
         if a != "SPY":
             r = rets[["SPY", a]].loc[start:end].dropna()
@@ -85,7 +95,8 @@ def analyse(px: pd.DataFrame) -> dict:
         }
     for key, (label, s, e) in WINDOWS.items():
         out["windows"][key] = {"label": label, "start": s, "end": e,
-                               "assets": window_stats(px, rets, s, e)}
+                               "assets": window_stats(px, rets, s, e,
+                                                      key in CALENDAR_YEAR)}
     # verificación: máximo/valle de SPY en torno al COVID
     spy = px["SPY"].loc["2020-01-01":"2020-06-30"].dropna()
     out["covid_spy_peak"] = str(spy.idxmax().date()) if len(spy) else None

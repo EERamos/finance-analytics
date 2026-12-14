@@ -27,19 +27,29 @@ from market_data import load, write_js, write_json, SOURCE  # noqa: E402
 WINDOWS = [("GFC (2008-09 → 2009-03)", "2008-09-01", "2009-03-31"),
            ("COVID (2020-02-19 → 2020-03-23)", "2020-02-19", "2020-03-23"),
            ("2022 (tasas)", "2022-01-01", "2022-12-31")]
+CALENDAR_YEAR = {"2022 (tasas)"}
 
 
-def block(spy: pd.Series, fx: pd.Series, a=None, b=None) -> dict:
+def block(spy: pd.Series, fx: pd.Series, a=None, b=None,
+          from_prev_close: bool = False) -> dict:
+    """Rendimiento de a a b. Con from_prev_close (años calendario), la base es
+    el último cierre anterior a `a`, como en cualquier rendimiento anual; si no
+    lo hay (primer año de la serie), la base es el primer cierre de la ventana."""
     s = spy.loc[a:b] if a else spy
     f = fx.loc[s.index]
-    r_usd = s.iloc[-1] / s.iloc[0] - 1
-    r_fx = f.iloc[-1] / f.iloc[0] - 1
-    r_mxn = (s.iloc[-1] * f.iloc[-1]) / (s.iloc[0] * f.iloc[0]) - 1
+    s0, f0 = s.iloc[0], f.iloc[0]
+    if from_prev_close and a is not None:
+        prev = spy.index[spy.index < pd.Timestamp(a)]
+        if len(prev):
+            s0, f0 = spy.loc[prev[-1]], fx.loc[prev[-1]]
+    r_usd = s.iloc[-1] / s0 - 1
+    r_fx = f.iloc[-1] / f0 - 1
+    r_mxn = (s.iloc[-1] * f.iloc[-1]) / (s0 * f0) - 1
     return {"start": str(s.index[0].date()), "end": str(s.index[-1].date()),
             "spy_usd_pct": round(100 * float(r_usd), 1),
             "fx_pct": round(100 * float(r_fx), 1),
             "spy_mxn_pct": round(100 * float(r_mxn), 1),
-            "fx_start": round(float(f.iloc[0]), 2),
+            "fx_start": round(float(f0), 2),
             "fx_end": round(float(f.iloc[-1]), 2)}
 
 
@@ -67,11 +77,12 @@ def main() -> None:
     for yr, grp in px.groupby(px.index.year):
         if len(grp) < 50:
             continue
-        row = block(grp["SPY"], grp["MXN=X"])
+        row = block(spy, fx, f"{yr}-01-01", f"{yr}-12-31", from_prev_close=True)
         row["year"] = int(yr)
         row["partial"] = bool(yr == px.index[-1].year or yr == px.index[0].year)
         annual.append(row)
-    windows = [{"label": label, **block(spy, fx, a, b)} for label, a, b in WINDOWS]
+    windows = [{"label": label, **block(spy, fx, a, b, label in CALENDAR_YEAR)}
+               for label, a, b in WINDOWS]
     fx_helps = [r for r in annual if r["spy_usd_pct"] < 0]
     weekly = px.resample("W-FRI").last().dropna()
     eq_usd = weekly["SPY"] / weekly["SPY"].iloc[0]
