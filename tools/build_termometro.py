@@ -346,8 +346,8 @@ miedo), elegidos por simples, no porque el mercado cambie de comportamiento
 exactamente en esos bordes.</p></div>
 <div><h3>Lo que el termómetro no hace</h3>
 <p>No predice: mide el miedo que <i>ya</i> está en los precios. Un índice
-alto ha coincidido muchas veces con buenos momentos para comprar y también
-con caídas que siguieron; un índice bajo no garantiza tranquilidad mañana.
+alto ha precedido tanto rebotes como caídas más profundas; un índice bajo
+no garantiza tranquilidad mañana.
 El peso, además, se mueve por razones locales (tasas, política, remesas) y
 no solo por miedo global, y la caída del SPY mira hacia atrás: en máximos
 vale 0 aunque el riesgo venga en camino.</p>
