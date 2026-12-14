@@ -276,7 +276,7 @@ const P41 = sandbox.FA_POLISH41;
 check("polish41 buildCsv exacto",
   P41 && P41.buildCsv(["2025", "2026"],
     [{ label: "A", data: [1.5, null] }, { label: "B", data: [2, 3] }]) ===
-    "fecha,A,B\n2025,1.5,2\n2026,3\n");
+    "fecha,A,B\n2025,1.5,2\n2026,,3\n");
 check("polish41 ticker filtra vacíos y count-up exacto al final",
   P41.tickerItems(["-", " INDA 6,0% ", ""]).length === 1 &&
   P41.countUpValue(0, 100, 1) === 100 && P41.countUpValue(0, 100, 0) === 0);
