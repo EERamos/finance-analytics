@@ -51,93 +51,94 @@
   "decay": {
     "start": "2010-04-16",
     "end": "2026-12-11",
-    "smh_multiple": 33.48,
+    "underlying": "SOXX",
+    "soxx_multiple": 26.96,
     "soxl_multiple": 42.69,
-    "hypo3x_smh_multiple": 351.52,
+    "hypo3x_soxx_multiple": 113.98,
     "years": [
       {
         "year": 2010,
-        "smh_pct": 8.3,
+        "soxx_pct": 5.6,
         "soxl_pct": -4.1
       },
       {
         "year": 2011,
-        "smh_pct": -6.5,
+        "soxx_pct": -10.6,
         "soxl_pct": -48.1
       },
       {
         "year": 2012,
-        "smh_pct": 8.5,
+        "soxx_pct": 6.6,
         "soxl_pct": 3.6
       },
       {
         "year": 2013,
-        "smh_pct": 33.3,
+        "soxx_pct": 41.6,
         "soxl_pct": 156.7
       },
       {
         "year": 2014,
-        "smh_pct": 30.2,
+        "soxx_pct": 29.9,
         "soxl_pct": 95.3
       },
       {
         "year": 2015,
-        "smh_pct": -0.3,
+        "soxx_pct": -2.0,
         "soxl_pct": -20.6
       },
       {
         "year": 2016,
-        "smh_pct": 35.5,
+        "soxx_pct": 38.3,
         "soxl_pct": 123.5
       },
       {
         "year": 2017,
-        "smh_pct": 38.5,
+        "soxx_pct": 39.8,
         "soxl_pct": 141.7
       },
       {
         "year": 2018,
-        "smh_pct": -9.1,
+        "soxx_pct": -6.5,
         "soxl_pct": -39.1
       },
       {
         "year": 2019,
-        "smh_pct": 64.5,
+        "soxx_pct": 62.4,
         "soxl_pct": 231.8
       },
       {
         "year": 2020,
-        "smh_pct": 55.5,
+        "soxx_pct": 52.7,
         "soxl_pct": 70.0
       },
       {
         "year": 2021,
-        "smh_pct": 42.1,
+        "soxx_pct": 44.1,
         "soxl_pct": 118.8
       },
       {
         "year": 2022,
-        "smh_pct": -33.5,
+        "soxx_pct": -35.1,
         "soxl_pct": -85.7
       },
       {
         "year": 2023,
-        "smh_pct": 73.4,
+        "soxx_pct": 67.1,
         "soxl_pct": 227.0
       },
       {
         "year": 2024,
-        "smh_pct": 39.1,
+        "soxx_pct": 12.9,
         "soxl_pct": -12.3
       },
       {
         "year": 2025,
-        "smh_pct": 49.2,
+        "soxx_pct": 40.7,
         "soxl_pct": 54.9
       },
       {
         "year": 2026,
-        "smh_pct": 18.6,
+        "soxx_pct": 33.5,
         "soxl_pct": -19.7
       }
     ]

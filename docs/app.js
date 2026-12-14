@@ -176,8 +176,8 @@ const decayChart = makeChart($("decay-chart"), $("decay-tip"), $("decay-readout"
       data: D.decay.series.hypo, fmt: v => fmt(v, 1) + "×" },
     { label: "SOXL real", color: "#8c2f1b", width: 2.2,
       data: D.decay.series.soxl, fmt: v => fmt(v, 1) + "×" },
-    { label: "SMH", color: "#14532d", width: 2,
-      data: D.decay.series.smh, fmt: v => fmt(v, 1) + "×" }],
+    { label: "SOXX", color: "#14532d", width: 2,
+      data: D.decay.series.soxx, fmt: v => fmt(v, 1) + "×" }],
   yFmt: v => fmt(v, v < 10 ? 1 : 0) + "×"
 }));
 const sectorChart = makeChart($("sector-chart"), $("sector-tip"), $("sector-readout"), () => ({
@@ -270,15 +270,17 @@ function renderReading() {
 function renderDecay() {
   const d = D.decay;
   $("decay-intro").innerHTML =
-    `Desde ${d.start}, SMH se multiplicó por <strong>${fmt(d.smh_multiple, 1)}×</strong> y SOXL por ` +
-    `<strong>${fmt(d.soxl_multiple, 1)}×</strong>. Un 3x diario hipotético sobre SMH, sin comisiones, ` +
-    `habría llegado a <strong>${fmt(d.hypo3x_smh_multiple, 0)}×</strong>. La brecha mezcla tres cosas: ` +
-    `el decay del rebalanceo diario, las comisiones del fondo y que SOXL sigue un índice distinto de SMH. ` +
-    `Aun así, la lección es clara: <strong>3x diario no es 3 veces el retorno de largo plazo</strong>.`;
+    `Desde ${d.start}, SOXX (el ETF sin apalancar que replica el mismo índice que SOXL) se multiplicó por ` +
+    `<strong>${fmt(d.soxx_multiple, 1)}×</strong> y SOXL por <strong>${fmt(d.soxl_multiple, 1)}×</strong>. ` +
+    `Un 3x diario hipotético sobre SOXX, sin comisiones ni costo de financiamiento, habría llegado a ` +
+    `<strong>${fmt(d.hypo3x_soxx_multiple, 0)}×</strong>. La distancia entre el hipotético y SOXL es lo que ` +
+    `costó replicar el 3x en la vida real (comisiones, financiamiento del apalancamiento y dividendos que el ` +
+    `hipotético sí reinvierte), no un índice distinto. ` +
+    `La lección de fondo: <strong>3x diario no es 3 veces el retorno de largo plazo</strong>.`;
   $("decay-years").querySelector("tbody").innerHTML = d.years.map(y =>
-    `<tr><td>${y.year}</td><td class="${y.smh_pct >= 0 ? "pos" : "neg"}">${pct(y.smh_pct)}</td>` +
+    `<tr><td>${y.year}</td><td class="${y.soxx_pct >= 0 ? "pos" : "neg"}">${pct(y.soxx_pct)}</td>` +
     `<td class="${y.soxl_pct >= 0 ? "pos" : "neg"}">${pct(y.soxl_pct)}</td>` +
-    `<td>${pct(3 * y.smh_pct)}</td></tr>`).join("");
+    `<td>${pct(3 * y.soxx_pct)}</td></tr>`).join("");
 }
 
 function renderSector() {

@@ -23,7 +23,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "data" / "cache_prices.csv"
-TICKERS = ["SOXL", "SMH", "SPY", "XLP", "XLK"]
+# SOXX replica el mismo índice que SOXL (ICE Semiconductor; antes PHLX SOX): base del decay.
+TICKERS = ["SOXL", "SMH", "SPY", "XLP", "XLK", "SOXX"]
 
 
 def fetch_yfinance() -> pd.DataFrame:
@@ -55,7 +56,8 @@ def fetch_stooq() -> pd.DataFrame:
 def load_prices(refresh: bool = False) -> tuple[pd.DataFrame, str]:
     if not refresh and CACHE.exists():
         df = pd.read_csv(CACHE, parse_dates=["Date"]).set_index("Date")
-        return df, "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza"
+        if set(TICKERS) <= set(df.columns):  # caché vieja sin SOXX: se vuelve a descargar
+            return df, "caché local de yfinance (Yahoo Finance, precios ajustados); --refresh actualiza"
     errors = []
     for name, fn in [("yfinance (Yahoo Finance, precios ajustados)", fetch_yfinance),
                      ("Stooq CSV", fetch_stooq)]:
@@ -205,30 +207,32 @@ def run_backtest(px: pd.DataFrame, cost_bp: float = 10.0,
 
 
 def decay_block(px: pd.DataFrame, start: str) -> dict:
-    """SOXL real vs 3x diario hipotético sobre SMH (sin comisiones) vs SMH."""
-    d = px.loc[start:, ["SOXL", "SMH"]].dropna()
-    smh_ret = d["SMH"].pct_change().fillna(0.0)
-    hypo3x = (1 + 3 * smh_ret).cumprod()
+    """SOXL real vs 3x diario hipotético sobre SOXX (sin comisiones ni costo de
+    financiamiento) vs SOXX. SOXX y SOXL replican el mismo índice; SMH no."""
+    d = px.loc[start:, ["SOXL", "SOXX"]].dropna()
+    soxx_ret = d["SOXX"].pct_change().fillna(0.0)
+    hypo3x = (1 + 3 * soxx_ret).cumprod()
     out = {"start": str(d.index[0].date()), "end": str(d.index[-1].date()),
-           "smh_multiple": round(float(d["SMH"].iloc[-1] / d["SMH"].iloc[0]), 2),
+           "underlying": "SOXX",
+           "soxx_multiple": round(float(d["SOXX"].iloc[-1] / d["SOXX"].iloc[0]), 2),
            "soxl_multiple": round(float(d["SOXL"].iloc[-1] / d["SOXL"].iloc[0]), 2),
-           "hypo3x_smh_multiple": round(float(hypo3x.iloc[-1]), 2)}
-    wk = pd.DataFrame({"smh": d["SMH"] / d["SMH"].iloc[0],
+           "hypo3x_soxx_multiple": round(float(hypo3x.iloc[-1]), 2)}
+    wk = pd.DataFrame({"soxx": d["SOXX"] / d["SOXX"].iloc[0],
                        "soxl": d["SOXL"] / d["SOXL"].iloc[0], "hypo": hypo3x})
     key = wk.index.isocalendar()
     wk["_yw"] = list(zip(key["year"].astype(int), key["week"].astype(int)))
     wk = wk[~wk.duplicated("_yw", keep="last")].drop(columns="_yw")
     out["series"] = {"dates": [str(x.date()) for x in wk.index],
                      **{c: [round(float(v), 4) for v in wk[c]]
-                        for c in ["smh", "soxl", "hypo"]}}
-    # años calendario: retorno SOXL vs 3x el de SMH (muestra el decay en años laterales).
+                        for c in ["soxx", "soxl", "hypo"]}}
+    # años calendario: retorno SOXL vs 3x el de SOXX (muestra el decay en años laterales).
     # Base = cierre del año anterior (el primer año de la ventana parte de su primer cierre).
     yrs, prev = [], None
     for y, g in d.groupby(d.index.year):
         if len(g) >= 100:
             base = prev if prev is not None else g.iloc[0]
             yrs.append({"year": int(y),
-                        "smh_pct": round(float(g["SMH"].iloc[-1] / base["SMH"] - 1) * 100, 1),
+                        "soxx_pct": round(float(g["SOXX"].iloc[-1] / base["SOXX"] - 1) * 100, 1),
                         "soxl_pct": round(float(g["SOXL"].iloc[-1] / base["SOXL"] - 1) * 100, 1)})
         prev = g.iloc[-1]
     out["years"] = yrs
