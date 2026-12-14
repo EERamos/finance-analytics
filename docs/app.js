@@ -207,7 +207,7 @@ function renderHero() {
   const nums = [
     ["Estrategia, múltiplo final", fmt(s.final_multiple, 1) + "×", "pos"],
     ["Peor drawdown estrategia", fmt(s.max_drawdown_pct) + "%", "neg"],
-    ["Operaciones (entradas)", String(base.n_entries), ""],
+    ["Operaciones cerradas", String(base.n_closed), ""],
     ["Tiempo dentro del mercado", fmt(base.time_in_market_pct) + "%", ""]];
   $("big-numbers").innerHTML = nums.map(([k, v, c]) =>
     `<div><dt>${k}</dt><dd class="${c}">${v}</dd></div>`).join("");
@@ -233,19 +233,20 @@ function renderStats() {
     row("Buy & hold SOXL", s.buy_hold_soxl) +
     row("Buy & hold SPY", s.buy_hold_spy);
   $("facts-line").textContent =
-    `Entradas: ${s.n_entries} · cerradas: ${s.n_closed} · aciertos: ${fmt(s.win_rate_pct)}% · ` +
-    `tiempo en mercado: ${fmt(s.time_in_market_pct)}% · peor drawdown el ${s.strategy.max_dd_date} · ` +
-    `posición al corte: ${s.currently_invested ? "DENTRO de SOXL" : "en efectivo"}.`;
-  $("trades-table").querySelector("tbody").innerHTML = c.trades.map((t, i) =>
+    `Operaciones cerradas: ${s.n_closed} · aciertos: ${fmt(s.win_rate_pct)}% · ` +
+    `tiempo en mercado: ${fmt(s.time_in_market_pct)}% · peor drawdown el ${s.strategy.max_dd_date}. ` +
+    `Backtest histórico: no muestra la posición vigente de la regla.`;
+  // Solo operaciones cerradas: una operación abierta al corte sería una señal vigente.
+  $("trades-table").querySelector("tbody").innerHTML = c.trades.filter(t => t.exit_date).map((t, i) =>
     `<tr><td>${i + 1}</td><td>${t.signal_date}</td><td>${t.entry_date}</td>` +
-    `<td>${fmt(t.entry_price, 2)}</td><td>${t.exit_date || "abierta"}</td>` +
-    `<td>${t.exit_price ? fmt(t.exit_price, 2) : "-"}</td>` +
+    `<td>${fmt(t.entry_price, 2)}</td><td>${t.exit_date}</td>` +
+    `<td>${fmt(t.exit_price, 2)}</td>` +
     `<td class="${t.return_pct >= 0 ? "pos" : "neg"}">${pct(t.return_pct)}</td></tr>`).join("");
 }
 
 function renderReading() {
   const s = base.strategy, b = base.buy_hold_soxl, p = base.buy_hold_spy;
-  const sorted = [...D.trades].sort((a, z) => z.return_pct - a.return_pct);
+  const sorted = D.trades.filter(t => t.exit_date).sort((a, z) => z.return_pct - a.return_pct);
   const best = sorted[0], worst = sorted[sorted.length - 1];
   const cagrAt = v => D.grid["10|" + v].summary.strategy.cagr_pct;
   $("reading-cols").innerHTML = `

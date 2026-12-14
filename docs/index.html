@@ -586,8 +586,9 @@
 
   <section id="operaciones" class="section">
     <h2><span class="h2-num">III.</span> Todas las operaciones</h2>
-    <p class="section-intro">Sin selección: cada entrada y salida que generaron las reglas con los
-      parámetros elegidos arriba. El retorno por operación es precio a precio, antes del coste supuesto.</p>
+    <p class="section-intro">Sin selección: cada operación cerrada que generaron las reglas con los
+      parámetros elegidos arriba. El retorno por operación es precio a precio, antes del coste supuesto.
+      Una operación sin cerrar al corte no se muestra: esto es un backtest, no una señal vigente.</p>
     <div class="table-scroll tall">
       <table id="trades-table">
         <thead><tr>
@@ -1122,11 +1123,11 @@
         </div>
       </div>
       <div>
-        <h3 id="mom-ranking-title">Ranking 12-1 al corte</h3>
+        <h3 id="mom-ranking-title">Meses en cartera por sector (historia del backtest)</h3>
         <div class="table-scroll">
           <table id="mom-ranking-table">
-            <caption>Señal, no recomendación: es lo que la regla mantendría el próximo mes.</caption>
-            <thead><tr><th scope="col">Sector</th><th scope="col">Retorno 12-1</th>
+            <caption>Porcentaje de meses del backtest en que la regla tuvo cada sector. Es historia: no muestra la cartera vigente de la regla.</caption>
+            <thead><tr><th scope="col">Sector</th>
               <th scope="col">Meses en cartera (hist.)</th></tr></thead>
             <tbody></tbody>
           </table>

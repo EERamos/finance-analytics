@@ -143,15 +143,11 @@
       `<td>${fmt(f.cagr_pct, 2)}%</td><td>${fmt(f.sharpe, 2)}</td>` +
       `<td class="neg">${fmt(f.max_drawdown_pct)}%</td>` +
       `<td>${fmt(f.turnover_per_year, 1)}×</td></tr>`).join("");
-  const freq = {};
-  MOM.holding_freq.forEach(h => { freq[h.ticker] = h.months_held_pct; });
-  $("mom-ranking-title").textContent =
-    `Ranking 12-1 al cierre de ${MOM.meta.current_signal_month}`;
+  // Solo historia: el ranking al corte sería la cartera vigente de la regla (una señal).
+  $("mom-ranking-title").textContent = "Meses en cartera por sector (historia del backtest)";
   $("mom-ranking-table").querySelector("tbody").innerHTML =
-    MOM.current_ranking.map((c, i) =>
-      `<tr${i < 3 ? ' class="hl"' : ""}><td>${c.ticker} · ${c.name}</td>` +
-      `<td class="${c.signal_12_1_pct >= 0 ? "pos" : "neg"}">${signed(c.signal_12_1_pct)}%</td>` +
-      `<td>${fmt(freq[c.ticker])}%</td></tr>`).join("");
+    [...MOM.holding_freq].sort((a, z) => z.months_held_pct - a.months_held_pct).map(h =>
+      `<tr><td>${h.ticker} · ${h.name}</td><td>${fmt(h.months_held_pct)}%</td></tr>`).join("");
   $("mom-facts").textContent =
     `Subperiodos (CAGR momentum vs SPY): ` +
     MOM.subperiods.map(s => `${s.label} ${fmt(s.momentum_cagr_pct)}% vs ${fmt(s.spy_cagr_pct)}%`).join(" · ") +
