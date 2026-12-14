@@ -1264,19 +1264,20 @@ make test                                                        # todo lo anter
 ```
 
 
-## Ola 31: impuestos federales, volúmenes comercio, apuestas, crecimiento large
+## Ola 31: impuestos federales, volúmenes comercio, crecimiento large
+
+> La sección CXLI (BETZ contra PEJ, ETF del sector de apuestas) se retiró el
+> 2026-12-14: el sitio es el portafolio técnico de la marca y no trata apuestas.
+> El código y los datos siguen en el historial de git.
 
 Secciones CXXXIX–CXLII del sitio (riesgos CXLIII), datos
 reales FRED + yfinance consultados 2026-12-13. Solo local, sin
 push. Pivotes declarados: flujos de gobierno ya en CXXIX e
 impuestos E/L en CXXXIV (CXXXIX manda la composición fiscal
 federal), apertura ya en CXXX y precios en CXXXV (CXL manda
-volúmenes reales BEA bienes contra servicios), sin sección
-previa de apuestas pero LCA/BJK muertos en Yahoo (CXLI es
-BETZ contra PEJ con XLY contraste) y crecimiento Russell ya
-en XXIV (CXLII es VUG contra IVW con IWF solo contraste);
-LCA no existe en Yahoo (SPAC Landcadia que pasó a GNOG) y BJK
-devuelve vacío: no se fingen:
+volúmenes reales BEA bienes contra servicios) y crecimiento
+Russell ya en XXIV (CXLII es VUG contra IVW con IWF solo
+contraste):
 
 - **Impuestos federales (CXXXIX, FRED):** 11,62% del PIB al
   2026-09 (percentil 52,4 desde 1947; máximo 17,15% en
@@ -1295,13 +1296,6 @@ devuelve vacío: no se fingen:
   servicios 86,72. Corr. M bienes-servicios 0,321, forward
   SPY −0,077; bucket M bienes >5% (173 trimestres) SPY +4t
   +13,62% contra −5–0% (26) +24,89% (310 trimestres).
-- **Apuestas (CXLI, datos reales):** bloque común
-  2020-06→2026-11, 77 meses. BETZ 1,106× CAGR 1,58% vol
-  28,99% DD mensual −59,0% contra PEJ 2,413× 14,72% vol
-  23,05% DD −33,4%, XLY 11,24%, SPY 15,97%. Corr. BETZ-PEJ
-  0,793, betas a SPY 1,270/1,107, captura bajista BETZ
-  1,534. PEJ propio desde 2005: 8,22% CAGR (no comparable);
-  BETZ distribuye irregular (yield TTM 6,10%).
 - **Crecimiento large (CXLII, datos reales):** bloque común
   2004-01→2026-11, 274 meses, con GFC. VUG 12,512× CAGR
   11,70% vol 16,50% DD −47,2% contra IVW 11,939× 11,47% vol
@@ -1312,19 +1306,18 @@ devuelve vacío: no se fingen:
   contra 0,40% y crecimiento 2010–2025 7,29% contra 5,34%.
   IVW propio desde 2000-05 (8,32%, DD −53,4%).
 - **Notebooks:** `notebooks/impuestos_federales_y_volumenes_comercio.ipynb`
-  y `notebooks/apuestas_y_crecimiento_large.ipynb` (sin outputs;
+  y `notebooks/crecimiento_large.ipynb` (sin outputs;
   celdas en tests). **Polish 28:** tira de edición a 108
   entradas, nav/índice, riesgos renumerados a CXLIII,
   primeras columnas sin partir, reduced-motion, print sin
   tira.
 - **Borradores sociales** en `content/drafts/` (impuestos
-  federales/volúmenes comercio, apuestas/crecimiento large)
+  federales/volúmenes comercio, crecimiento large)
   listos para aprobación; nada publicado.
 
 ```bash
 .venv/bin/python macro/federal_tax_composition.py --refresh      # docs/fedtax-data.js (FRED)
 .venv/bin/python macro/trade_volumes_goods_services.py           # docs/tradevolumes-data.js
-.venv/bin/python strategies/sports_betting_betz_pej.py --refresh # docs/betting-data.js
 .venv/bin/python strategies/growth_large_vug_ivw.py              # docs/growth-data.js
 .venv/bin/python tests/test_wave31.py                            # tests ola 31 + notebooks
 node tests/validate_wave31.js                                    # validación web ola 31

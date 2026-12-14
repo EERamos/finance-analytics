@@ -132,7 +132,6 @@ data:
 	$(PY) strategies/value_large_vtv_ive.py
 	$(PY) macro/federal_tax_composition.py
 	$(PY) macro/trade_volumes_goods_services.py
-	$(PY) strategies/sports_betting_betz_pej.py
 	$(PY) strategies/growth_large_vug_ivw.py
 	$(PY) macro/federal_expenditure_composition.py
 	$(PY) macro/net_exports_contribution.py

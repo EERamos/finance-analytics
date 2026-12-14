@@ -149,9 +149,8 @@ publicadas.
   (CXXXIX–CXL): composición fiscal federal (flujos ya en
   CXXIX, E/L en CXXXIV); volúmenes reales BEA bienes contra
   servicios (apertura ya en CXXX, precios en CXXXV).
-- `apuestas_y_crecimiento_large.ipynb`, ola 31
-  (CXLI–CXLII): BETZ/PEJ contra XLY (LCA/BJK muertos en
-  Yahoo); VUG/IVW con IWF solo contraste (crecimiento
+- `crecimiento_large.ipynb`, ola 31
+  (CXLII): VUG/IVW con IWF solo contraste (crecimiento
   Russell ya en XXIV). Ambos sin outputs guardados; sus
   celdas se ejecutan en `tests/test_wave31.py`.
 - `gasto_federal_y_exportaciones_netas.ipynb`, ola 32

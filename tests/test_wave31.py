@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tests ola 31: impuestos federales, volúmenes de comercio
-bienes/servicios, apuestas BETZ/PEJ, crecimiento large VUG/IVW.
+bienes/servicios, crecimiento large VUG/IVW.
 Uso: .venv/bin/python tests/test_wave31.py"""
 import json, sys
 from pathlib import Path
@@ -12,7 +12,6 @@ for d in ("strategies", "macro", "risk", "valuation"):
     sys.path.insert(0, str(ROOT / d))
 import federal_tax_composition as ft
 import trade_volumes_goods_services as tv
-import sports_betting_betz_pej as bt
 import growth_large_vug_ivw as gg
 
 FAIL = []
@@ -34,15 +33,6 @@ check("volúmenes sintético: ratio 118,53/141,92 = 83,52 y buckets",
       and tv.bucket_of(-5) == "-5–0%"
       and tv.bucket_of(0) == "0–5%"
       and tv.bucket_of(5) == "Volumen imp. bienes >5% i.a.")
-check("mezcla BETZ sintética: 50/50 de +10% y 0% = +5% mensual",
-      bt.mix_stats(pd.DataFrame({"BETZ": [10.0], "PEJ": [0.0]}),
-                   50)["multiple"] == 1.05
-      and bt.beta_to(pd.Series([2.54, -5.08]),
-                     pd.Series([2.0, -4.0])) == 1.27
-      and bt.dist_growth(pd.DataFrame(
-          {"BETZ_dist": [0.0, 0.0]},
-          index=pd.to_datetime(["2022-06-30", "2025-06-30"])),
-          "BETZ") is None)
 check("mezcla VUG sintética: 50/50 de +10% y 0% = +5% mensual",
       gg.mix_stats(pd.DataFrame({"VUG": [10.0], "IVW": [0.0]}),
                    50)["multiple"] == 1.05
@@ -89,25 +79,6 @@ check("volúmenes no anuncia: forward SPY -0,077, bucket >5% SPY +13,62%, 310t",
       and sum(b["quarters"] for b in p["buckets"]) == 310
       and p["scenario_grid"][-1]["bucket"] == "Volumen imp. bienes >5% i.a.")
 
-c = load("betting_summary.json")
-check("BETZ 1,106x CAGR 1,58% vs PEJ 14,72% vs XLY 11,24% vs SPY 15,97%",
-      c["current"]["betz"]["multiple"] == 1.106
-      and c["current"]["betz"]["cagr_pct"] == 1.58
-      and c["current"]["pej"]["cagr_pct"] == 14.72
-      and c["current"]["xly"]["cagr_pct"] == 11.24
-      and c["current"]["spy"]["cagr_pct"] == 15.97
-      and c["current"]["months"] == 77
-      and c["current"]["start"] == "2020-06-04")
-check("nicho apuestas: corr 0,793, betas SPY 1,27/1,107, DD BETZ -59%",
-      c["current"]["corr_betz_pej"] == 0.793
-      and c["current"]["beta_betz_spy"] == 1.27
-      and c["current"]["beta_pej_spy"] == 1.107
-      and c["current"]["betz"]["max_dd_monthly_pct"] == -59.0
-      and c["current"]["pej_own"]["cagr_pct"] == 8.22
-      and c["current"]["betz_dist_yield_pct"] == 6.1
-      and c["scenario_grid"][3]["cagr_pct"] == 8.38
-      and c["eras"][2]["spy_pct"] == 56.7)
-
 v = load("growthlarge_summary.json")
 check("VUG 12,512x CAGR 11,7% vs IVW 11,47% vs IWF 11,46% vs SPY 10,5%",
       v["current"]["vug"]["multiple"] == 12.512
@@ -130,7 +101,7 @@ check("crecimiento large = beta: corr 0,987, betas SPY 1,08/1,022, IVW propio 20
 
 # notebooks ola 31
 for nb_name in ("impuestos_federales_y_volumenes_comercio.ipynb",
-                "apuestas_y_crecimiento_large.ipynb"):
+                "crecimiento_large.ipynb"):
     nb = json.loads((ROOT / "notebooks" / nb_name).read_text())
     code = ["\n".join(c_["source"]) for c_ in nb["cells"]
             if c_["cell_type"] == "code"]

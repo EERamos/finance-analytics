@@ -88,7 +88,7 @@ const files = ["soxl-data.js", "sector-data.js", "drawdown-data.js",
   "statelocaltax-data.js", "tradeprices-data.js",
   "cannabis-data.js", "value-data.js",
   "fedtax-data.js", "tradevolumes-data.js",
-  "betting-data.js", "growth-data.js",
+  "growth-data.js",
   "fedexp-data.js", "netexports-data.js",
   "gaming-data.js", "totalmarket-data.js",
   "stateexp-data.js", "domestic-data.js",
@@ -297,7 +297,7 @@ check("scripts defer ola 55 + polish52",
    "pcedental-data.js", "structeduccomm-data.js",
    "thailand-data.js", "sdogvym-data.js", "wave54.js", "polish51.js"]
     .every(f => html.includes(f)));
-check("tira 204 entradas", (html.match(/id="strip-/g) || []).length === 204);
+check("tira 203 entradas (204 menos BETZ, retirada el 2026-12-14)", (html.match(/id="strip-/g) || []).length === 203);
 check("rutas limpias /macro/ y /estrategias/ enlazadas sin romper anclas",
   html.includes('href="macro/"') && html.includes('href="estrategias/"') &&
   fs.existsSync(path.join(ROOT, "docs/macro/index.html")) &&

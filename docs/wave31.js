@@ -2,8 +2,7 @@
 /* Finance Analytics ola 31, impuestos federales
    (CXXXIX, flujos de gobierno ya en CXXIX, E/L en CXXXIV),
    volúmenes de comercio bienes contra servicios BEA (CXL,
-   apertura CXXX, precios CXXXV), apuestas BETZ/PEJ (CXLI,
-   LCA/BJK muertos en Yahoo, pivote declarado) y crecimiento
+   apertura CXXX, precios CXXXV) y crecimiento
    large cap VUG/IVW (CXLII, IWF solo contraste porque
    crecimiento Russell ya en XXIV). Datos reales
    FRED/yfinance; escenarios = consulta de tabla o mezcla
@@ -11,12 +10,11 @@
 (function () {
   const { makeChart, fmt, $ } = window.FA;
   const FT = window.FEDTAX_DATA, TV = window.TRADEVOLUMES_DATA,
-        BT = window.BETTING_DATA, GG = window.GROWTHLARGE_DATA;
-  if (!FT || !TV || !BT || !GG) {
+        GG = window.GROWTHLARGE_DATA;
+  if (!FT || !TV || !GG) {
     $("ft-intro").textContent = "No se pudieron cargar los datos de la ola 31. " +
       "Ejecuta macro/federal_tax_composition.py, " +
-      "macro/trade_volumes_goods_services.py, " +
-      "strategies/sports_betting_betz_pej.py y " +
+      "macro/trade_volumes_goods_services.py y " +
       "strategies/growth_large_vug_ivw.py.";
     return;
   }
@@ -34,8 +32,6 @@
     `impuestos fed. ${fmt(FT.current.tax_gdp_pct, 1)}% del PIB · personales ${fmt(FT.current.pers_share_pct, 0)}%`;
   $("strip-tradevolumes").textContent =
     `vol. M bienes ${signed(TV.current.imp_goods_yoy_pct, 1)}% i.a. · M servicios ${signed(TV.current.imp_services_yoy_pct, 1)}%`;
-  $("strip-betting").textContent =
-    `BETZ ${fmt(BT.current.betz.cagr_pct, 1)}% vs PEJ ${fmt(BT.current.pej.cagr_pct, 1)}% CAGR`;
   $("strip-growthlarge").textContent =
     `VUG ${fmt(GG.current.vug.cagr_pct, 1)}% vs IVW ${fmt(GG.current.ivw.cagr_pct, 1)}% CAGR`;
 
@@ -196,79 +192,6 @@
     `${fmt(tv.volratio_goods_max, 1)} en ${tv.volratio_goods_max_date.slice(0, 7)}. ` +
     `Código: macro/trade_volumes_goods_services.py.`;
 
-  /* ============ CXLI. Apuestas BETZ/PEJ ============ */
-  const bt = BT.current;
-  $("bt-intro").innerHTML =
-    `Apuestas cotizadas, desde ${bt.start.slice(0, 4)}: BETZ rindió ` +
-    `<strong>${fmt(bt.betz.multiple, 2)}×, CAGR ${fmt(bt.betz.cagr_pct, 1)}%</strong> ` +
-    `con vol ${fmt(bt.betz.vol_pct, 0)}% y DD mensual ${fmt(bt.betz.max_dd_monthly_pct, 0)}%; ` +
-    `PEJ ${fmt(bt.pej.multiple, 2)}×, ${fmt(bt.pej.cagr_pct, 1)}%; XLY (contraste) ` +
-    `${fmt(bt.xly.cagr_pct, 1)}%, QQQ ${fmt(bt.qqq.cagr_pct, 1)}% y SPY ` +
-    `${fmt(bt.spy.cagr_pct, 1)}%. Corr. BETZ-PEJ ${fmt(bt.corr_betz_pej, 2)}, con XLY ` +
-    `${fmt(bt.corr_betz_xly, 2)}: nicho de ocio, betas a SPY ` +
-    `${fmt(bt.beta_betz_spy, 2)}/${fmt(bt.beta_pej_spy, 2)}. LCA/BJK muertos en Yahoo: pivote a PEJ.`;
-  numbers("bt-numbers", [
-    ["BETZ CAGR", fmt(bt.betz.cagr_pct, 1) + "%", cls(bt.betz.cagr_pct)],
-    ["PEJ CAGR", fmt(bt.pej.cagr_pct, 1) + "%", cls(bt.pej.cagr_pct)],
-    ["Corr. BETZ-PEJ", fmt(bt.corr_betz_pej, 2), ""],
-    ["DD mensual BETZ", fmt(bt.betz.max_dd_monthly_pct, 0) + "%", "neg"],
-  ]);
-  function bettingRow(w) { return nearest(BT.scenario_grid, "weight_betz_pct", w); }
-  function renderBtScenario() {
-    const r = bettingRow(Number($("bt-scenario").value));
-    $("bt-scenario-out").textContent = fmt(r.weight_betz_pct, 0) + "%";
-    $("bt-readout").textContent =
-      `Mezcla ${fmt(r.weight_betz_pct, 0)}% BETZ / ${fmt(100 - r.weight_betz_pct, 0)}% ` +
-      `PEJ rebalanceada cada mes desde ${bt.start.slice(0, 4)}: ${fmt(r.multiple, 2)}×, ` +
-      `CAGR ${fmt(r.cagr_pct, 1)}%, volatilidad ${fmt(r.vol_pct, 1)}% y drawdown ` +
-      `mensual ${fmt(r.max_dd_monthly_pct, 0)}%, sin costes ni impuestos. Con corr. ` +
-      `${fmt(bt.corr_betz_pej, 2)} mezclar reparte el envoltorio, no el riesgo ` +
-      `de nicho: historia desde 2020, sin GFC.`;
-    return r.cagr_pct;
-  }
-  $("bt-scenario").addEventListener("input", renderBtScenario);
-  $("bt-controls").addEventListener("submit", e => e.preventDefault());
-  renderBtScenario();
-  $("bt-note").textContent = `${bt.start.slice(0, 4)} → ${bt.asof.slice(0, 7)} · mensual, índice 1, escala log`;
-  const btChart = makeChart($("bt-chart"), $("bt-tip"), $("bt-chart-readout"), () => {
-    const series = [];
-    if ($("bt-show-betz").checked) series.push({ label: "BETZ apuestas/iGaming", color: "#14532d",
-      width: 2.2, data: BT.series.betz, fmt: v => fmt(v, 2) + "×" });
-    if ($("bt-show-pej").checked) series.push({ label: "PEJ ocio/entretenimiento", color: "#8c2f1b",
-      width: 2.0, data: BT.series.pej, fmt: v => fmt(v, 2) + "×" });
-    if ($("bt-show-xly").checked) series.push({ label: "XLY contraste", color: "#b07d2b",
-      width: 1.6, dash: [5, 4], data: BT.series.xly, fmt: v => fmt(v, 2) + "×" });
-    return { dates: BT.series.dates, series, log: true, yFmt: v => fmt(v, 1) + "×" };
-  });
-  ["bt-show-betz", "bt-show-pej", "bt-show-xly"].forEach(id =>
-    $(id).addEventListener("change", () => btChart.draw()));
-  btChart.draw();
-  $("bt-asset-table").querySelector("tbody").innerHTML =
-    BT.assets.map(a =>
-      `<tr><td>${a.ticker}</td><td>${fmt(a.multiple, 2)}×</td>` +
-      `<td class="${cls(a.cagr_pct)}">${signed(a.cagr_pct, 1)}%</td>` +
-      `<td>${fmt(a.vol_pct, 0)}%</td><td>${fmt(a.max_dd_monthly_pct, 0)}%</td>` +
-      `<td>${fmt(a.beta_spy, 2)}</td>` +
-      `<td>${fmt(a.up_capture, 2)}/${fmt(a.down_capture, 2)}</td>` +
-      `<td>${fmt(a.dist_yield_pct, 1)}%</td>` +
-      `<td>${a.dist_growth_pct === null ? "-" : fmt(a.dist_growth_pct, 1) + "%"}</td></tr>`).join("");
-  $("bt-era-table").querySelector("tbody").innerHTML =
-    BT.eras.map(e =>
-      `<tr><td>${e.era}</td>` +
-      `<td class="${cls(e.betz_pct)}">${signed(e.betz_pct, 0)}%</td>` +
-      `<td class="${cls(e.pej_pct)}">${signed(e.pej_pct, 0)}%</td>` +
-      `<td class="${cls(e.spy_pct)}">${signed(e.spy_pct, 0)}%</td>` +
-      `<td>${fmt(e.beta_betz_spy, 2)}</td><td>${fmt(e.beta_pej_spy, 2)}</td></tr>`).join("");
-  $("bt-facts").textContent =
-    `PEJ en su propio bloque desde ${bt.pej_own_start.slice(0, 7)}: ` +
-    `${fmt(bt.pej_own.multiple, 2)}×, CAGR ${fmt(bt.pej_own.cagr_pct, 1)}% ` +
-    `(no comparable, con GFC). Beta rodante BETZ a SPY ` +
-    `${fmt(bt.beta_roll36, 2)} (mediana ${fmt(bt.beta_roll36_median, 2)}); exceso ` +
-    `BETZ/PEJ a 36 meses ${signed(bt.excess36_pct, 1)}%. Yield de distribución ` +
-    `BETZ ${fmt(bt.betz_dist_yield_pct, 1)}% y PEJ ${fmt(bt.pej_dist_yield_pct, 1)}% ` +
-    `(TTM, no SEC; crecimiento null declarado si no hay base). ` +
-    `Código: strategies/sports_betting_betz_pej.py.`;
-
   /* ============ CXLII. Crecimiento large VUG/IVW ============ */
   const gg = GG.current;
   $("gg-intro").innerHTML =
@@ -343,5 +266,5 @@
     `${fmt(gg.vug_dist_growth_pct, 1)}% contra IVW ${fmt(gg.ivw_dist_growth_pct, 1)}% ` +
     `(yield TTM, no SEC). Código: strategies/growth_large_vug_ivw.py.`;
 
-  window.FA_WAVE31 = { fedTaxRow, volumeRow, bettingRow, growthRow };
+  window.FA_WAVE31 = { fedTaxRow, volumeRow, growthRow };
 })();

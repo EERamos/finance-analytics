@@ -88,7 +88,7 @@ const files = ["soxl-data.js", "sector-data.js", "drawdown-data.js",
   "statelocaltax-data.js", "tradeprices-data.js",
   "cannabis-data.js", "value-data.js",
   "fedtax-data.js", "tradevolumes-data.js",
-  "betting-data.js", "growth-data.js",
+  "growth-data.js",
   "fedexp-data.js", "netexports-data.js",
   "gaming-data.js", "totalmarket-data.js",
   "app.js", "risk.js", "wave3.js", "wave4.js", "wave5.js", "wave6.js",
@@ -234,7 +234,7 @@ check("anclas con destino", anchors.every(a => ids.includes(a)));
 check("polish 29 en CSS", css.includes("ola 32") && css.includes("polish 29"));
 check("scripts defer ola 32",
   ["fedtax-data.js", "tradevolumes-data.js",
-   "betting-data.js", "growth-data.js",
+   "growth-data.js",
   "fedexp-data.js", "netexports-data.js",
   "gaming-data.js", "totalmarket-data.js", "wave31.js"]
     .every(f => html.includes(`<script defer src="${f}">`)));

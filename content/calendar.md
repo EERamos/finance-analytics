@@ -47,7 +47,7 @@
 41. Impuestos E/L 8,5% del PIB con propiedad 29,3%; precios M bienes +8,9% i.a. vs servicios +4,4% (borrador `drafts/2026-12-13-impuestos-precios-comercio.md`, sin publicar).
 42. MSOS/YOLO CAGR -25,9%/-20,9% con DD -95%; VTV/IVE corr. 0,99 y betas ~0,9-1,0, valor large = beta (borrador `drafts/2026-12-13-cannabis-valor-large.md`, sin publicar).
 43. Impuestos federales 11,6% del PIB con personales 71,3% y aduanas 7,2%; volumen M bienes +13,7% i.a. vs servicios -2,3% (borrador `drafts/2026-12-13-impuestos-federales-volumenes-comercio.md`, sin publicar).
-44. BETZ CAGR 1,6% vs PEJ 14,7% con DD -59%; VUG/IVW corr. 0,99 y betas >1, crecimiento large = beta (borrador `drafts/2026-12-13-apuestas-crecimiento-large.md`, sin publicar).
+44. VUG/IVW corr. 0,99 y betas >1, crecimiento large = beta (el borrador junto con BETZ/PEJ se retiró el 2026-12-14 con la sección de apuestas).
 45. Gasto federal 23,9% del PIB p92 con intereses 16,8% > defensa 15,6%; netas −3,21 pp p1,3 con PIB +4,3% SAAR (borrador `drafts/2026-12-13-gasto-federal-exportaciones-netas.md`, sin publicar).
 46. NERD CAGR 7,6% vs HERO 10,5% con DD −59,8%; VTI/ITOT corr. 0,998 y comisiones 0,03%, mismo mercado (borrador `drafts/2026-12-13-esports-mercado-total.md`, sin publicar).
 47. Gasto E/L 14,0% del PIB con beneficios 28,7% p98 (Medicaid 83% de beneficios); doméstico C+I+G +7,49 pp p87 con netas −3,21 pp (borrador `drafts/2026-12-13-gasto-estatal-contribuciones-domesticas.md`, sin publicar).

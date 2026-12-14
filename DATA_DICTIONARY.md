@@ -934,19 +934,6 @@ script falla en voz alta, nunca inventa datos.
   1 trimestre -> PIB real +4t, SPY +4t y recesión en 4t,
   solapado (310 trimestres); `scenario_grid` consulta de
   bucket.
-- **CXLI Apuestas** (`betting_summary.json`): yfinance
-  BETZ/PEJ/XLY/SPY/QQQ ajustado bloque común desde
-  2020-06-04 mensual sin mes parcial (77 meses, caché
-  `data/cache_wave31.csv`) + distribuciones
-  (`common/dist_wave31.py`, cachés `data/cache_wave31_dist*.csv`;
-  BETZ 4 distribuciones irregulares, yield TTM no es renta
-  estable); PEJ propio desde 2005-06-23 sin truncar el común;
-  sin sección previa de apuestas, LCA (SPAC Landcadia que
-  pasó a GNOG) y BJK devuelven vacío en Yahoo (verificado,
-  no se fingen), pivote a PEJ con XLY contraste; captura =
-  media del activo / media de SPY en meses SPY >0 y <0;
-  `scenario_grid` mezcla BETZ/PEJ rebalanceada mensual sin
-  costes ni impuestos.
 - **CXLII Crecimiento large** (`growthlarge_summary.json`):
   yfinance VUG/IVW/IWF/SPY/VTV ajustado bloque común desde
   2004-01-30 mensual (274 meses, con GFC) + distribuciones
