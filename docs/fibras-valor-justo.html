@@ -8,14 +8,14 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <header class="masthead"><div class="mast-row"><p class="mast-name">Finance&nbsp;Analytics</p>
-<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta <span id="cutoff">—</span></p></div>
+<p class="mast-meta">Eduardo Ramos, CFA</p><p class="mast-meta">Datos hasta <span id="cutoff">-</span></p></div>
 <nav class="mast-nav" aria-label="Secciones"><a href="index.html">Inicio</a> <a href="index.html#backtest">Backtest SOXL</a>
 <a href="index.html#drawdowns">Drawdowns</a> <a href="fibras.html">FIBRAs</a> <a href="fibras-valor-justo.html" aria-current="page">FIBRAs: valor justo</a></nav></header>
 
 <main id="contenido">
 <p class="hero-kicker">México · bienes raíces cotizados</p>
 <h1>¿Cuánto vale la renta de una FIBRA?</h1>
-<p class="lede">Una FIBRA es, en simple, <strong>rentar edificios entre muchos</strong>: compras un certificado (CBFI) y recibes tu parte de las rentas. El precio justo, en teoría, sale de una división: la renta anual entre el rendimiento que exiges. Hoy las cuatro FIBRAs grandes pagan un yield de distribución de <strong id="lede-yield">—</strong>, y en las cuatro está <strong>por debajo de su mediana de 5 años</strong>: el mercado paga más por cada peso de distribución que lo usual. Eso no dice "vende"; dice dónde está el precio contra su propia historia.</p>
+<p class="lede">Una FIBRA es, en simple, <strong>rentar edificios entre muchos</strong>: compras un certificado (CBFI) y recibes tu parte de las rentas. El precio justo, en teoría, sale de una división: la renta anual entre el rendimiento que exiges. Hoy las cuatro FIBRAs grandes pagan un yield de distribución de <strong id="lede-yield">-</strong>, y en las cuatro está <strong>por debajo de su mediana de 5 años</strong>: el mercado paga más por cada peso de distribución que lo usual. Eso no dice "vende"; dice dónde está el precio contra su propia historia.</p>
 
 <dl class="big-numbers" id="big-numbers"></dl>
 
@@ -76,7 +76,7 @@
 <ul id="fuentes"></ul>
 <p>Precio: último cierre sin ajustar por distribuciones. Distribuciones: suma de pagos con fecha ex-distribución en los 365 días previos al corte, según Yahoo Finance (una sola fuente gratuita, sin cruce contra BMV; su historial de FMTY tiene huecos antes de 2020, por eso la ventana de yield es de 5 años). Percentil de yield/precio: posición del valor actual dentro de su distribución de 5 años (mensual para yield, diaria para precio). Código en <span class="mono">mexico-fibras/build_valor_justo.py</span>; la ocupación 3T26 está verificada a mano en ese archivo con fuente y fecha, y hay que re-verificarla cada trimestre.</p>
 </details>
-<p class="disclaimer">Análisis y educación, no asesoramiento de inversión. Ningún número de esta página es un precio objetivo ni una recomendación de compra o venta. Eduardo Ramos, CFA. Datos: Yahoo Finance y reportes 3T26 de cada FIBRA, corte <span id="cutoff2">—</span>.</p>
+<p class="disclaimer">Análisis y educación, no asesoramiento de inversión. Ningún número de esta página es un precio objetivo ni una recomendación de compra o venta. Eduardo Ramos, CFA. Datos: Yahoo Finance y reportes 3T26 de cada FIBRA, corte <span id="cutoff2">-</span>.</p>
 </main>
 <script src="fibras-valor-justo-data.js"></script>
 <script>
@@ -98,7 +98,7 @@ document.getElementById('tabla').innerHTML='<table><thead><tr><th>FIBRA</th><th>
  order.map(k=>{const r=R[k];return `<tr><td>${r.label}</td><td>${r.price.toFixed(2)}</td><td>${r.dist_ttm.toFixed(2)} (${r.dist_ttm_n} pagos)</td><td>${r.yield_ttm_pct.toFixed(2)}%</td><td>${r.yield_median_5y_pct.toFixed(2)}%</td><td>${r.yield_pctl_5y.toFixed(0)}</td><td>${r.price_pctl_5y.toFixed(0)}</td><td>${r.vs_high_52w_pct.toFixed(1)}%</td><td>${r.price_at_median_yield.toFixed(2)}</td><td>${r.occupancy.pct.toFixed(1)}%</td></tr>`}).join('')+'</tbody></table>';
 
 const lowest=order.reduce((a,k)=>R[k].yield_pctl_5y<R[a].yield_pctl_5y?k:a);
-document.getElementById('lectura').textContent=`La lectura corta: los precios están en la parte alta de su rango de 5 años (percentiles ${order.map(k=>R[k].price_pctl_5y.toFixed(0)).join(', ')}) y los yields en la parte baja. El caso extremo es ${short(lowest)}: su yield actual está en el percentil ${R[lowest].yield_pctl_5y.toFixed(0)} de 5 años. Para que el yield volviera a su mediana sin que caiga el precio, la distribución tendría que crecer; para que volviera sin que crezca la distribución, el precio tendría que bajar a la referencia mecánica de la tabla. Cuál de las dos pasa —o ninguna— depende de rentas, ocupación y tasas, no de esta gráfica.`;
+document.getElementById('lectura').textContent=`La lectura corta: los precios están en la parte alta de su rango de 5 años (percentiles ${order.map(k=>R[k].price_pctl_5y.toFixed(0)).join(', ')}) y los yields en la parte baja. El caso extremo es ${short(lowest)}: su yield actual está en el percentil ${R[lowest].yield_pctl_5y.toFixed(0)} de 5 años. Para que el yield volviera a su mediana sin que caiga el precio, la distribución tendría que crecer; para que volviera sin que crezca la distribución, el precio tendría que bajar a la referencia mecánica de la tabla. Cuál de las dos pasa, o ninguna, depende de rentas, ocupación y tasas, no de esta gráfica.`;
 
 document.getElementById('fuentes').innerHTML=
  `<li>Precios y distribuciones: Yahoo Finance vía yfinance, corte ${D.meta.cutoff}.</li>`+

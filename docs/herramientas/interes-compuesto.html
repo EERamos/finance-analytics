@@ -47,13 +47,13 @@
 <section class="hero">
 <p class="folio">Herramientas · Ahorro e inversión</p>
 <h1>Interés compuesto: <em>ganar sobre lo ya ganado.</em></h1>
-<p class="lede">Imagina que dejas $1,000 guardados y te pagan 10% al año. El primer año ganas $100 y tienes $1,100. El segundo año el 10% ya no es sobre tus $1,000, es sobre $1,100: ganas $110. Ese extra —interés sobre el interés— es todo el truco. Al principio parece nada; con años, es lo que hace que la curva se doble hacia arriba.</p>
+<p class="lede">Imagina que dejas $1,000 guardados y te pagan 10% al año. El primer año ganas $100 y tienes $1,100. El segundo año el 10% ya no es sobre tus $1,000, es sobre $1,100: ganas $110. Ese extra, interés sobre el interés, es todo el truco. Al principio parece nada; con años, es lo que hace que la curva se doble hacia arriba.</p>
 <p class="lede" style="margin-top:14px">Ejemplo con los números de abajo: empiezas con $10,000, aportas $2,000 al mes durante 20 años al 8% anual. Tú pones $490,000 en total, pero terminas con cerca de <strong>$1.18 millones</strong>. La diferencia, unos $695,000, no salió de tu bolsillo: la puso el tiempo.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-final">—</dd><dt>saldo al final</dt></div>
-<div><dd id="bn-aportado">—</dd><dt>lo que pusiste tú</dt></div>
-<div><dd id="bn-interes" class="pos">—</dd><dt>lo que puso el interés</dt></div>
-<div><dd id="bn-multiplo">—</dd><dt>veces tu dinero</dt></div>
+<div><dd id="bn-final">-</dd><dt>saldo al final</dt></div>
+<div><dd id="bn-aportado">-</dd><dt>lo que pusiste tú</dt></div>
+<div><dd id="bn-interes" class="pos">-</dd><dt>lo que puso el interés</dt></div>
+<div><dd id="bn-multiplo">-</dd><dt>veces tu dinero</dt></div>
 </dl>
 </section>
 
@@ -133,7 +133,7 @@ function pintar(){
   $("bn-final").textContent=fmt(r.saldo);
   $("bn-aportado").textContent=fmt(r.aportado);
   $("bn-interes").textContent=fmt(r.interes);
-  $("bn-multiplo").textContent=r.aportado>0?(r.saldo/r.aportado).toFixed(2)+"×":"—";
+  $("bn-multiplo").textContent=r.aportado>0?(r.saldo/r.aportado).toFixed(2)+"×":"-";
   var pct=r.saldo>0?100*r.interes/r.saldo:0;
   $("lectura").textContent="De cada $100 al final, $"+Math.round(pct)+" los puso el interés y $"+(100-Math.round(pct))+" salieron de tu bolsillo.";
   var filas=r.serie.filter(function(p){return p.anio===0||p.anio%5===0||p.anio===anios});

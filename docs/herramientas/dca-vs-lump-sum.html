@@ -13,7 +13,7 @@
 <meta property="og:url" href="https://eeramos.github.io/finance-analytics/herramientas/dca-vs-lump-sum.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="DCA vs lump sum calculator">
-<meta name="twitter:description" content="Move the numbers and see what waiting costs — or saves — under your own assumptions.">
+<meta name="twitter:description" content="Move the numbers and see what waiting costs, or saves, under your own assumptions.">
 <meta name="theme-color" content="#14532d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2314532d%27/%3E%3Cpath d=%27M5 24 L13 14 L18 18 L27 7%27 stroke=%27%23f3eee1%27 stroke-width=%273%27 fill=%27none%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,19 +50,19 @@
 <section class="hero">
 <p class="folio">Tools · Investing a windfall</p>
 <h1>DCA vs lump sum: <em>all at once, or a little at a time?</em></h1>
-<p class="lede">Say a bonus, an inheritance or the sale of a house leaves you with a pile of cash you want to invest. You have two ways in. <strong>Lump sum</strong> means investing the whole pile today, like jumping straight into the pool. <strong>Dollar-cost averaging (DCA)</strong> means taking the steps: the same amount every month until the pile is in. DCA feels safer — if the market falls next month, only part of your money falls with it — but the cash still waiting on the steps is not invested, and markets rise more often than they fall.</p>
-<p class="lede" style="margin-top:14px">Example with the numbers below: $120,000, dripped in at $10,000 a month over 12 months, then left for 10 years in total at an assumed 8% a year (waiting cash earns 4%). The lump sum ends near <strong>$259,071</strong>; DCA near <strong>$254,596</strong>. That $4,475 gap is the price of the slower entry <em>if</em> growth is smooth — real markets are anything but smooth, which is exactly why the choice is hard.</p>
+<p class="lede">Say a bonus, an inheritance or the sale of a house leaves you with a pile of cash you want to invest. You have two ways in. <strong>Lump sum</strong> means investing the whole pile today, like jumping straight into the pool. <strong>Dollar-cost averaging (DCA)</strong> means taking the steps: the same amount every month until the pile is in. DCA feels safer (if the market falls next month, only part of your money falls with it), but the cash still waiting on the steps is not invested, and markets rise more often than they fall.</p>
+<p class="lede" style="margin-top:14px">Example with the numbers below: $120,000, dripped in at $10,000 a month over 12 months, then left for 10 years in total at an assumed 8% a year (waiting cash earns 4%). The lump sum ends near <strong>$259,071</strong>; DCA near <strong>$254,596</strong>. That $4,475 gap is the price of the slower entry <em>if</em> growth is smooth, real markets are anything but smooth, which is exactly why the choice is hard.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-lump">—</dd><dt>lump sum at the end</dt></div>
-<div><dd id="bn-dca">—</dd><dt>DCA at the end</dt></div>
-<div><dd id="bn-diff" class="pos">—</dd><dt>difference</dt></div>
-<div><dd id="bn-installment">—</dd><dt>each monthly installment</dt></div>
+<div><dd id="bn-lump">-</dd><dt>lump sum at the end</dt></div>
+<div><dd id="bn-dca">-</dd><dt>DCA at the end</dt></div>
+<div><dd id="bn-diff" class="pos">-</dd><dt>difference</dt></div>
+<div><dd id="bn-installment">-</dd><dt>each monthly installment</dt></div>
 </dl>
 </section>
 
 <section class="section" id="calculator">
 <h2><span class="h2-num">I.</span> The calculator</h2>
-<p class="section-intro">This is a smooth-growth scenario, not a forecast: both strategies earn the same assumed return once invested, and waiting cash earns the cash yield. It answers “what does waiting cost if things go as assumed?” — the historical record below answers “how often did waiting actually help?”</p>
+<p class="section-intro">This is a smooth-growth scenario, not a forecast: both strategies earn the same assumed return once invested, and waiting cash earns the cash yield. It answers “what does waiting cost if things go as assumed?”, the historical record below answers “how often did waiting actually help?”</p>
 <div class="calc-grid">
 <form class="calc-controls" id="controls" aria-label="Calculator assumptions">
 <label for="amount-num">Amount to invest ($)</label>
@@ -77,7 +77,7 @@
 <label for="return-num">Assumed annual return once invested <output id="o-return"></output></label>
 <div class="pair"><input type="range" id="return" min="-5" max="15" step="0.25" value="8" aria-label="Annual return slider">
 <input type="number" id="return-num" step="0.25" value="8"></div>
-<p class="help">An assumption you choose, before taxes and costs — not a promise. Try a negative return to see when DCA wins.</p>
+<p class="help">An assumption you choose, before taxes and costs, not a promise. Try a negative return to see when DCA wins.</p>
 <label for="cash-num">Yield on waiting cash <output id="o-cash"></output></label>
 <div class="pair"><input type="range" id="cash" min="0" max="10" step="0.25" value="4" aria-label="Cash yield slider">
 <input type="number" id="cash-num" min="0" step="0.25" value="4"></div>
@@ -101,9 +101,9 @@
 <p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Lump sum at the end = amount × (1 + annual return)<sup>years</sup></p>
 <div class="cols two">
 <div><h3>What actually happened</h3>
-<p>In our backtest on SPY, the lump sum finished ahead in <strong>79.5% of 396 twelve-month windows since 1993</strong>, with a median advantage of <strong>+5.9%</strong> over spreading the investment across 12 months. In the other fifth of windows — mostly entries just before a crash — DCA won, sometimes by a lot. DCA buys peace of mind; history says that peace of mind usually has a price.</p></div>
+<p>In our backtest on SPY, the lump sum finished ahead in <strong>79.5% of 396 twelve-month windows since 1993</strong>, with a median advantage of <strong>+5.9%</strong> over spreading the investment across 12 months. In the other fifth of windows, mostly entries just before a crash, DCA won, sometimes by a lot. DCA buys peace of mind; history says that peace of mind usually has a price.</p></div>
 <div><h3>When DCA is not really a choice</h3>
-<p>If the money arrives monthly from your salary, investing it monthly is not DCA as a strategy — it is just investing as soon as you can, which is the lump-sum logic applied to each paycheck. The DCA-versus-lump-sum question only exists when the full amount is already sitting in cash.</p></div>
+<p>If the money arrives monthly from your salary, investing it monthly is not DCA as a strategy, it is just investing as soon as you can, which is the lump-sum logic applied to each paycheck. The DCA-versus-lump-sum question only exists when the full amount is already sitting in cash.</p></div>
 </div>
 <p class="source-note">Source: historical figures from our own backtest, <a href="../backtests/dca-vs-lump-sum.html">DCA vs lump sum in SPY</a> (396 overlapping 12-month windows since 1993; lump sum ahead in 79.5%, median advantage +5.9%). Overlapping windows are not independent experiments, and past performance does not guarantee future results.</p>
 <p class="disclaimer"><strong>Education, not financial advice.</strong> The calculator uses a smooth assumed return that real markets never deliver. Before investing a windfall, consider your debts, emergency fund, taxes, costs, and whether you would actually stay invested through a large fall.</p>

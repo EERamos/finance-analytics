@@ -50,13 +50,13 @@
 <section class="hero">
 <p class="folio">Tools · Risk</p>
 <h1>Drawdown recovery: <em>down and up are not symmetric.</em></h1>
-<p class="lede">A <strong>drawdown</strong> is simply how far your money has fallen from its highest point. Here is the part that surprises everyone: if $100 falls 50%, you have $50. To get back to $100 you do not need a 50% gain — 50% of $50 is only $25, which leaves you at $75. You need to <strong>double</strong> what is left: a 100% gain. The percentage you lost was taken from a bigger pile than the one you now have to grow.</p>
+<p class="lede">A <strong>drawdown</strong> is simply how far your money has fallen from its highest point. Here is the part that surprises everyone: if $100 falls 50%, you have $50. To get back to $100 you do not need a 50% gain: 50% of $50 is only $25, which leaves you at $75. You need to <strong>double</strong> what is left: a 100% gain. The percentage you lost was taken from a bigger pile than the one you now have to grow.</p>
 <p class="lede" style="margin-top:14px">Example with the numbers below: $100,000 falls 50% to $50,000. Getting back needs +100%, and even at a steady 8% a year that takes about <strong>9 years</strong>. Small falls are cheap to repair; deep falls are brutally expensive. That asymmetry is the whole argument for not letting losses get deep.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-trough">—</dd><dt>what is left after the fall</dt></div>
-<div><dd id="bn-gain" class="neg">—</dd><dt>gain needed to break even</dt></div>
-<div><dd id="bn-same">—</dd><dt>if it rises by the same % it fell</dt></div>
-<div><dd id="bn-years">—</dd><dt>years to recover at your return</dt></div>
+<div><dd id="bn-trough">-</dd><dt>what is left after the fall</dt></div>
+<div><dd id="bn-gain" class="neg">-</dd><dt>gain needed to break even</dt></div>
+<div><dd id="bn-same">-</dd><dt>if it rises by the same % it fell</dt></div>
+<div><dd id="bn-years">-</dd><dt>years to recover at your return</dt></div>
 </dl>
 </section>
 
@@ -95,12 +95,12 @@
 <p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Gain needed = d / (1 − d) &nbsp;·&nbsp; Years to recover = ln(1 / (1 − d)) / ln(1 + annual return)</p>
 <div class="cols two">
 <div><h3>Why this matters before you buy</h3>
-<p>A −10% fall needs +11.1% to repair — an ordinary good year. A −50% fall needs +100%, and −80% needs +400%. The question to ask about any investment is not only “how much could it make?” but “how deep could it fall, and would I still be holding it at the bottom?”</p></div>
+<p>A −10% fall needs +11.1% to repair, an ordinary good year. A −50% fall needs +100%, and −80% needs +400%. The question to ask about any investment is not only “how much could it make?” but “how deep could it fall, and would I still be holding it at the bottom?”</p></div>
 <div><h3>An extreme, real case</h3>
-<p>SOXL, the leveraged semiconductor fund tracked on this site, fell about <strong>90.5%</strong> peak to trough in our backtest. From that bottom, merely getting back to the old peak required a gain of roughly <strong>+950%</strong> — about ten times the money left. That is what leverage plus a deep fall does to the repair bill.</p></div>
+<p>SOXL, the leveraged semiconductor fund tracked on this site, fell about <strong>90.5%</strong> peak to trough in our backtest. From that bottom, merely getting back to the old peak required a gain of roughly <strong>+950%</strong>, about ten times the money left. That is what leverage plus a deep fall does to the repair bill.</p></div>
 </div>
 <p class="source-note">Source: SOXL figure from our SOXL backtest on this site (maximum drawdown ≈ −90.5%; the recovery gain follows from the formula above, 0.905 / 0.095 ≈ +953%, quoted here rounded as ≈ +950%). The −50% → +100% example is exact arithmetic, not a market claim.</p>
-<p class="disclaimer"><strong>Education, not financial advice.</strong> Nothing here says a fallen investment will recover — some never do. The calculator only shows the arithmetic of getting back, assuming the return you type in actually happens.</p>
+<p class="disclaimer"><strong>Education, not financial advice.</strong> Nothing here says a fallen investment will recover, some never do. The calculator only shows the arithmetic of getting back, assuming the return you type in actually happens.</p>
 </section>
 </main>
 <footer><p class="foot-name">Finance Analytics</p>
@@ -140,7 +140,7 @@ function paint(){
   $("bn-same").textContent=fmt(r.samePctGainValue);
   $("bn-years").textContent=isFinite(r.yearsToRecover)?r.yearsToRecover.toFixed(1):"∞";
   $("reading").textContent="Falling "+drop+"% costs you "+fmt(r.loss)+". Rising "+drop+"% afterwards only gets you to "+
-    fmt(r.samePctGainValue)+" — still "+fmt(start-r.samePctGainValue)+" short of the peak.";
+    fmt(r.samePctGainValue)+", still "+fmt(start-r.samePctGainValue)+" short of the peak.";
   var drops=[10,20,30,40,50,60,70,80,90];
   $("table").innerHTML="<caption>The repair bill at common fall sizes (peak "+fmt(start)+", then "+ret+"% a year)</caption><thead><tr><th>Fall</th><th>Left</th><th>Gain needed</th><th>Years to recover</th></tr></thead><tbody>"+
     drops.map(function(dp){var t=drawdownRecovery(start,dp,ret);

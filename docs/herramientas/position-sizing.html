@@ -50,19 +50,19 @@
 <section class="hero">
 <p class="folio">Tools · Risk</p>
 <h1>Position sizing: <em>decide the loss first.</em></h1>
-<p class="lede"><strong>Position sizing</strong> answers a simple question: how many shares should you buy? Most people answer with enthusiasm — “I really like this stock, I'll put in $10,000.” Position sizing answers with a budget for being wrong. First decide the most you are willing to lose on this one idea if it goes against you. Then decide the price at which you would admit you were wrong and sell — your <strong>stop</strong>. The distance between your entry price and your stop, per share, divided into your loss budget, tells you exactly how many shares you can afford.</p>
-<p class="lede" style="margin-top:14px">Example with the numbers below: a $50,000 account, willing to risk 1% — that is $500 — on one trade. You buy at $50 and your stop is $45, so each share can lose $5. $500 ÷ $5 = <strong>100 shares</strong>, a $5,000 position. If the stop is hit you lose your planned $500, not whatever the market feels like taking. If the stock reaches $65, you make $1,500 — three times what you risked.</p>
+<p class="lede"><strong>Position sizing</strong> answers a simple question: how many shares should you buy? Most people answer with enthusiasm: “I really like this stock, I'll put in $10,000.” Position sizing answers with a budget for being wrong. First decide the most you are willing to lose on this one idea if it goes against you. Then decide the price at which you would admit you were wrong and sell: your <strong>stop</strong>. The distance between your entry price and your stop, per share, divided into your loss budget, tells you exactly how many shares you can afford.</p>
+<p class="lede" style="margin-top:14px">Example with the numbers below: a $50,000 account, willing to risk 1%, that is $500, on one trade. You buy at $50 and your stop is $45, so each share can lose $5. $500 ÷ $5 = <strong>100 shares</strong>, a $5,000 position. If the stop is hit you lose your planned $500, not whatever the market feels like taking. If the stock reaches $65, you make $1,500, three times what you risked.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-shares">—</dd><dt>shares to buy</dt></div>
-<div><dd id="bn-position">—</dd><dt>position value</dt></div>
-<div><dd id="bn-risk" class="neg">—</dd><dt>loss if the stop is hit</dt></div>
-<div><dd id="bn-reward" class="pos">—</dd><dt>gain at your target</dt></div>
+<div><dd id="bn-shares">-</dd><dt>shares to buy</dt></div>
+<div><dd id="bn-position">-</dd><dt>position value</dt></div>
+<div><dd id="bn-risk" class="neg">-</dd><dt>loss if the stop is hit</dt></div>
+<div><dd id="bn-reward" class="pos">-</dd><dt>gain at your target</dt></div>
 </dl>
 </section>
 
 <section class="section" id="calculator">
 <h2><span class="h2-num">I.</span> The calculator</h2>
-<p class="section-intro">This calculator assumes a long position (you buy first, sell later), so the stop must sit below the entry price. Notice what happens when you move the stop closer: the share count rises, because each share risks less — but a tight stop is also easier for ordinary price noise to hit.</p>
+<p class="section-intro">This calculator assumes a long position (you buy first, sell later), so the stop must sit below the entry price. Notice what happens when you move the stop closer: the share count rises, because each share risks less, but a tight stop is also easier for ordinary price noise to hit.</p>
 <div class="calc-grid">
 <form class="calc-controls" id="controls" aria-label="Calculator assumptions">
 <label for="account-num">Account size ($)</label>
@@ -101,9 +101,9 @@
 <p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Shares = (account × risk %) / (entry price − stop price), rounded down</p>
 <div class="cols two">
 <div><h3>Why round down, and why it protects you</h3>
-<p>Rounding down keeps the planned loss at or under your budget. And the budget is what keeps a bad streak survivable: risking 1% per trade, ten losses in a row cost about 10% of the account — painful, but recoverable (see the <a href="drawdown-recovery.html">drawdown calculator</a>). Risking 10% per trade, the same streak costs about 65%, which needs a +187% gain just to get back.</p></div>
+<p>Rounding down keeps the planned loss at or under your budget. And the budget is what keeps a bad streak survivable: risking 1% per trade, ten losses in a row cost about 10% of the account, painful, but recoverable (see the <a href="drawdown-recovery.html">drawdown calculator</a>). Risking 10% per trade, the same streak costs about 65%, which needs a +187% gain just to get back.</p></div>
 <div><h3>What the formula cannot do</h3>
-<p>A stop is a plan, not a guarantee: prices can gap past your stop overnight, and in a fast fall you may sell well below it, losing more than planned. The formula also says nothing about whether the trade itself is a good idea — it only sizes it. Position sizing controls how much a mistake costs; it does not stop mistakes.</p></div>
+<p>A stop is a plan, not a guarantee: prices can gap past your stop overnight, and in a fast fall you may sell well below it, losing more than planned. The formula also says nothing about whether the trade itself is a good idea, it only sizes it. Position sizing controls how much a mistake costs; it does not stop mistakes.</p></div>
 </div>
 <p class="source-note">Note: the 0.5%–2% risk range is a widely used rule of thumb among traders, not a researched optimum; the ten-loss figures are exact arithmetic (0.99<sup>10</sup> and 0.90<sup>10</sup>). No market data is used on this page.</p>
 <p class="disclaimer"><strong>Education, not financial advice.</strong> Trading involves substantial risk of loss, including losses larger than planned when prices gap. This calculator does not recommend any security, trade, or risk level.</p>
@@ -144,15 +144,15 @@ function paint(){
       target=+$("target-num").value||0;
   var r=positionSizing(account,risk,entry,stop,target);
   $("o-risk").textContent=risk+"% ("+fmt(r.riskDollars)+")";
-  $("bn-shares").textContent=r.valid?r.shares.toLocaleString("en-US"):"—";
-  $("bn-position").textContent=r.valid?fmt(r.positionValue):"—";
-  $("bn-risk").textContent=r.valid?"−"+fmt(r.actualRisk).replace("−",""):"—";
-  $("bn-reward").textContent=r.valid?fmt(r.reward):"—";
+  $("bn-shares").textContent=r.valid?r.shares.toLocaleString("en-US"):"-";
+  $("bn-position").textContent=r.valid?fmt(r.positionValue):"-";
+  $("bn-risk").textContent=r.valid?"−"+fmt(r.actualRisk).replace("−",""):"-";
+  $("bn-reward").textContent=r.valid?fmt(r.reward):"-";
   $("reading").textContent=!r.valid
     ? "For a long position the stop must be below the entry price, and the account and risk must be above zero."
     : r.shares+" shares is "+r.pctOfAccount.toFixed(1)+"% of your account. Risking "+fmt(r.actualRisk)+
-      " to make "+fmt(r.reward)+" at the target is a "+r.rMultiple.toFixed(1)+"R trade — you need to be right about "+
-      (r.rMultiple>0?Math.round(100/(1+r.rMultiple)):"—")+"% of the time at that payoff just to break even, before costs.";
+      " to make "+fmt(r.reward)+" at the target is a "+r.rMultiple.toFixed(1)+"R trade, you need to be right about "+
+      (r.rMultiple>0?Math.round(100/(1+r.rMultiple)):"-")+"% of the time at that payoff just to break even, before costs.";
   var rows=r.valid?[
     ["Entry",fmt(entry),fmt(0)],
     ["Stop",fmt(stop),"−"+fmt(r.actualRisk).replace("−","")],

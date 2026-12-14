@@ -48,18 +48,18 @@
 <p class="folio">Tools · Currencies · USD/MXN</p>
 <h1>USD/MXN: <em>how many pesos one dollar buys.</em></h1>
 <p class="lede">The quote is <strong>pesos per dollar</strong>. At 20.00, one US dollar buys 20 Mexican pesos, so $1,000 becomes $20,000 pesos. When the number rises, the peso is weaker (each dollar buys more pesos); when it falls, the peso is stronger. That is the opposite of how many people first read it.</p>
-<p class="lede" style="margin-top:14px">The starting rate, <strong>20.00</strong>, is the approximate level used in our backtests as of <strong>2026-12-11</strong> — it is <strong>not a live quote</strong>, so edit it with today's rate before using any result. The long view: in <strong>2003</strong> (2003-12-01 in our backtest data) the rate was about <strong>11.36</strong> pesos per dollar. The same $1,000 then bought $11,360 pesos; at 20.00 it buys $20,000. That is roughly <strong>2.5% a year</strong> of peso depreciation over those 23 years — slow in any single year, enormous over a working life.</p>
+<p class="lede" style="margin-top:14px">The starting rate, <strong>20.00</strong>, is the approximate level used in our backtests as of <strong>2026-12-11</strong>, it is <strong>not a live quote</strong>, so edit it with today's rate before using any result. The long view: in <strong>2003</strong> (2003-12-01 in our backtest data) the rate was about <strong>11.36</strong> pesos per dollar. The same $1,000 then bought $11,360 pesos; at 20.00 it buys $20,000. That is roughly <strong>2.5% a year</strong> of peso depreciation over those 23 years, slow in any single year, enormous over a working life.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-result">—</dd><dt id="bn-result-label">you get</dt></div>
-<div><dd id="bn-rate">—</dd><dt>pesos per dollar (your rate)</dt></div>
-<div><dd id="bn-then">—</dd><dt>$1,000 in 2003, at 11.36</dt></div>
-<div><dd id="bn-dep" class="neg">—</dd><dt>peso depreciation / year since 2003</dt></div>
+<div><dd id="bn-result">-</dd><dt id="bn-result-label">you get</dt></div>
+<div><dd id="bn-rate">-</dd><dt>pesos per dollar (your rate)</dt></div>
+<div><dd id="bn-then">-</dd><dt>$1,000 in 2003, at 11.36</dt></div>
+<div><dd id="bn-dep" class="neg">-</dd><dt>peso depreciation / year since 2003</dt></div>
 </dl>
 </section>
 
 <section class="section" id="calculator">
 <h2><span class="h2-num">I.</span> The converter</h2>
-<p class="section-intro">Pick a direction, type an amount, and set the rate. A bank or exchange house will give you a worse rate than the market midpoint — the difference, the spread, is their fee — so treat this as the clean arithmetic, not the price you will actually be offered.</p>
+<p class="section-intro">Pick a direction, type an amount, and set the rate. A bank or exchange house will give you a worse rate than the market midpoint (the difference, the spread, is their fee), so treat this as the clean arithmetic, not the price you will actually be offered.</p>
 <div class="calc-grid">
 <form class="calc-controls" aria-label="Converter inputs">
 <label>Direction</label>
@@ -71,7 +71,7 @@
 <input type="number" id="amount" min="0" step="any" value="1000">
 <label for="rate">Exchange rate (pesos per dollar)</label>
 <input type="number" id="rate" min="0.01" step="0.01" value="20.00">
-<p class="help">Default 20.00: approximate level in our backtests, 2026-12-11. Not live — edit it.</p>
+<p class="help">Default 20.00: approximate level in our backtests, 2026-12-11. Not live: edit it.</p>
 <button type="button" class="share-btn" id="share">Copy link with these numbers</button>
 <p class="help" id="share-msg" aria-live="polite"></p>
 </form>
@@ -90,11 +90,11 @@
 <h2><span class="h2-num">II.</span> Reading the long view honestly</h2>
 <div class="cols two">
 <div><h3>$1,000 then vs now</h3>
-<p>In 2003, $1,000 × 11.36 = <strong>$11,360 pesos</strong>. At 20.00, $1,000 × 20 = <strong>$20,000 pesos</strong> — 76% more pesos for the same dollars. Flip it around: those $11,360 pesos from 2003, converted back at 20.00, are worth only <strong>$568</strong> today. Holding pesos under the mattress for 23 years would have nearly halved their dollar value, before even counting Mexican inflation on top.</p></div>
+<p>In 2003, $1,000 × 11.36 = <strong>$11,360 pesos</strong>. At 20.00, $1,000 × 20 = <strong>$20,000 pesos</strong>, 76% more pesos for the same dollars. Flip it around: those $11,360 pesos from 2003, converted back at 20.00, are worth only <strong>$568</strong> today. Holding pesos under the mattress for 23 years would have nearly halved their dollar value, before even counting Mexican inflation on top.</p></div>
 <div><h3>2.5% a year, with violent detours</h3>
-<p>The 2.5% figure is a smoothed average: (20.00 ÷ 11.36)<sup>1/23</sup> − 1. The actual path was nothing like a straight line — the peso has had sharp falls in crises and strong rallies in calm, high-rate years, including recent ones. An average like this describes the destination, not the journey, and it does not promise the next 23 years will rhyme.</p></div>
+<p>The 2.5% figure is a smoothed average: (20.00 ÷ 11.36)<sup>1/23</sup> − 1. The actual path was nothing like a straight line, the peso has had sharp falls in crises and strong rallies in calm, high-rate years, including recent ones. An average like this describes the destination, not the journey, and it does not promise the next 23 years will rhyme.</p></div>
 </div>
-<p class="section-intro">One more distinction that matters: a weaker peso is not the same as Mexican inflation, though they feed each other. Inflation is pesos buying less <em>inside</em> Mexico (the INPC, INEGI's index); depreciation is pesos buying fewer <em>dollars</em>. A peso saver can lose on both fronts at once — see the <a href="mexico-inflation.html">inflation calculator</a> for the first one.</p>
+<p class="section-intro">One more distinction that matters: a weaker peso is not the same as Mexican inflation, though they feed each other. Inflation is pesos buying less <em>inside</em> Mexico (the INPC, INEGI's index); depreciation is pesos buying fewer <em>dollars</em>. A peso saver can lose on both fronts at once, see the <a href="mexico-inflation.html">inflation calculator</a> for the first one.</p>
 <p class="disclaimer"><strong>This is education, not advice, and not a live quote.</strong> The 20.00 default is dated 2026-12-11 from our backtests and the 11.36 figure is the approximate 2003 level; check a current source and your bank's actual spread before exchanging money or making decisions.</p>
 </section>
 </main>
@@ -137,7 +137,7 @@ function draw(){
     ? fmt(amount,2)+" USD × "+rate.toFixed(2)+" = "+fmt(result,2)+" MXN."
     : fmt(amount,2)+" MXN ÷ "+rate.toFixed(2)+" = "+fmt(result,2)+" USD.")+
     " At this rate $1,000 buys "+fmt(1000*rate)+" pesos, versus "+fmt(1000*USDMXN_2003)+
-    " in 2003 — about "+dep.toFixed(1)+"% a year of peso depreciation since then.";
+    " in 2003, about "+dep.toFixed(1)+"% a year of peso depreciation since then.";
   var rows=[1,10,100,1000,10000].map(function(a){
     return "<tr><td>"+fmt(a)+"</td><td>"+fmt(convert(a,rate,"usd-mxn"),2)+" MXN</td><td>"+fmt(convert(a,rate,"mxn-usd"),2)+" USD</td></tr>"; }).join("");
   $("table").innerHTML="<caption>Quick conversions at "+rate.toFixed(2)+" pesos per dollar</caption><thead><tr><th>Amount</th><th>As USD → MXN</th><th>As MXN → USD</th></tr></thead><tbody>"+rows+"</tbody>";

@@ -48,18 +48,18 @@
 <p class="folio">Tools · Mexico · Inflation</p>
 <h1>Mexico inflation: <em>cash under the mattress shrinks.</em></h1>
 <p class="lede">Inflation means prices in general rise, so each peso buys a little less. In Mexico the official yardstick is the <strong>INPC</strong> (Índice Nacional de Precios al Consumidor), published by <strong>INEGI</strong>: it tracks the price of a fixed basket of goods and services, and annual inflation is how much that basket's price changed over twelve months.</p>
-<p class="lede" style="margin-top:14px">This calculator does <strong>not</strong> fetch the live INPC. The rate below is <strong>your assumption</strong> — the 4% starting value is an illustration, not a cited INEGI figure — so check INEGI's latest INPC release if you want today's number, then type it in. Example at 4% for 10 years: a basket that costs $100,000 today would cost about <strong>$148,024</strong>, and $100,000 kept as cash would buy only what <strong>$67,556</strong> buys today.</p>
+<p class="lede" style="margin-top:14px">This calculator does <strong>not</strong> fetch the live INPC. The rate below is <strong>your assumption</strong> (the 4% starting value is an illustration, not a cited INEGI figure), so check INEGI's latest INPC release if you want today's number, then type it in. Example at 4% for 10 years: a basket that costs $100,000 today would cost about <strong>$148,024</strong>, and $100,000 kept as cash would buy only what <strong>$67,556</strong> buys today.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-future">—</dd><dt>future cost of today's basket</dt></div>
-<div><dd id="bn-power" class="neg">—</dd><dt>cash's buying power, in today's pesos</dt></div>
-<div><dd id="bn-loss" class="neg">—</dd><dt>purchasing power lost</dt></div>
-<div><dd id="bn-needed">—</dd><dt>needed then to buy the same</dt></div>
+<div><dd id="bn-future">-</dd><dt>future cost of today's basket</dt></div>
+<div><dd id="bn-power" class="neg">-</dd><dt>cash's buying power, in today's pesos</dt></div>
+<div><dd id="bn-loss" class="neg">-</dd><dt>purchasing power lost</dt></div>
+<div><dd id="bn-needed">-</dd><dt>needed then to buy the same</dt></div>
 </dl>
 </section>
 
 <section class="section" id="calculator">
 <h2><span class="h2-num">I.</span> The calculator</h2>
-<p class="section-intro">Three numbers, all yours to move. Try a low rate and a high one: over long periods the difference between, say, 3% and 6% is not small — it compounds, exactly like interest, only against you.</p>
+<p class="section-intro">Three numbers, all yours to move. Try a low rate and a high one: over long periods the difference between, say, 3% and 6% is not small, it compounds, exactly like interest, only against you.</p>
 <div class="calc-grid">
 <form class="calc-controls" aria-label="Inflation inputs">
 <label for="amount">Amount (Mexican pesos)</label>
@@ -88,9 +88,9 @@
 <p class="mono" style="font-size:17px;border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);padding:16px 0">Future cost = amount × (1 + rate)<sup>years</sup> &nbsp;·&nbsp; Buying power = amount ÷ (1 + rate)<sup>years</sup></p>
 <div class="cols two">
 <div><h3>Why “in today's pesos”?</h3>
-<p>Nominal pesos from different years are not comparable — like measuring with a ruler that stretches. Dividing by (1 + rate)<sup>years</sup> converts a future amount back into today's purchasing power, so the loss is visible honestly. It is the same deflating step behind every “real” (inflation-adjusted) return.</p></div>
+<p>Nominal pesos from different years are not comparable, like measuring with a ruler that stretches. Dividing by (1 + rate)<sup>years</sup> converts a future amount back into today's purchasing power, so the loss is visible honestly. It is the same deflating step behind every “real” (inflation-adjusted) return.</p></div>
 <div><h3>What the INPC is not</h3>
-<p>The INPC is an average basket. Your personal inflation can differ — rent in one city, school fees, imported goods priced in dollars. And a single assumed rate smooths over reality: actual INPC inflation moves year to year, sometimes sharply. Use this to size the problem and compare scenarios, not as a forecast of Mexican prices.</p></div>
+<p>The INPC is an average basket. Your personal inflation can differ, rent in one city, school fees, imported goods priced in dollars. And a single assumed rate smooths over reality: actual INPC inflation moves year to year, sometimes sharply. Use this to size the problem and compare scenarios, not as a forecast of Mexican prices.</p></div>
 </div>
 <p class="disclaimer"><strong>This is education, not advice.</strong> The rate here is an assumption you chose, not an INEGI figure and not a prediction. Beating inflation means taking some risk or accepting some illiquidity; there is no free version of it.</p>
 </section>
@@ -128,7 +128,7 @@ function draw(){
   $("bn-loss").textContent="−"+r.lossPct.toFixed(1)+"%";
   $("bn-needed").textContent=fmt(r.futureCost);
   $("readout").textContent="At "+rate.toFixed(1)+"% a year for "+years+" years, "+fmt(amount)+
-    " in cash ends up buying what "+fmt(r.buyingPower)+" buys today — "+fmt(r.loss)+" of purchasing power gone. "+
+    " in cash ends up buying what "+fmt(r.buyingPower)+" buys today, "+fmt(r.loss)+" of purchasing power gone. "+
     "To stand still, the money would need to grow to "+fmt(r.futureCost)+".";
   var rows=r.series.filter(function(p){return p.year===0||p.year%5===0||p.year===years});
   $("table").innerHTML="<caption>Every five years, at your assumed rate</caption><thead><tr><th>Year</th><th>Cost of today's basket</th><th>Cash buying power (today's pesos)</th></tr></thead><tbody>"+

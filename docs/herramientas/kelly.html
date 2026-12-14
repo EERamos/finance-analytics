@@ -50,12 +50,12 @@
 <p class="folio">Herramientas · Tamaño de apuesta</p>
 <h1>Kelly: <em>cuánto apostar sin quebrar en el intento.</em></h1>
 <p class="lede">Supón que te ofrecen una moneda cargada a tu favor: ganas con 55% de probabilidad y te pagan parejo, como si fuera 50/50. Tienes ventaja, sí, pero si apuestas todo tu dinero en cada volado, una mala racha te deja en cero aunque la ventaja sea real. Apostar muy poco, en cambio, desperdicia la ventaja. El criterio de Kelly es la respuesta matemática a ese punto medio: qué fracción de tu dinero apostar cada vez para crecer lo más rápido posible sin exponerte a la ruina.</p>
-<p class="lede" style="margin-top:14px">Con ese ejemplo —55% de ganar, cuota 2.00— Kelly dice apostar el <strong>10% de tu banca</strong> cada vez. La mitad de Kelly, 5%, crece casi igual de rápido y duele mucho menos. Por eso casi nadie serio usa el Kelly completo.</p>
+<p class="lede" style="margin-top:14px">Con ese ejemplo (55% de ganar, cuota 2.00), Kelly dice apostar el <strong>10% de tu banca</strong> cada vez. La mitad de Kelly, 5%, crece casi igual de rápido y duele mucho menos. Por eso casi nadie serio usa el Kelly completo.</p>
 <dl class="big-numbers" aria-live="polite">
-<div><dd id="bn-f">—</dd><dt>Kelly completo f*</dt></div>
-<div><dd id="bn-apuesta">—</dd><dt>apuesta sugerida</dt></div>
-<div><dd id="bn-ventaja">—</dd><dt>ventaja sobre la cuota</dt></div>
-<div><dd id="bn-implicita">—</dd><dt>prob. que implica la cuota</dt></div>
+<div><dd id="bn-f">-</dd><dt>Kelly completo f*</dt></div>
+<div><dd id="bn-apuesta">-</dd><dt>apuesta sugerida</dt></div>
+<div><dd id="bn-ventaja">-</dd><dt>ventaja sobre la cuota</dt></div>
+<div><dd id="bn-implicita">-</dd><dt>prob. que implica la cuota</dt></div>
 </dl>
 </section>
 
@@ -157,7 +157,7 @@ function pintar(){
   $("tabla").innerHTML="<caption>Comparación de fracciones, con tus supuestos</caption><thead><tr><th>Fracción</th><th>% de la banca</th><th>Apuesta</th><th>Crecimiento vs máximo</th></tr></thead><tbody>"+
     niveles.map(function(nv){
       var f=Math.max(0,r.f)*nv[1], g=crecimientoKelly(p,cuota,f);
-      return "<tr"+(nv[0].indexOf("Tu elección")===0?' class="hl"':"")+"><td>"+nv[0]+"</td><td>"+pct(f,2)+"</td><td>"+fmt(banca*f)+"</td><td>"+(gFull>0?Math.round(100*g/gFull)+"%":"—")+"</td></tr>";
+      return "<tr"+(nv[0].indexOf("Tu elección")===0?' class="hl"':"")+"><td>"+nv[0]+"</td><td>"+pct(f,2)+"</td><td>"+fmt(banca*f)+"</td><td>"+(gFull>0?Math.round(100*g/gFull)+"%":"-")+"</td></tr>";
     }).join("")+"</tbody>";
   dibujar(p,cuota,r,fUsada);
   var params=new URLSearchParams({p:p,cuota:cuota,banca:banca,fraccion:fraccion});
